@@ -8,7 +8,7 @@ created: 2026-11-05
 updated: 2026-11-05
 status: Ban hành
 language: vi
-related: [VC-U02 MAU-PROMPT, VC-U03 TU-DIEN, VC-K01 DANH-SACH-SKILL, VC-T00 Bộ mẫu hồ sơ dự án]
+related: [VC-U02 PROMPT-LIBRARY, VC-U03 GLOSSARY, VC-K01 SKILL-CATALOG, VC-T00 Project Docs Template]
 ---
 
 # HƯỚNG DẪN VIBECODING
@@ -148,7 +148,7 @@ Hồ sơ nằm trong thư mục `docs/` của dự án:
 | `DECISIONS.md` | Nhật ký quyết định (dự án vừa trở lên) | Trả lời các mục "Đề xuất" và "Cần chủ dự án xác nhận" |
 | `AGENT.md`, `GUIDE.md` | Quy tắc làm việc và thứ tự đọc dành cho AI | Không cần sửa |
 
-**Cách làm:** chép bộ mẫu `docs/` (thư mục `03-mau-ho-so-du-an`) vào dự án, rồi dùng mẫu **P-04** để AI điền theo quy mô. Dự án nhỏ chỉ cần bản ngắn: đừng tạo tài liệu không ai đọc.
+**Cách làm:** chép bộ mẫu `docs/` (thư mục `03-project-docs-template`) vào dự án, rồi dùng mẫu **P-04** để AI điền theo quy mô. Dự án nhỏ chỉ cần bản ngắn: đừng tạo tài liệu không ai đọc.
 
 > Quyết định liên quan đến chi phí, bảo mật hoặc dữ liệu thật: hỏi hỗ trợ kỹ thuật trước khi đồng ý.
 
@@ -388,7 +388,7 @@ Mức độ ảnh hưởng: [một người / nhiều người / ngưng hoạt �
 
 ---
 
-**Tài liệu liên quan:** [Thư viện prompt mẫu](MAU-PROMPT.md) · [Từ điển thuật ngữ](TU-DIEN.md) · [Danh sách skill](../04-skill/DANH-SACH-SKILL.md) · [Bộ mẫu hồ sơ dự án](../03-mau-ho-so-du-an/README.md)
+**Tài liệu liên quan:** [Thư viện prompt mẫu](PROMPT-LIBRARY.md) · [Từ điển thuật ngữ](GLOSSARY.md) · [Danh sách skill](../04-skills/SKILL-CATALOG.md) · [Bộ mẫu hồ sơ dự án](../03-project-docs-template/README.md)
 
 | Phiên bản | Ngày | Tác giả | Thay đổi |
 |---|---|---|---|
