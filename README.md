@@ -3,9 +3,9 @@ title: Vibecoding Documentation Set — Document Map
 doc_id: VC-00
 audience: All (User vibecode, Technical Supporter, AI agent)
 author: Thuan
-version: 1.1
+version: 1.2
 created: 2026-11-05
-updated: 2026-11-05
+updated: 2026-11-06
 status: Released
 language: vi
 ---
@@ -37,7 +37,8 @@ vibecode/
 │   ├── REQUIREMENTS-ELICITATION.md           VC-S01 Elicitation, product classification, feasibility assessment
 │   ├── DOCUMENTATION-STANDARD.md             VC-S02 Project documentation standard, document groups A–G
 │   ├── AUTH-AND-DATA.md                      VC-S03 Authentication, authorization, data strategy
-│   └── BUILD-AND-DEPLOYMENT.md               VC-S04 Tech stack, environments, deployment pipeline
+│   ├── BUILD-AND-DEPLOYMENT.md               VC-S04 Tech stack, environments, deployment pipeline
+│   └── DELIVERY-WORKFLOW.md                  VC-S05 End-to-end workflow theo vai trò, AS-BUILT (Draft)
 ├── 03-project-docs-template/
 │   ├── README.md                             VC-T00 Template usage
 │   └── docs/
@@ -59,6 +60,7 @@ vibecode/
 **User vibecode:** `HUONG-DAN-VIBECODING.md` → dùng `PROMPT-LIBRARY.md` khi làm → tra `GLOSSARY.md` khi gặp thuật ngữ lạ.
 
 **Technical Supporter (onboarding project mới):**
+0. `DELIVERY-WORKFLOW.md`: bức tranh toàn cảnh 6 phase, ai làm gì, gate giữa các phase (bản Draft).
 1. `REQUIREMENTS-ELICITATION.md`: phân loại stakeholder, chọn phương pháp elicitation, feasibility assessment.
 2. `DOCUMENTATION-STANDARD.md`: chọn documentation level theo project scale.
 3. `AUTH-AND-DATA.md`: chọn authentication strategy.
@@ -94,3 +96,4 @@ vibecode/
 |---|---|---|---|
 | 1.0 | 2026-11-05 | Thuan | Tái cấu trúc từ bản nháp tổng hợp: tách theo audience, gộp nội dung trùng lặp, chuẩn hoá project docs template, tách BA prompt, bổ sung skill catalog |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên folder, file và heading sang thuật ngữ tiếng Anh chuyên ngành; chuẩn hoá thuật ngữ kỹ thuật trong tài liệu Supporter và template (trừ `HUONG-DAN-VIBECODING.md`) |
+| 1.2 | 2026-11-06 | Thuan | Thêm VC-S05 Delivery Workflow (Draft) vào document map và reading path |
