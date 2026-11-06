@@ -34,6 +34,7 @@ Các dòng bắt đầu bằng `> Gợi ý:` là hướng dẫn điền, xoá đ
 | `DESIGN.md` | VC-T04 | Lite (§2, 6, 11) | Full | Full, Supporter approve |
 | `BACKLOG.md` | VC-T05 | Lite | Full | Full |
 | `DECISIONS.md` | VC-T06 | Không cần | Khi có nhiều session | Required |
+| `STYLE.md` | VC-T07 | Lite (§1–4) | Required | Required |
 
 ## 3. Multi-project, Multi-language, Multi-domain
 

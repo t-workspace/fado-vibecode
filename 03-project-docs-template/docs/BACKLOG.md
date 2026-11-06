@@ -55,7 +55,7 @@ Definition of Done chung: `DESIGN.md` §12.
 
 | ID | Task | Feature | Priority | Size | Depends on | Status |
 |---|---|---|---|---|---|---|
-| M0-01 | Scaffold project bằng `init-web` | — | P0 | S | — | todo |
+| M0-01 | Scaffold project bằng `init-project`, chốt `STYLE.md` | — | P0 | S | — | todo |
 | M0-02 | Setup dev database và initial migration | — | P0 | S | M0-01 | todo |
 
 ### Epic M1 — [Tên epic]

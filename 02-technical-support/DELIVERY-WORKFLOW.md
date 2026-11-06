@@ -3,7 +3,7 @@ title: Vibecode Delivery Workflow
 doc_id: VC-S05
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 0.1
+version: 0.2
 created: 2026-11-06
 updated: 2026-11-06
 status: Draft — chờ review
@@ -74,10 +74,10 @@ flowchart TD
   G2 -- "Đạt" --> D2
 
   subgraph P3["3 · Workspace Setup"]
-    W1["TS: tạo workspace, docs/ tách app/"]:::ts
+    W1["TS: kiểm tra thư mục dự án có docs/BRD.md"]:::ts
     W2["AI: BRD → SPEC, DESIGN, BACKLOG…"]:::ai
-    W3["AI: init app — Next.js, Fado SSO, RBAC, DB"]:::ai
-    W4["TS: git init, tạo repo GitLab"]:::ts
+    W3["AI: init-project — shadcn Next.js, STYLE.md, Fado SSO, RBAC, DB"]:::ai
+    W4["TS: tạo repo GitLab, gắn remote, push commit đầu"]:::ts
   end
   D2 --> W1 --> W2 --> W3 --> W4
 
@@ -139,7 +139,7 @@ R = làm chính · A = quyết định, ký duyệt · C = tư vấn, review · 
 |---|---|---|---|---|
 | 1. Elicitation | C (cung cấp nghiệp vụ) | A, R (dẫn dắt) | R (hỏi, soạn BRD) | `BRD.md` v0.x Draft |
 | 2. Review & Baseline | **A** (nghiệp vụ) | **A**, R (tổng hợp) | C (review-docs) | `BRD.md` v1.0 Baseline |
-| 3. Workspace Setup | I | A, R | R (sinh docs, init app) | `docs/`, `app/`, git repo |
+| 3. Workspace Setup | C (chọn màu, xác nhận phong cách) | A, R | R (sinh docs, init-project) | Thư mục dự án có code + `docs/` (kèm `STYLE.md`), repo GitLab |
 | 4. Vibecode Loop | **A**, R | C (chỉ CR lớn) | R | Code, `SPEC.md`/`BACKLOG.md`/`CHANGELOG.md` cập nhật |
 | 5.1 Pre-deploy | **A** (UAT) | **A** (go-live) | R (security check, release) | Git tag `vX.Y` |
 | 5.2 Deploy & As-built | C (kiểm tra bản thật) | A | R | Production, `README.md`, `AS-BUILT-vX.Y.md` |
@@ -156,7 +156,7 @@ R = làm chính · A = quyết định, ký duyệt · C = tư vấn, review · 
 | **Mode** | Mức Xanh: **BRD Lite** (Overview, Features, Business Rules, Open Questions). Mức Vàng/Đỏ: **BRD Full** |
 | **Output** | `BRD.md` v0.x, status `Draft` |
 | **Gate** | BRD có đủ mục bắt buộc; mọi suy diễn của AI gắn `[Giả định]`, thông tin thiếu gắn `[Chưa xác nhận]` |
-| **Skill** | `brd-analyst` (cần xây, từ `05-ba-assistant`) |
+| **Skill** | `brd-analyst` 1.0.0 (`04-skills/dist/brd-analyst.skill`) |
 
 ### 3.2 Phase 2 — Review & Baseline
 
@@ -181,42 +181,50 @@ Ba nguồn review độc lập rồi **đối chiếu**:
 
 ### 3.3 Phase 3 — Workspace Setup
 
-**3.3.1 Workspace structure.** Tách tài liệu khỏi source code nhưng vẫn để AI đọc được cả hai:
+**3.3.1 Project folder.** Một thư mục mang tên dự án chứa cả code lẫn `docs/`, cũng là repo GitLab và là thư mục mở AI tool. Thư mục này có từ Phase 1 (skill `brd-analyst` ghi `docs/BRD.md` vào đó) và lớn dần qua các phase:
 
 ```
-<project>-workspace/          ← mở AI tool tại đây (thư mục làm việc của AI)
-├── CLAUDE.md                 ← chỉ dẫn gốc: đọc docs/GUIDE.md trước, code nằm trong app/
-├── docs/                     ← git repo riêng, private, KHÔNG deploy
+fanaro-erp/                   ← mở AI tool tại đây; repo GitLab fanaro-erp → Coolify
+├── CLAUDE.md  AGENTS.md      ← CLAUDE.md: "@AGENTS.md" + quy tắc dự án; AGENTS.md do Next.js sinh
+├── docs/                     ← không vào image Docker (.dockerignore)
 │   ├── BRD.md                ← v1.0 baseline, chỉ đọc
 │   ├── GUIDE.md  AGENT.md
-│   ├── SPEC.md  DESIGN.md  BACKLOG.md  DECISIONS.md
+│   ├── SPEC.md  DESIGN.md  STYLE.md  BACKLOG.md  DECISIONS.md
 │   ├── CHANGELOG.md          ← delta so với BRD, ghi liên tục ở Phase 4
 │   └── releases/
 │       └── AS-BUILT-v1.0.md  ← sinh ở Phase 5.2
-└── app/                      ← source code, git repo → GitLab → Coolify
-    ├── README.md
-    └── …
+├── app/  components/  lib/  prisma/  proxy.ts
+└── Dockerfile  docker/entrypoint.sh
 ```
 
-Lý do tách: BRD chứa estimate, rủi ro và thông tin nội bộ không nên nằm trong repo được deploy hoặc chia sẻ; source repo gọn cho `deploy-coolify`. **Vẫn phải version `docs/`** (repo riêng hoặc thư mục đồng bộ có lịch sử), nếu không sẽ mất dấu vết thay đổi tài liệu.
+| Mốc | Thư mục có gì |
+|---|---|
+| Phase 1 | `docs/BRD.md` (chưa có git) |
+| Phase 3 | Code, đủ `docs/`, git + commit đầu, remote GitLab |
+| Phase 5.2 | Thêm `README.md` hoàn chỉnh, `docs/releases/AS-BUILT-*.md`, tag release |
 
-**3.3.2 Generate docs from BRD.** Copy template `03-project-docs-template/docs/`, AI điền từ BRD theo mapping VC-B01 §3. `DESIGN.md` import **design style chuẩn vibecode** (màu, typography, component, layout) để mọi project có giao diện nhất quán. Mỗi feature trong `SPEC.md` mang ID `F-xx`, mỗi business rule mang `BR-xx` và ghi nguồn mục BRD tương ứng: đây là gốc của traceability ở Phase 5.2.
+Tên dự án viết thường, không dấu, nối gạch ngang; dùng chung cho thư mục, `package.json`, repo GitLab, ứng dụng Coolify. **Dự án nội bộ** giữ cả BRD trong repo (repo GitLab công ty, private). **Dự án external** hoặc sẽ bàn giao repo ra ngoài: BRD bản có ước lượng do TS giữ riêng, trong repo chỉ giữ SPEC và các file còn lại. Next.js chỉ phục vụ công khai thư mục `public/`, nên `docs/` không lộ ra web.
 
-**3.3.3 Init app.** Dùng skill `init-web`, bổ sung phần phân quyền:
+**3.3.2 Generate docs from BRD.** Copy template `03-project-docs-template/docs/`, AI điền từ BRD theo mapping VC-B01 §3. Mỗi feature trong `SPEC.md` mang ID `F-xx`, mỗi business rule mang `BR-xx` và ghi nguồn mục BRD tương ứng: đây là gốc của traceability ở Phase 5.2.
+
+**3.3.3 Init app & style.** Dùng skill `init-project` (thay `init-web`):
 
 | Hạng mục | Chuẩn |
 |---|---|
-| Framework | Next.js full-stack, Prisma |
-| Authentication | Fado SSO cho internal (VC-S03) |
-| Authorization | Role và data scope lấy từ `SPEC.md` §3 / BRD §4.3; seed tài khoản thử cho từng role |
-| Database (Local) | Supabase hosted, **chỉ dùng như PostgreSQL** qua Prisma. Không dùng Supabase Auth, Storage, RLS hay Realtime vì Production chạy PostgreSQL riêng trên Coolify (VC-S04 §2, §4) |
-| Git | `git init` trong `app/`, tạo repo GitLab và commit đầu tiên **ngay tại phase này**, không đợi tới pre-deploy |
+| Dựng khung | `pnpm dlx shadcn@latest init -t next -n <tên-dự-án> --no-monorepo -d` từ thư mục cha. Thư mục đã có `docs/` thì skill tạm chuyển `docs/` ra ngoài rồi đưa lại (lệnh dựng từ chối thư mục đã tồn tại) |
+| Framework | Next.js (App Router, không `src/`), shadcn Base UI, Tailwind 4, font **Inter** (subset `vietnamese`), icon **lucide**, pnpm. Luôn bản ổn định mới nhất |
+| Phong cách | Chốt theo loại hình (ERP, CRM, CMS, dashboard, landing page…) thành **`docs/STYLE.md`**: màu chủ đạo, radius, mật độ, bố cục, component. Áp ngay vào `app/globals.css` và app shell |
+| Authentication | Internal: Fado SSO (BFF, `proxy.ts` của Next.js 16). External: TS chốt theo VC-S03 trước khi gắn |
+| Authorization | Role và data scope lấy từ `SPEC.md` §3 / BRD §4.3; seed user thử cho từng role |
+| Database (Local) | Supabase hosted, **chỉ dùng như PostgreSQL** qua Prisma 7 + `@prisma/adapter-pg`. Không dùng Supabase Auth, Storage, RLS hay Realtime vì Production chạy PostgreSQL riêng trên Coolify (VC-S04 §2, §4) |
+| Đóng gói | `Dockerfile` + `docker/entrypoint.sh` chạy `prisma migrate deploy` trước khi phục vụ, để `deploy-coolify` dùng ngay |
+| Git | Lệnh dựng tự `git init` + commit đầu; gắn remote GitLab **ngay tại phase này**, không đợi tới pre-deploy |
 
 | | |
 |---|---|
-| **Output** | Workspace chạy được ở Local, đăng nhập được bằng từng role thử, repo GitLab có commit đầu |
-| **Gate** | AI đọc được `docs/GUIDE.md` từ workspace; `SPEC.md` map đủ mọi mục BRD; app chạy `localhost` |
-| **Skill** | `init-workspace` (cần xây: 3.3.1 + 3.3.2), `init-web` (có sẵn, cần bổ sung RBAC + seed role) |
+| **Output** | Dự án chạy được ở Local, giao diện đúng `STYLE.md`, đăng nhập được bằng từng role thử, repo GitLab có commit đầu |
+| **Gate** | AI đọc được `docs/GUIDE.md` và `docs/STYLE.md`; `SPEC.md` map đủ mọi mục BRD; `pnpm build` thành công; app chạy `localhost` |
+| **Skill** | `init-project` 1.0.0 (`04-skills/dist/init-project.skill`); `init-workspace` (cần xây: tự động 3.3.2) |
 
 ### 3.4 Phase 4 — Vibecode Loop
 
@@ -322,10 +330,10 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 
 | Phase | Skill | Status | Ghi chú |
 |---|---|---|---|
-| 1 | `brd-analyst` | **Cần xây** | Đóng gói `05-ba-assistant`; bổ sung B0 profiling, 3 foundation decisions, P0/P1/P2, acceptance criteria, chế độ Lite |
+| 1 | `brd-analyst` | **Có (1.0.0)** — `04-skills/dist/` | Ba quy mô S / M / L; B0 profiling, 3 foundation decisions, P0/P1/P2, acceptance criteria, ID truy vết |
 | 2 | `review-docs` | **Cần xây** | Checklist VC-S01 §2.3 + kiểm tra nhất quán, xuất bảng feedback |
 | 3 | `init-workspace` | **Cần xây** (thay `init-docs` đang đề xuất) | Tạo workspace, `CLAUDE.md`, copy template, sinh docs từ BRD, import design style |
-| 3 | `init-web` | Có sẵn — **cần bổ sung** | Thêm RBAC theo SPEC, seed tài khoản thử theo role, chỉ dùng Supabase như PostgreSQL |
+| 3 | `init-project` | **Có (1.0.0)** — `04-skills/dist/` | Thay `init-web`: shadcn Next.js, `STYLE.md` theo loại hình, Fado SSO + RBAC theo SPEC, Supabase + Prisma 7, Dockerfile tự migrate; external dừng chờ TS |
 | 4, 5.1 | `publish-to-git` | Có sẵn | Lưu mốc ở Phase 4; tag release ở 5.1 |
 | 5.1 | `pre-release-check` | Đề xuất (VC-K01) | Gộp security check, P-10, go-live checklist |
 | 5.2 | `deploy-coolify` | Có sẵn | Internal |
@@ -334,7 +342,8 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 ## 6. Open Issues
 
 - [ ] **Bottleneck Phase 3:** hiện chỉ TS (Thuan) khởi tạo. Khi số project tăng cần `init-workspace` để Supporter khác làm được.
-- [ ] **Design style chuẩn vibecode** cho `DESIGN.md` chưa có trong bộ tài liệu: [điền: nguồn, file hoặc design system].
+- [x] ~~Design style chuẩn vibecode~~ → `docs/STYLE.md` (VC-T07) do `init-project` chốt theo preset loại hình. Còn mở: [điền: màu thương hiệu Fado nếu muốn mọi sản phẩm nội bộ dùng chung].
+- [ ] **Secret Fado SSO test client** cho `init-project` (`references/fado-sso.md` §2): điền trước khi phân phối skill qua kênh nội bộ.
 - [ ] **Nơi lưu `docs/`:** repo GitLab private riêng hay thư mục đồng bộ — [điền].
 - [ ] **Ngưỡng re-baseline** (§4) cần TS hiệu chỉnh sau 2–3 project thực tế.
 - [ ] **Mức Xanh có bắt buộc BRD không:** đề xuất BRD Lite; cần chốt có cho phép bỏ qua BRD, đi thẳng `SPEC.md` (Method 1, 2 ở VC-S01) hay không.
@@ -344,3 +353,4 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 | Version | Date | Author | Changes |
 |---|---|---|---|
 | 0.1 | 2026-11-06 | Thuan | Bản nháp đầu tiên: 6 phase theo 3 vai trò, RACI, phân loại thay đổi, cơ chế AS-BUILT + RTM chống lệch BRD, skill map |
+| 0.2 | 2026-11-06 | Thuan | Gộp `docs/` vào thư mục dự án (một repo); Phase 3 dùng `init-project` thay `init-web`; thêm `STYLE.md` |

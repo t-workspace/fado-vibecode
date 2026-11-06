@@ -17,7 +17,8 @@ template: "VC-T02 v1.1 — Thuan, 2026-11-05"
 2. `docs/BACKLOG.md` §1–2: hiện trạng, các item Blocked by Owner.
 3. `docs/SPEC.md`: business requirements, scope.
 4. `docs/DESIGN.md`: technical design và UI/UX.
-5. `docs/DECISIONS.md` phần Index: các decision đã chốt (nếu có file này).
+5. `docs/STYLE.md`: quy ước giao diện — **bắt buộc đọc trước mọi thay đổi UI**.
+6. `docs/DECISIONS.md` phần Index: các decision đã chốt (nếu có file này).
 
 ## 2. Reading by Task Type
 
@@ -25,7 +26,7 @@ template: "VC-T02 v1.1 — Thuan, 2026-11-05"
 |---|---|
 | New feature | `SPEC.md` §4–8; `DESIGN.md` §4–6, 9; task trong `BACKLOG.md` |
 | Bug fix | Section liên quan trong `DESIGN.md`; `DECISIONS.md`; Session Log trong `BACKLOG.md` |
-| UI change | `DESIGN.md` §9 |
+| UI change | `STYLE.md` (toàn bộ); `DESIGN.md` §9 sitemap, user flow |
 | Data model, authorization | `SPEC.md` §3, 7, 8; `DESIGN.md` §4, 6 |
 | Integration | `DESIGN.md` §8; `INTEGRATIONS.md` nếu có |
 | Testing, release | `DESIGN.md` §11–12; `BACKLOG.md` §2 |
@@ -47,6 +48,7 @@ template: "VC-T02 v1.1 — Thuan, 2026-11-05"
 |---|---|---|---|---|
 | `SPEC.md` | Product specification | [Draft / In Review / Approved] | [0.1] | [Product Owner] |
 | `DESIGN.md` | Technical & UI/UX design | [Draft / Approved] | [0.1] | [Supporter] |
+| `STYLE.md` | Style guide (UI) | [Draft / Approved] | [0.1] | [Product Owner] |
 | `BACKLOG.md` | Backlog & progress tracking | Active | — | — |
 | `DECISIONS.md` | Decision log (ADR) | Active | — | [Product Owner] |
 

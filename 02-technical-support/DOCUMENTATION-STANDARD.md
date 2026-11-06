@@ -25,6 +25,7 @@ related: [VC-T00 Project Docs Template, VC-S01]
 | `AGENT.md` | Mọi project | — | AI agent |
 | `SPEC.md` | Mọi project | A, B, C | User approve, AI draft |
 | `DESIGN.md` | Mọi project (project nhỏ chỉ cần vài section) | D, E | AI draft, Supporter review |
+| `STYLE.md` | Mọi project có giao diện (Web app, PWA, landing page) | D | AI draft theo preset loại hình (skill `init-project`), user chọn màu và approve |
 | `BACKLOG.md` | Mọi project (lite hoặc full) | F, G | AI cập nhật, user theo dõi |
 | `DECISIONS.md` | Project cỡ vừa trở lên, nhiều session | E | AI ghi, user và Supporter approve |
 | `DATABASE.md`, `API.md` | Khi `DESIGN.md` quá dài (thường trên 10 bảng hoặc trên 20 endpoint) | E | AI agent, Supporter |

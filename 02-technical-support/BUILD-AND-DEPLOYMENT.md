@@ -19,7 +19,7 @@ related: [VC-U01 bước 6, VC-S03, VC-K01 skill deploy-coolify]
 
 | Product type | Tech stack | Distribution | Notes |
 |---|---|---|---|
-| **Web app, PWA** (default) | Next.js, Node.js, PostgreSQL, Prisma. Authentication theo VC-S03 (Fado SSO, Clerk hoặc Better Auth). RustFS khi có file storage | Internal: Coolify qua skill `deploy-coolify`. Personal: Vercel | Scaffold bằng skill `init-web` |
+| **Web app, PWA** (default) | Next.js (App Router) + shadcn (Base UI, Tailwind 4, font Inter, icon lucide), pnpm, PostgreSQL, Prisma 7. Authentication theo VC-S03 (Fado SSO, Clerk hoặc Better Auth). RustFS khi có file storage | Internal: Coolify qua skill `deploy-coolify`. Personal: Vercel | Scaffold bằng skill `init-project` (thay `init-web`); phong cách giao diện chốt trong `docs/STYLE.md` |
 | Desktop app | Electron hoặc framework desktop khác | Installer gửi người dùng | Chỉ khi bắt buộc: cần packaging, auto-update, test trên từng OS |
 | Mobile app | React Native hoặc Flutter | App Store, Google Play | Cần developer account, test device, thời gian app review. Luôn cân nhắc PWA trước |
 | Tool | Script Node.js hoặc Python | Chạy local, hoặc scheduled job (cron) | Thường không cần UI |

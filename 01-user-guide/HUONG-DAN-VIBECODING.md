@@ -154,7 +154,7 @@ Hồ sơ nằm trong thư mục `docs/` của dự án:
 
 ### Bước 4. Làm bản chạy thử đầu tiên
 
-1. Yêu cầu AI **dùng skill `init-web`** để dựng trang web. Skill hỏi bạn bằng ngôn ngữ nghiệp vụ và tự chọn giải pháp kỹ thuật.
+1. Yêu cầu AI **dùng skill `init-project`** để dựng trang web. Skill hỏi bạn bằng ngôn ngữ nghiệp vụ, tự chọn giải pháp kỹ thuật, và đề xuất phong cách giao diện theo loại sản phẩm (phần mềm quản lý, trang giới thiệu…) để bạn chọn màu. Phong cách đã chốt được ghi vào `docs/STYLE.md` để mọi lần sửa sau giữ đúng giao diện.
 2. **Chỉ làm chức năng quan trọng nhất trước.** Chạy ổn rồi mới thêm phần khác.
 3. **Mở bản chạy thử trên máy** (địa chỉ dạng `http://localhost:3000`), bấm từng nút, nhập thử dữ liệu, ghi lại điều đúng và chưa đúng.
 

@@ -29,7 +29,7 @@ template: "VC-T04 v1.1 — Thuan, 2026-11-05"
 
 | Layer | Choice | Version | Rationale |
 |---|---|---|---|
-| Framework | Next.js | [x.y] | Company standard, scaffold bằng `init-web` |
+| Framework | Next.js (App Router) + shadcn (Base UI, Tailwind 4, Inter, lucide) | [x.y] | Company standard, scaffold bằng `init-project` |
 | Database | PostgreSQL (dev: Supabase/Neon; prod: Coolify) | [x.y] | Company standard |
 | ORM | Prisma | [x.y] | Schema management qua migration |
 | Authentication | [Fado SSO / Clerk / Better Auth] | [x.y] | Theo target users |
@@ -82,13 +82,14 @@ Mọi authorization check thực hiện ở server side.
 
 ## 9. UI/UX Design
 
+> Quy ước giao diện chi tiết (màu, typography, bố cục, component, pattern) nằm ở **`docs/STYLE.md`**, do skill `init-project` chốt theo loại hình sản phẩm. Mục này chỉ tóm tắt và ghi sitemap, user flow.
+
 | Item | Convention |
 |---|---|
+| Product type & preset | [VD: ERP — preset "ERP / phần mềm nghiệp vụ"] |
 | Design principles | [Mỗi trang một primary action; thao tác được bằng một tay trên mobile] |
-| Color palette | [Primary, background, error, success] |
-| Typography | [Font hỗ trợ tiếng Việt có dấu; body text 16px] |
-| Spacing | [8px grid] |
-| Shared components | [Button, input, data table, confirm dialog, toast] |
+| Color, typography, spacing | Xem `STYLE.md` §2–4 |
+| Shared components | Xem `STYLE.md` §5 |
 | Dark mode | [Có / Không] |
 
 **Sitemap:** [Login → Home → List → Detail → Admin]

@@ -3,9 +3,9 @@ title: Skill Catalog
 doc_id: VC-K01
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.1
+version: 1.3
 created: 2026-11-05
-updated: 2026-11-05
+updated: 2026-11-06
 status: Released — cột "How to Get" chờ điền
 language: vi
 ---
@@ -20,17 +20,21 @@ language: vi
 
 | Skill | Workflow step | Capability | Users | How to Get |
 |---|---|---|---|---|
-| `init-web` | 4. Prototype | Scaffold web app Next.js mới. Hỏi bằng ngôn ngữ nghiệp vụ, tự quyết mọi technical decision, tự setup database (Supabase hosted, không cần Docker) và Fado SSO khi cần | User | [điền] |
+| `init-project` | 3. Project Docs, 4. Prototype | Khởi tạo dự án: shadcn template Next.js (Inter, lucide, Tailwind 4, bản ổn định mới nhất), chốt phong cách theo loại hình sản phẩm thành `docs/STYLE.md`; dự án internal gắn sẵn Fado SSO, phân quyền theo SPEC, Supabase + Prisma 7, Dockerfile tự migrate cho `deploy-coolify`; dự án external dừng ở đăng nhập/dữ liệu để Technical Supporter quyết. **Thay thế `init-web`** | User, Supporter | [dist/init-project.skill](dist/init-project.skill) — xem §4 |
 | `publish-to-git` | 5. Iterate, 6. Release | Commit và push source code lên GitLab hoặc GitHub an toàn: tạo repository, commit, push; chặn secret file như `.env` | User | [điền] |
 | `minio-storage-integration` | 2. Scoping, 4. Prototype (khi có file upload) | Tích hợp S3-compatible object storage (MinIO, RustFS): upload, lưu metadata, resolve URL (proxy hoặc presigned URL), xoá file | User, Supporter | [điền] |
 | `deploy-coolify` | 6. Release | Deploy lên Coolify: phân tích source code để suy ra cấu hình, xin API token, repository, domain; tạo deploy key cho private repo; provision PostgreSQL riêng; set environment variables; chạy migration; monitor tới khi ứng dụng chạy | **Chỉ user internal** | [điền] |
 | `skill-creator` | Khi sản phẩm là một Skill | Tạo mới, chỉnh sửa và evaluate skill | User build Skill | [điền] |
+| `brd-analyst` | 2. Scoping | AI Business Analyst: phỏng vấn user bằng ngôn ngữ nghiệp vụ, tự co giãn theo quy mô Nhỏ / Vừa / Tiệm cận lớn, sinh `docs/BRD.md` bản Draft có ID truy vết (`F-xx`, `BR-xx`), acceptance criteria, ước lượng | Supporter (cài vào AI của user) | [dist/brd-analyst.skill](dist/brd-analyst.skill) — xem §4 |
 
 ```
 ① Discovery → ② Scoping → ③ Project Docs → ④ Prototype → ⑤ Iterate → ⑥ Release
-              minio-storage-                 init-web       publish-to-git  publish-to-git
-              integration (nếu có file)      minio-storage-…                deploy-coolify
+              brd-analyst    init-project    init-project   publish-to-git  publish-to-git
+              minio-storage- (STYLE.md)      minio-storage-…                deploy-coolify
+              integration (nếu có file)
 ```
+
+> `init-web` (skill của tổ chức) vẫn tồn tại nhưng **không dùng cho dự án vibecode**: nó dùng npm, `src/`, Drizzle, `middleware.ts`, mẫu TailAdmin, trong khi chuẩn hiện tại là pnpm, shadcn, Prisma 7, `proxy.ts` (Next.js 16) và `STYLE.md`. Nếu user gọi `init-web`, AI nên đề xuất `init-project`.
 
 ## 2. Business Document Skills (Optional)
 
@@ -42,11 +46,31 @@ language: vi
 
 | Proposed skill | Workflow step | Capability | Status |
 |---|---|---|---|
-| `brd-analyst` | 2. Scoping | Đóng gói BA assistant (`05-ba-assistant`) thành skill để chạy trực tiếp trong AI tool | Proposed |
 | `init-docs` | 3. Project Docs | Copy template `docs/` vào project và điền theo project scale | Proposed |
 | `pre-release-check` | 6. Release | Tự động chạy pre-release checklist (P-10) và go-live technical checklist | Proposed |
+
+## 4. Installing a Packaged Skill
+
+Skill do bộ tài liệu này đóng gói nằm ở [dist/](dist/), mã nguồn để chỉnh sửa nằm ở thư mục cùng tên (ví dụ [brd-analyst/](brd-analyst/)). File `.skill` và `.zip` có cùng nội dung, chọn file mà AI tool của bạn nhận.
+
+| AI tool | Cách cài |
+|---|---|
+| Claude app (web, desktop) | Mở phần quản lý Skills trong Settings, tải lên file `.skill` hoặc `.zip` |
+| Claude Code — cho mọi project trên máy | Giải nén `.zip` vào `~/.claude/skills/` (kết quả: `~/.claude/skills/<tên-skill>/SKILL.md`) |
+| Claude Code — chỉ một project | Giải nén vào `<project>/.claude/skills/` |
+
+| Skill | Version | File | Gọi bằng câu như |
+|---|---|---|---|
+| `brd-analyst` | 1.0.0 | `dist/brd-analyst.skill`, `.zip` | *"Dùng skill brd-analyst để lấy yêu cầu cho dự án quản lý nghỉ phép."* |
+| `init-project` | 1.0.0 | `dist/init-project.skill`, `.zip` | *"Dùng skill init-project dựng dự án fanaro-erp theo BRD trong docs/."* |
+
+Skill cũng tự kích hoạt khi user mô tả đúng nhu cầu. **`init-project` cần điền trước khi phân phối nội bộ:** secret của Fado SSO test client trong `references/fado-sso.md` §2 (để trống trong repo vì repo tài liệu có thể được chia sẻ ra ngoài).
+
+**Đóng gói lại sau khi sửa:** nén thư mục skill (bỏ thư mục `evals/`) thành `dist/<tên-skill>.zip`, đường dẫn bên trong dạng `<tên-skill>/SKILL.md`; copy thành `dist/<tên-skill>.skill`. Tăng `metadata.version` trong `SKILL.md` mỗi lần phát hành. Thư mục `evals/` chứa test case, chạy được bằng `claude plugin eval .` từ thư mục skill.
 
 | Version | Date | Author | Changes |
 |---|---|---|---|
 | 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ chuyên ngành |
+| 1.2 | 2026-11-06 | Thuan | Phát hành skill `brd-analyst` 1.0.0 (đóng gói tại `dist/`); thêm §4 hướng dẫn cài skill |
+| 1.3 | 2026-11-06 | Thuan | Phát hành `init-project` 1.0.0 thay `init-web` cho dự án vibecode; cập nhật workflow diagram |

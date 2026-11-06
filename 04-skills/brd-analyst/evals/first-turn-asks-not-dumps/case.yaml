@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: first-turn-asks-not-dumps
+expected_outcome: |
+  Skill nhận diện đây là lượt mở đầu thiếu thông tin: hỏi 2–4 câu tổng quan bằng ngôn ngữ đời thường, có ví dụ hoặc đề xuất sẵn, không sinh BRD ngay.

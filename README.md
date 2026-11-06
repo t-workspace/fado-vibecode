@@ -3,7 +3,7 @@ title: Vibecoding Documentation Set — Document Map
 doc_id: VC-00
 audience: All (User vibecode, Technical Supporter, AI agent)
 author: Thuan
-version: 1.2
+version: 1.3
 created: 2026-11-05
 updated: 2026-11-06
 status: Released
@@ -47,9 +47,13 @@ vibecode/
 │       ├── SPEC.md                           VC-T03 Product specification
 │       ├── DESIGN.md                         VC-T04 Technical & UI/UX design
 │       ├── BACKLOG.md                        VC-T05 Backlog & progress tracking
-│       └── DECISIONS.md                      VC-T06 Decision log (ADR) — project cỡ vừa trở lên
+│       ├── DECISIONS.md                      VC-T06 Decision log (ADR) — project cỡ vừa trở lên
+│       └── STYLE.md                          VC-T07 Style guide: màu, typography, bố cục theo loại hình
 ├── 04-skills/
-│   └── SKILL-CATALOG.md                      VC-K01 Skill catalog
+│   ├── SKILL-CATALOG.md                      VC-K01 Skill catalog, cách cài skill
+│   ├── brd-analyst/                          Source skill brd-analyst (SKILL.md, references/, evals/)
+│   ├── init-project/                         Source skill init-project (thay init-web)
+│   └── dist/                                 Skill đã đóng gói (.skill, .zip): brd-analyst, init-project
 └── 05-ba-assistant/
     ├── README.md                             VC-B01 BA assistant runbook
     └── BRD-PROMPT.md                         VC-B02 System prompt (giữ nguyên bản v2)
@@ -96,4 +100,5 @@ vibecode/
 |---|---|---|---|
 | 1.0 | 2026-11-05 | Thuan | Tái cấu trúc từ bản nháp tổng hợp: tách theo audience, gộp nội dung trùng lặp, chuẩn hoá project docs template, tách BA prompt, bổ sung skill catalog |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên folder, file và heading sang thuật ngữ tiếng Anh chuyên ngành; chuẩn hoá thuật ngữ kỹ thuật trong tài liệu Supporter và template (trừ `HUONG-DAN-VIBECODING.md`) |
-| 1.2 | 2026-11-06 | Thuan | Thêm VC-S05 Delivery Workflow (Draft) vào document map và reading path |
+| 1.2 | 2026-11-06 | Thuan | Thêm VC-S05 Delivery Workflow (Draft) vào document map và reading path; thêm skill `brd-analyst` (source + bản đóng gói) |
+| 1.3 | 2026-11-06 | Thuan | Thêm skill `init-project` (thay `init-web`) và template `STYLE.md` (VC-T07) |

@@ -116,7 +116,7 @@ Bạn là AI developer đồng hành cùng Product Owner. Product Owner quyết 
 
 | Task | Skill |
 |---|---|
-| Scaffold web app mới | `init-web` |
+| Scaffold web app mới | `init-project` |
 | Commit, push lên repository | `publish-to-git` |
 | File upload & storage | `minio-storage-integration` (S3-compatible, dùng cho RustFS) |
 | Deploy Production (chỉ internal) | `deploy-coolify` |
