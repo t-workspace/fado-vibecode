@@ -1,11 +1,11 @@
 ---
 name: init-project
-description: Khởi tạo dự án vibecode mới theo chuẩn công ty — Next.js mới nhất dựng bằng shadcn (template next, font Inter, icon lucide), chốt phong cách thiết kế theo loại hình sản phẩm (ERP, CRM, CMS, dashboard, landing page…) thành docs/STYLE.md, và với dự án nội bộ thì gắn sẵn đăng nhập Fado SSO, phân quyền, lưu dữ liệu Supabase + Prisma, đóng gói sẵn để deploy-coolify. Dùng skill này BẤT CỨ KHI NÀO người dùng muốn tạo, khởi tạo, dựng, scaffold, init một trang web, web app, phần mềm, công cụ nội bộ hay dự án mới, hoặc nói "bắt đầu code", "dựng khung", "tạo project" sau khi đã có BRD/SPEC — kể cả khi họ không nói chữ Next.js. Thay thế skill init-web cho các dự án vibecode. Không dùng để thêm tính năng vào dự án đã dựng xong hay để deploy.
+description: Khởi tạo dự án vibecode mới theo chuẩn công ty — Next.js mới nhất dựng ngay trong thư mục dự án (create-next-app + shadcn/ui, font Inter, icon lucide), chốt phong cách thiết kế theo loại hình sản phẩm (ERP, CRM, CMS, dashboard, landing page…) thành docs/STYLE.md, và với dự án nội bộ thì gắn sẵn đăng nhập Fado SSO, phân quyền, lưu dữ liệu Supabase + Prisma, đóng gói sẵn để deploy-coolify. Dùng skill này BẤT CỨ KHI NÀO người dùng muốn tạo, khởi tạo, dựng, scaffold, init một trang web, web app, phần mềm, công cụ nội bộ hay dự án mới, hoặc nói "bắt đầu code", "dựng khung", "tạo project" sau khi đã có BRD/SPEC — kể cả khi họ không nói chữ Next.js. Thay thế skill init-web cho các dự án vibecode. Không dùng để thêm tính năng vào dự án đã dựng xong hay để deploy.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: Thuan
   replaces: init-web
-  verified-with: "next 16.4, shadcn 4.23, prisma 7.10, tailwindcss 4.3 — 2026-11-06"
+  verified-with: "create-next-app 16.4.5, shadcn latest (base-nova), prisma 7.10.1, tailwindcss 4.3 — 2026-11-09"
 ---
 
 # Init Project
@@ -55,9 +55,9 @@ Landing page giới thiệu công ty thường không cần đăng nhập hay l�
 
 Làm theo [references/scaffold.md](references/scaffold.md). Tóm tắt:
 
-- Dựng bằng `pnpm dlx shadcn@latest init -t next -n <tên-dự-án> --no-monorepo -d` từ **thư mục cha**. Lệnh này từ chối dựng vào thư mục đã tồn tại, nên nếu `<tên-dự-án>/docs/` đã có sẵn từ bước lấy yêu cầu, tạm chuyển `docs/` ra ngoài rồi đưa lại sau (chi tiết và lệnh cho Windows trong file tham chiếu). Không bao giờ để ra cấu trúc lồng `fanaro-erp/fanaro-erp/`.
-- Đổi font sang **Inter** có bộ chữ `vietnamese`, giữ icon **lucide**, đặt `lang="vi"`.
-- Bổ sung `CLAUDE.md` (giữ dòng `@AGENTS.md` do Next.js sinh), copy bộ template `docs/` nếu dự án chưa có, thêm `.dockerignore`, `.gitattributes`, `.env.example`.
+- Dựng **ngay trong thư mục dự án** (đã có `docs/` từ bước lấy yêu cầu): `cd <tên-dự-án>` rồi `pnpm create next-app@latest . --yes`. Không bao giờ để ra cấu trúc lồng `fanaro-erp/fanaro-erp/`.
+- Hỏi user xác nhận font **Inter** và icon **lucide** theo chuẩn công ty, rồi `pnpm dlx shadcn@latest init -d`. Đổi font sang Inter có bộ chữ `vietnamese` (lệnh shadcn không tự đổi), đặt `lang="vi"`.
+- Tạo `CLAUDE.md` (dòng đầu `@AGENTS.md`), copy bộ template `docs/` nếu dự án chưa có, thêm `.dockerignore`, `.gitattributes`, `.env.example`. Biến môi trường để trong `.env` (không phải `.env.local`).
 
 ### Bước 3 — Chốt phong cách → `docs/STYLE.md`
 
@@ -104,7 +104,7 @@ Nói với user theo lợi ích: *"Mình đang thêm các bước kiểm tra t�
 
 | File | Đọc khi |
 |---|---|
-| [references/scaffold.md](references/scaffold.md) | Bước 2: lệnh dựng, xử lý thư mục có sẵn `docs/`, font, CLAUDE.md |
+| [references/scaffold.md](references/scaffold.md) | Bước 2: dựng ngay trong thư mục dự án, shadcn/ui, font, CLAUDE.md |
 | [references/style-presets.md](references/style-presets.md) | Bước 3: phong cách, màu, bố cục, component theo loại hình |
 | [assets/STYLE-TEMPLATE.md](assets/STYLE-TEMPLATE.md) | Bước 3: khung file `docs/STYLE.md` |
 | [references/supabase-prisma.md](references/supabase-prisma.md) | Bước 4: Supabase, Prisma 7, migration, chuyển sang Coolify |

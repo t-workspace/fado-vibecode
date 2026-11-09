@@ -1,61 +1,41 @@
 # Scaffold
 
-Đã kiểm chứng ngày 2026-11-06 với `shadcn 4.23.0` → `next 16.4.3`, `react 19.3`, `tailwindcss 4`, `@base-ui/react`, `lucide-react 1.70`, pnpm 10, Node 24. Phiên bản mới hơn có thể đổi chi tiết: đọc output của lệnh và `AGENTS.md` do Next.js sinh trước khi sửa code.
+Đã kiểm chứng ngày 2026-11-09 với `create-next-app 16.4.5` → `next 16.4.5`, `react 19.3`, `tailwindcss 4.3`, `@tailwindcss/turbopack`; `shadcn@latest init -d` (style `base-nova`, Base UI, `lucide-react`); pnpm 10.22, Node 24. Phiên bản mới hơn có thể đổi chi tiết: đọc output của lệnh và `AGENTS.md` do Next.js sinh trước khi sửa code.
 
-## 1. Lệnh dựng
+## 1. Lệnh dựng — ngay trong thư mục dự án
 
-Chạy từ **thư mục cha** của dự án:
-
-```bash
-pnpm dlx shadcn@latest init -t next -n <tên-dự-án> --no-monorepo -d
-```
-
-| Cờ | Ý nghĩa |
-|---|---|
-| `-t next` | Template Next.js (App Router, TypeScript, Tailwind 4, ESLint, Prettier) |
-| `-n <tên>` | Tên dự án = tên thư mục được tạo. Bắt buộc truyền, nếu không lệnh dừng lại hỏi tên |
-| `--no-monorepo` | Một ứng dụng, không tách monorepo |
-| `-d` | Cấu hình mặc định: preset `base-nova` (Base UI), `iconLibrary: lucide`, `baseColor: neutral`, CSS variables |
-
-Lệnh tự `git init` và tạo commit đầu tiên, tự sinh `AGENTS.md` (quy tắc của Next.js cho AI) và `CLAUDE.md` chỉ có dòng `@AGENTS.md`, `components/ui/button.tsx`, `lib/utils.ts`, `components/theme-provider.tsx` (next-themes), `.prettierrc`. Không có thư mục `src/`: code nằm ở `app/`, `components/`, `lib/`, `hooks/` ngay gốc.
-
-Muốn dùng Radix thay Base UI thì thêm `-b radix` — chỉ khi Technical Supporter yêu cầu; mặc định giữ Base UI cho mọi dự án để component thống nhất.
-
-## 2. Thư mục dự án đã có sẵn `docs/`
-
-Lệnh dựng **báo lỗi `dest already exists`** nếu thư mục đích đã tồn tại, kể cả khi chỉ có `docs/` (đã thử cả `-n .` bên trong thư mục và `-n <tên>` từ thư mục cha). Khi skill `brd-analyst` đã ghi `<tên-dự-án>/docs/BRD.md` từ trước, làm như sau.
-
-Trước tiên kiểm tra thư mục chỉ chứa `docs/` (và có thể `CLAUDE.md` cũ). Có thứ khác (code, file lạ) thì **dừng và hỏi user**, đừng tự di chuyển.
-
-Bash / Git Bash:
+Thư mục dự án (`<tên-dự-án>/`) đã được user tạo trước và thường đã có `docs/BRD.md` từ skill `brd-analyst`. **Dựng code ngay trong thư mục đó**, cạnh `docs/`:
 
 ```bash
-cd <thư-mục-cha>
-mv <tên-dự-án>/docs ./.<tên-dự-án>-docs-tmp
-[ -f <tên-dự-án>/CLAUDE.md ] && mv <tên-dự-án>/CLAUDE.md ./.<tên-dự-án>-CLAUDE-tmp.md
-rmdir <tên-dự-án>
-pnpm dlx shadcn@latest init -t next -n <tên-dự-án> --no-monorepo -d
-mv ./.<tên-dự-án>-docs-tmp <tên-dự-án>/docs
+cd <tên-dự-án>
+pnpm create next-app@latest . --yes
 ```
 
-PowerShell:
+- Dấu `.` = dựng vào thư mục hiện tại; tên dự án lấy theo tên thư mục. **Không** chạy `create-next-app <tên-dự-án>` khi đã đứng trong thư mục đó: sẽ ra cấu trúc lồng `<tên-dự-án>/<tên-dự-án>/`.
+- `--yes` = cấu hình mặc định: TypeScript, Tailwind CSS 4, ESLint, App Router, Turbopack, alias `@/*`, không có `src/` (code ở `app/`, `components/`, `lib/`, `hooks/` ngay gốc).
+- `create-next-app` chấp nhận thư mục đích đã có `docs/`, `.git`, `README.md`, `LICENSE`… Có file khác thì báo `contains files that could conflict`: **dừng và hỏi user**, không tự xoá hay di chuyển.
+- Lệnh tự `git init` và tạo commit đầu tiên **có chứa `docs/BRD.md`**. Repo nội bộ (GitLab công ty, private) giữ BRD là đúng chuẩn. Nếu repo sẽ bàn giao ra ngoài công ty: hỏi Technical Supporter trước khi push.
+- Lệnh sinh `AGENTS.md` (quy tắc Next.js cho AI) nhưng **không** sinh `CLAUDE.md`: tạo ở mục 4.
 
-```powershell
-Set-Location <thư-mục-cha>
-Move-Item <tên-dự-án>\docs .\.<tên-dự-án>-docs-tmp
-if (Test-Path <tên-dự-án>\CLAUDE.md) { Move-Item <tên-dự-án>\CLAUDE.md .\.<tên-dự-án>-CLAUDE-tmp.md }
-Remove-Item <tên-dự-án>
-pnpm dlx shadcn@latest init -t next -n <tên-dự-án> --no-monorepo -d
-Move-Item .\.<tên-dự-án>-docs-tmp <tên-dự-án>\docs
+Kiểm tra nhanh: `pnpm dev` → `http://localhost:3000` hiện trang mặc định.
+
+## 2. shadcn/ui
+
+Trước khi cài, xác nhận với user bằng lời đời thường: *"Giao diện dùng phông chữ Inter và bộ biểu tượng lucide theo chuẩn công ty. Bạn giữ mặc định này, hay có phông chữ thương hiệu riêng?"* Có yêu cầu riêng thì ghi vào `docs/STYLE.md` và báo Technical Supporter; không thì giữ mặc định.
+
+```bash
+pnpm dlx shadcn@latest init -d
 ```
 
-Nếu lệnh dựng thất bại giữa chừng: đưa `docs/` về chỗ cũ trước khi thử lại, để không bao giờ mất BRD. Nếu có `CLAUDE.md` cũ, gộp nội dung của nó vào `CLAUDE.md` mới ở mục 4 rồi xoá file tạm.
+`-d` = preset `base-nova` (Base UI), `iconLibrary: lucide`, `baseColor: neutral`, CSS variables. Lệnh tạo `components.json`, `components/ui/button.tsx`, `lib/utils.ts`, cập nhật `app/globals.css`. Lệnh **không** đổi font trong `app/layout.tsx` và không tạo `theme-provider`.
 
-Sau khi đưa `docs/` về: dự án **nội bộ** thì commit luôn (`git add docs && git commit -m "docs: add project documents"`). Dự án **external** hoặc sẽ bàn giao repo ra ngoài: hỏi Technical Supporter trước khi commit `BRD.md`, vì BRD chứa ước lượng và thông tin nội bộ.
+Muốn dùng Radix thay Base UI (`-b radix`) chỉ khi Technical Supporter yêu cầu; mặc định giữ Base UI để component thống nhất giữa các dự án.
+
+**Chế độ tối** (nếu preset ở `style-presets.md` cần): `pnpm add next-themes`, tạo `components/theme-provider.tsx` theo hướng dẫn dark mode cho Next.js của shadcn, bọc `children` trong `app/layout.tsx` và thêm `suppressHydrationWarning` vào `<html>`.
 
 ## 3. Font Inter, icon lucide, tiếng Việt
 
-Template sinh font Geist. Đổi `app/layout.tsx`:
+Template sinh font Geist, còn `globals.css` (sau `shadcn init`) dùng biến `--font-sans` và `--font-geist-mono`. Đổi `app/layout.tsx`:
 
 ```tsx
 import { Inter, Geist_Mono } from "next/font/google"
@@ -68,26 +48,29 @@ const fontSans = Inter({
 
 const fontMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-geist-mono",
 })
+
+// <html lang="vi" className={`${fontSans.variable} ${fontMono.variable} h-full antialiased`}>
 ```
 
-- `<html lang="vi" …>` và `className={cn("antialiased", "font-sans", fontSans.variable, fontMono.variable)}`. Giữ `suppressHydrationWarning` và `ThemeProvider` có sẵn.
-- `app/globals.css` đã map `--font-sans` cho Tailwind; không cần sửa.
+- Đã thêm ThemeProvider (mục 2) thì giữ `suppressHydrationWarning` trên `<html>`.
+- Kiểm tra `app/globals.css` có `--font-sans: var(--font-sans)` trong `@theme inline` và `body` dùng `font-sans`; thiếu thì thêm.
 - Bộ `vietnamese` là bắt buộc: thiếu nó, chữ có dấu hiển thị bằng font dự phòng, nhìn lệch.
 - Icon: dùng `lucide-react` (`import { Package } from "lucide-react"`). `components.json` đã có `"iconLibrary": "lucide"` nên component shadcn thêm sau cũng dùng lucide. Không cài thêm thư viện icon khác.
 - Đặt `metadata` trong `app/layout.tsx`: `title` theo tên sản phẩm (tiếng Việt), `description` một câu.
 
 ## 4. File bổ sung ở gốc dự án
 
-**`CLAUDE.md`** — giữ dòng đầu do Next.js sinh, thêm quy tắc dự án:
+**`CLAUDE.md`** — tạo mới, dòng đầu `@AGENTS.md` để AI đọc luôn quy tắc Next.js, sau đó là quy tắc dự án:
 
 ```markdown
 @AGENTS.md
 
 # Project rules
 - Đọc `docs/GUIDE.md` trước khi làm bất cứ việc gì; giao diện theo `docs/STYLE.md`.
-- Không ghi secret (mật khẩu, token, connection string) vào code hay `docs/`; dùng `.env.local`.
+- Không ghi secret (mật khẩu, token, connection string) vào code hay `docs/`; dùng `.env`.
+- Next.js 16: dùng `proxy.ts`, không tạo `middleware.ts`.
 - Không xoá khối `nextjs-agent-rules` trong `AGENTS.md` (Next.js tự sinh lại).
 - Mọi thay đổi cấu trúc dữ liệu đi qua Prisma migration.
 ```
@@ -114,7 +97,7 @@ docs
 *.sh text eol=lf
 ```
 
-**`.env.example`** — chỉ tên biến, không có giá trị thật (các bước sau thêm biến vào đây). Kiểm tra `.gitignore` đã chặn `.env*` (template có sẵn) và vẫn cho phép `.env.example`.
+**`.env.example`** — chỉ tên biến, không có giá trị thật (các bước sau thêm biến vào đây). `.gitignore` của template đã chặn `.env*`; thêm dòng `!.env.example` để file mẫu vẫn lên git.
 
 ## 5. Component theo preset
 
@@ -146,7 +129,7 @@ Không thêm component chưa dùng tới; thêm dần khi tính năng cần.
 ├── proxy.ts                 chặn trang khi chưa đăng nhập
 ├── prisma.config.ts
 ├── docker/entrypoint.sh  Dockerfile  .dockerignore  .gitattributes
-└── .env.local (không lên git)  .env.example
+└── .env (không lên git)  .env.example
 ```
 
 Ghi cấu trúc thực tế vào `docs/DESIGN.md` §3 sau khi dựng xong.

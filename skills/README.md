@@ -3,9 +3,9 @@ title: Skill Catalog
 doc_id: FDVC-K01
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.4
+version: 1.5
 created: 2026-11-05
-updated: 2026-11-06
+updated: 2026-11-09
 status: Released — cột "How to Get" chờ điền
 language: vi
 ---
@@ -20,7 +20,7 @@ language: vi
 
 | Skill | Workflow step | Capability | Users | How to Get |
 |---|---|---|---|---|
-| `init-project` | 3. Project Docs, 4. Prototype | Khởi tạo dự án: shadcn template Next.js (Inter, lucide, Tailwind 4, bản ổn định mới nhất), chốt phong cách theo loại hình sản phẩm thành `docs/STYLE.md`; dự án internal gắn sẵn Fado SSO, phân quyền theo SPEC, Supabase + Prisma 7, Dockerfile tự migrate cho `deploy-coolify`; dự án external dừng ở đăng nhập/dữ liệu để Technical Supporter quyết. **Thay thế `init-web`** | User, Supporter | [dist/init-project.skill](dist/init-project.skill) — xem §4 |
+| `init-project` | 3. Project Docs, 4. Prototype | Khởi tạo dự án ngay trong thư mục có sẵn `docs/`: `create-next-app .` + shadcn/ui (Inter, lucide, Tailwind 4, bản ổn định mới nhất), chốt phong cách theo loại hình sản phẩm thành `docs/STYLE.md`; dự án internal gắn sẵn Fado SSO, phân quyền theo SPEC, Supabase + Prisma 7, Dockerfile tự migrate cho `deploy-coolify`; sản phẩm có người dùng ngoài công ty thì dừng để Technical Supporter chuyển đội phát triển. **Thay thế `init-web`** | User, Supporter | [dist/init-project.skill](dist/init-project.skill) — xem §4 |
 | `publish-to-git` | 5. Iterate, 6. Release | Commit và push source code lên GitLab hoặc GitHub an toàn: tạo repository, commit, push; chặn secret file như `.env` | User | [điền] |
 | `minio-storage-integration` | 2. Scoping, 4. Prototype (khi có file upload) | Tích hợp S3-compatible object storage (MinIO, RustFS): upload, lưu metadata, resolve URL (proxy hoặc presigned URL), xoá file | User, Supporter | [điền] |
 | `deploy-coolify` | 6. Release | Deploy lên Coolify: phân tích source code để suy ra cấu hình, xin API token, repository, domain; tạo deploy key cho private repo; provision PostgreSQL riêng; set environment variables; chạy migration; monitor tới khi ứng dụng chạy | **Chỉ user internal** | [điền] |
@@ -62,9 +62,9 @@ Skill do bộ tài liệu này đóng gói nằm ở [dist/](dist/), mã nguồn
 
 | Skill | Version | File | Gọi bằng câu như |
 |---|---|---|---|
-| `brd-analyst` | 1.0.1 | `dist/brd-analyst.skill`, `.zip` | *"Dùng skill brd-analyst để lấy yêu cầu cho dự án quản lý nghỉ phép."* |
-| `brd-to-docs` | 1.0.0 | `dist/brd-to-docs.skill`, `.zip` | *"BRD duyệt rồi, dùng skill brd-to-docs sinh tài liệu dự án trong fanaro-erp/docs/."* |
-| `init-project` | 1.0.0 | `dist/init-project.skill`, `.zip` | *"Dùng skill init-project dựng dự án fanaro-erp theo BRD trong docs/."* |
+| `brd-analyst` | 1.0.2 | `dist/brd-analyst.skill`, `.zip` | *"Dùng skill brd-analyst để lấy yêu cầu cho dự án quản lý nghỉ phép."* |
+| `brd-to-docs` | 1.0.1 | `dist/brd-to-docs.skill`, `.zip` | *"BRD duyệt rồi, dùng skill brd-to-docs sinh tài liệu dự án trong fanaro-erp/docs/."* |
+| `init-project` | 1.1.0 | `dist/init-project.skill`, `.zip` | *"Dùng skill init-project dựng dự án fanaro-erp theo BRD trong docs/."* |
 
 Skill cũng tự kích hoạt khi user mô tả đúng nhu cầu. **`init-project` cần điền trước khi phân phối nội bộ:** secret của Fado SSO test client trong `references/fado-sso.md` §2 (để trống trong repo vì repo tài liệu có thể được chia sẻ ra ngoài).
 
@@ -77,3 +77,4 @@ Skill cũng tự kích hoạt khi user mô tả đúng nhu cầu. **`init-projec
 | 1.2 | 2026-11-06 | Thuan | Phát hành skill `brd-analyst` 1.0.0 (đóng gói tại `dist/`); thêm §4 hướng dẫn cài skill |
 | 1.3 | 2026-11-06 | Thuan | Phát hành `init-project` 1.0.0 thay `init-web` cho dự án vibecode; cập nhật workflow diagram |
 | 1.4 | 2026-11-06 | Thuan | Phát hành `brd-to-docs` 1.0.0 (thay đề xuất `init-docs`); `brd-analyst` 1.0.1 trỏ bàn giao sang `brd-to-docs` |
+| 1.5 | 2026-11-09 | Thuan | Chuyển sang `skills/` (FDVC), đổi tên thành README; `init-project` 1.1.0 dựng ngay trong thư mục dự án (`create-next-app .`, `.env`); `brd-analyst` 1.0.2, `brd-to-docs` 1.0.1 cập nhật mã tài liệu, đường dẫn; đóng gói lại `dist/` |

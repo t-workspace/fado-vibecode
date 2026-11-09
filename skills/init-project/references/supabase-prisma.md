@@ -36,7 +36,7 @@ Trấn an: *"Bạn không cần hiểu dòng này, chỉ cần gửi lại cho m
 
 ## 3. Biến môi trường
 
-`.env.local` (không lên git):
+`.env` (không lên git; Next.js và Prisma cùng đọc file này):
 
 ```
 DATABASE_URL="postgresql://postgres.<mã>:<mật-khẩu>@aws-…pooler.supabase.com:5432/postgres?sslmode=require"
@@ -54,11 +54,8 @@ DATABASE_URL=""
 `prisma.config.ts` (Prisma 7 không tự đọc `.env`):
 
 ```ts
-import { config } from "dotenv"
+import "dotenv/config"
 import { defineConfig } from "prisma/config"
-
-config({ path: ".env.local" })
-config()
 
 export default defineConfig({
   schema: "prisma/schema.prisma",

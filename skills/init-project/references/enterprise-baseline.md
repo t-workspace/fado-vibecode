@@ -139,4 +139,4 @@ Dự án cá nhân dùng GitHub: chuyển tương đương sang GitHub Actions.
 
 ## 8. README
 
-`README.md` (thay README mặc định của template): sản phẩm làm gì (một câu), yêu cầu máy (Node LTS, pnpm), `cp .env.example .env.local`, `pnpm install`, `pnpm db:migrate:dev`, `pnpm db:seed`, `pnpm dev`, danh sách biến môi trường (chỉ tên và mô tả), cách deploy (skill `deploy-coolify`). Tài liệu nghiệp vụ ở `docs/`.
+`README.md` (thay README mặc định của template): sản phẩm làm gì (một câu), yêu cầu máy (Node LTS, pnpm), `cp .env.example .env`, `pnpm install`, `pnpm db:migrate:dev`, `pnpm db:seed`, `pnpm dev`, danh sách biến môi trường (chỉ tên và mô tả), cách deploy (skill `deploy-coolify`). Tài liệu nghiệp vụ ở `docs/`.

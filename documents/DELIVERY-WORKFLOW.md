@@ -156,7 +156,7 @@ R = làm chính · A = quyết định, ký duyệt · C = tư vấn, review · 
 | **Mode** | Mức Xanh: **BRD Lite** (Overview, Features, Business Rules, Open Questions). Mức Vàng/Đỏ: **BRD Full** |
 | **Output** | `BRD.md` v0.x, status `Draft` |
 | **Gate** | BRD có đủ mục bắt buộc; mọi suy diễn của AI gắn `[Giả định]`, thông tin thiếu gắn `[Chưa xác nhận]` |
-| **Skill** | `brd-analyst` 1.0.1 (`skills/dist/brd-analyst.skill`) |
+| **Skill** | `brd-analyst` 1.0.2 (`skills/dist/brd-analyst.skill`) |
 
 ### 3.2 Phase 2 — Review & Baseline
 
@@ -224,7 +224,7 @@ Tên dự án viết thường, không dấu, nối gạch ngang; dùng chung ch
 |---|---|
 | **Output** | Dự án chạy được ở Local, giao diện đúng `STYLE.md`, đăng nhập được bằng từng role thử, repo GitLab có commit đầu |
 | **Gate** | AI đọc được `docs/GUIDE.md` và `docs/STYLE.md`; `SPEC.md` map đủ mọi mục BRD; `pnpm build` thành công; app chạy `localhost` |
-| **Skill** | `brd-to-docs` 1.0.0 (`skills/dist/brd-to-docs.skill`) cho 3.3.2; `init-project` 1.0.0 (`skills/dist/init-project.skill`) cho 3.3.3 |
+| **Skill** | `brd-to-docs` 1.0.1 (`skills/dist/brd-to-docs.skill`) cho 3.3.2; `init-project` 1.1.0 (`skills/dist/init-project.skill`) cho 3.3.3 |
 
 ### 3.4 Phase 4 — Vibecode Loop
 
@@ -330,10 +330,10 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 
 | Phase | Skill | Status | Ghi chú |
 |---|---|---|---|
-| 1 | `brd-analyst` | **Có (1.0.1)** — `skills/dist/` | Ba quy mô S / M / L; B0 profiling, 3 foundation decisions, P0/P1/P2, acceptance criteria, ID truy vết |
+| 1 | `brd-analyst` | **Có (1.0.2)** — `skills/dist/` | Ba quy mô S / M / L; B0 profiling, 3 foundation decisions, P0/P1/P2, acceptance criteria, ID truy vết |
 | 2 | `review-docs` | **Cần xây** | Checklist FDVC-D02 §2.3 + kiểm tra nhất quán, xuất bảng feedback |
-| 3 | `brd-to-docs` | **Có (1.0.0)** — `skills/dist/` | Thay đề xuất `init-workspace` / `init-docs`: sinh SPEC, DESIGN, BACKLOG, DECISIONS, GUIDE, AGENT từ BRD v1.0, giữ ID, Appendix BRD Coverage, cập nhật khi BRD re-baseline. `CLAUDE.md` và `STYLE.md` do `init-project` lo |
-| 3 | `init-project` | **Có (1.0.0)** — `skills/dist/` | Thay `init-web`: shadcn Next.js, `STYLE.md` theo loại hình, Fado SSO + RBAC theo SPEC, Supabase + Prisma 7, Dockerfile tự migrate; sản phẩm có user ngoài công ty thì dừng, chuyển TS |
+| 3 | `brd-to-docs` | **Có (1.0.1)** — `skills/dist/` | Thay đề xuất `init-workspace` / `init-docs`: sinh SPEC, DESIGN, BACKLOG, DECISIONS, GUIDE, AGENT từ BRD v1.0, giữ ID, Appendix BRD Coverage, cập nhật khi BRD re-baseline. `CLAUDE.md` và `STYLE.md` do `init-project` lo |
+| 3 | `init-project` | **Có (1.1.0)** — `skills/dist/` | Thay `init-web`: `create-next-app .` + shadcn/ui ngay trong thư mục dự án, `STYLE.md` theo loại hình, Fado SSO + RBAC theo SPEC, Supabase + Prisma 7, Dockerfile tự migrate; sản phẩm có user ngoài công ty thì dừng, chuyển TS |
 | 4, 5.1 | `publish-to-git` | Có sẵn | Lưu mốc ở Phase 4; tag release ở 5.1 |
 | 5.1 | `pre-release-check` | Đề xuất (FDVC-K01) | Gộp security check, P-10, go-live checklist |
 | 5.2 | `deploy-coolify` | Có sẵn | Internal |

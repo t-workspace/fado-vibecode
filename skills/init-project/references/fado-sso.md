@@ -38,7 +38,7 @@ Secret của test client **không ghi trong bộ tài liệu này** vì repo tà
 pnpm add jose
 ```
 
-`.env.local`:
+`.env`:
 
 ```
 OIDC_ISSUER="https://sso.fadoai.com/oidc"

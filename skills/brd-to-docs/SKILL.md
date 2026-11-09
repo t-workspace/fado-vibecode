@@ -2,7 +2,7 @@
 name: brd-to-docs
 description: Sinh bộ tài liệu dự án vibecode (SPEC.md, DESIGN.md, BACKLOG.md, DECISIONS.md, GUIDE.md, AGENT.md trong docs/) từ một BRD đã được duyệt (docs/BRD.md v1.0 Baseline), giữ nguyên mọi ID truy vết F-xx, BR-xx, UC-xx, Q-xx và tự co giãn theo quy mô S / M / L. Dùng skill này BẤT CỨ KHI NÀO người dùng nói "BRD duyệt rồi, làm gì tiếp", "sinh tài liệu từ BRD", "chuyển BRD thành SPEC", "tạo SPEC/DESIGN/BACKLOG", "điền docs/ cho dự án", "chuẩn bị tài liệu trước khi code", "lập backlog từ BRD", hoặc Technical Supporter làm Phase 3 Workspace Setup — kể cả khi họ không nói tên file nào. Cũng dùng khi BRD được re-baseline hoặc có amendment (v1.1, v2.0) và cần cập nhật tài liệu dự án theo. Không dùng để viết hay sửa BRD (dùng brd-analyst), dựng code (dùng init-project), hay cập nhật SPEC trong lúc vibecode một tính năng.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: Thuan
   source: vibecode FDVC-D01 §3.3.2, FDVC-D04, FDVC-T00 v1.1
 ---
