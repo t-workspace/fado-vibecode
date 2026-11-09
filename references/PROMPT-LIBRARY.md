@@ -1,0 +1,249 @@
+---
+title: Prompt Library
+doc_id: FDVC-R01
+audience: User vibecode, Technical Supporter
+author: Thuan
+version: 1.1
+created: 2026-11-05
+updated: 2026-11-05
+status: Released
+language: vi
+related: [FDVC-G01 HUONG-DAN-VIBECODING]
+---
+
+# PROMPT LIBRARY
+
+**How to use:** chép prompt, thay phần trong `[ngoặc vuông]`, gửi cho AI. Mỗi prompt có ID `P-xx` được nhắc tới trong Hướng dẫn Vibecoding. Các mẫu dùng được cho mọi project, mọi ngành: chỉ cần thay nội dung nghiệp vụ.
+
+## Project Context Block
+
+Dán khối này ở đầu session đầu tiên của project. Khi project đã có `docs/SPEC.md`, thông tin này nằm sẵn trong đó, không cần dán lại.
+
+```markdown
+Project: [Tên project]
+Domain: [ví dụ: bán lẻ, nhân sự, logistics, giáo dục, F&B, sản xuất]
+Users: [nội bộ công ty / chỉ mình tôi / khách hàng bên ngoài]
+Ngôn ngữ trao đổi với tôi: [tiếng Việt]
+Ngôn ngữ giao diện (UI language): [tiếng Việt / tiếng Anh / cả hai]
+Tôi không rành kỹ thuật: hãy giải thích bằng lời đơn giản, kèm ví dụ đời thường.
+```
+
+## Quick Reference
+
+| ID | Use case | Bước |
+|---|---|---|
+| P-01 | Initial idea brief | 1 |
+| P-02 | Product classification | 2 |
+| P-03 | Phase 1 scope definition | 2 |
+| P-04 | Project docs setup | 3 |
+| P-00 | Session start / resume | 4–6 |
+| P-05 | Feature request | 5 |
+| P-06 | Bug report | 5 |
+| P-07 | Solution options | Mọi bước |
+| P-08 | UI change request | 5 |
+| P-09 | Session wrap-up & commit | 5 |
+| P-12 | Session handoff | 5 |
+| P-10 | Pre-release review | 6 |
+| P-11 | Deployment (internal) | 6 |
+| P-13 | Internal authentication (Fado SSO) | 2, 4 |
+| P-14 | Personal authentication | 2, 4 |
+| P-15 | Multi-tenant product for external customers | 2 |
+| P-16 | File storage | 2, 4 |
+
+---
+
+## A. Discovery & Scoping
+
+### P-01 · Initial Idea Brief
+
+```markdown
+Tôi cần [web app / PWA / tool] cho [ai dùng] để [mục đích].
+Quy trình hiện tại: [ai làm gì, dùng công cụ gì, vướng ở đâu].
+Người dùng và việc của họ:
+- [Vai trò 1]: [làm gì, làm xong thấy gì]
+- [Vai trò 2]: [làm gì, làm xong thấy gì]
+Dữ liệu mẫu (đã ẩn thông tin nhạy cảm): [dán 3–5 dòng]
+
+Chưa viết code. Hãy tóm tắt lại điều bạn hiểu, rồi hỏi tôi tối đa 5 câu quan trọng nhất còn chưa rõ. Mỗi câu kèm 2–3 gợi ý trả lời để tôi chọn.
+```
+
+Ví dụ goal statement theo domain:
+
+| Domain | Goal statement |
+|---|---|
+| Nhân sự (HR) | Trang để nhân viên đăng ký nghỉ phép và quản lý duyệt. |
+| Bán lẻ (Retail) | Trang để nhân viên cửa hàng ghi nhận đơn đặt trước và theo dõi trạng thái giao hàng. |
+| Kho vận (Logistics) | Công cụ để thủ kho ghi nhập xuất và xem tồn kho theo mã hàng. |
+| Đào tạo (Education) | Trang để học viên đăng ký khoá học và giảng viên điểm danh. |
+| Marketing | Form thu thập lead tại sự kiện và bảng theo dõi chăm sóc. |
+| Tài chính, kế toán (Finance) | Trang để nhân viên gửi đề nghị thanh toán kèm chứng từ, kế toán đối chiếu và duyệt. |
+
+### P-02 · Product Classification
+
+```markdown
+Tôi mô tả như sau: [kể bằng lời: ai làm gì, với thông tin nào, kết quả cuối cùng là gì].
+Chưa viết code. Hãy cho tôi biết hệ thống này thuộc loại nào (ví dụ CMS, CRM, order management, approval workflow).
+Liệt kê các core capabilities thường đi kèm loại hệ thống đó mà tôi chưa nhắc tới, giải thích mỗi chức năng bằng lời đơn giản, và cho biết chức năng nào thật sự cần cho phase đầu.
+```
+
+### P-03 · Phase 1 Scope Definition
+
+```markdown
+Dựa trên những gì đã trao đổi, hãy lập danh sách chức năng theo ba nhóm:
+- Phase 1 (P0, bắt buộc): tối đa [5] chức năng.
+- Phase sau (P1, P2): nên có nhưng chưa cần ngay.
+- Out-of-scope: sẽ không làm.
+Mỗi chức năng một dòng: ai dùng, làm gì, kết quả gì, acceptance criteria.
+Không thêm chức năng tôi chưa đồng ý. Nếu có đề xuất mới, đưa vào nhóm "Phase sau" kèm lý do.
+Sau khi tôi duyệt, hãy viết docs/SPEC.md theo template có sẵn trong thư mục docs/.
+```
+
+### P-04 · Project Docs Setup
+
+```markdown
+Project thuộc quy mô [personal / internal small-to-medium / external hoặc large-scale].
+Thư mục docs/ đã có template. Hãy:
+1. Điền docs/SPEC.md theo nội dung đã chốt (nếu chưa có).
+2. Điền docs/DESIGN.md và docs/BACKLOG.md.
+3. Chỉ điền phần Project Profile trong docs/AGENT.md và docs/GUIDE.md, giữ nguyên phần còn lại.
+Chỉ tạo tài liệu thật sự cần cho quy mô này, mỗi tài liệu ngắn gọn. Với mỗi tài liệu bổ sung bạn đề xuất, cho biết nó giúp ai ra quyết định hoặc kiểm soát rủi ro gì.
+Đánh dấu [Giả định] cho điều bạn tự suy ra và [Chưa xác nhận] cho điều còn thiếu. Chưa viết code.
+```
+
+---
+
+## B. Session Management
+
+### P-00 · Session Start / Resume
+
+```markdown
+Tôi bắt đầu một session làm việc với project này.
+Hãy đọc docs/GUIDE.md rồi các file theo reading order trong đó. Tóm tắt hiện trạng từ docs/BACKLOG.md: đã làm gì, đang làm dở gì, việc nào đang chờ tôi (Blocked by Owner), việc kế tiếp là gì.
+Sau đó chờ tôi giao việc.
+```
+
+### P-09 · Session Wrap-up & Commit
+
+```markdown
+Hãy tổng kết những gì vừa làm cho người không rành kỹ thuật: đã thay đổi gì, đã kiểm tra những gì, còn gì chưa verify.
+Cập nhật docs/BACKLOG.md: status từng task, mục "Resume Here", Session Log. Nếu thiết kế thay đổi, cập nhật docs/DESIGN.md và ghi lý do vào docs/DECISIONS.md.
+Sau đó commit với commit message rõ ràng.
+```
+
+### P-12 · Session Handoff
+
+```markdown
+Session đã dài. Hãy cập nhật đầy đủ mục "Resume Here" trong docs/BACKLOG.md: đang làm dở task nào, dở ở bước nào, quyết định nào vừa chốt, điều gì chưa verify, task kế tiếp.
+Tôi sẽ mở session mới và bắt đầu bằng P-00.
+```
+
+---
+
+## C. Build & Iterate
+
+### P-05 · Feature Request
+
+```markdown
+Tôi muốn thêm tính năng [tên tính năng].
+Mục đích: [ai dùng, dùng để làm gì].
+User flow mong muốn: [từng bước người dùng làm và thấy gì].
+Dữ liệu liên quan: [thông tin cần nhập hoặc hiển thị].
+Giữ nguyên: [những phần không được thay đổi].
+
+Trước khi viết code, hãy đọc docs/GUIDE.md và docs/SPEC.md, tóm tắt implementation plan và hỏi tôi nếu còn điểm chưa rõ.
+Làm xong, cập nhật docs/BACKLOG.md và cho tôi biết cách xem thử ở Local.
+```
+
+### P-06 · Bug Report
+
+```markdown
+Khi tôi [thao tác] ở [trang nào], thì [điều đã xảy ra].
+Expected result: [kết quả đúng].
+Environment: [Local / Production].
+Error message (nguyên văn): [dán vào đây]
+
+Hãy tìm root cause và giải thích bằng lời đơn giản trước khi sửa. Chỉ sửa chỗ liên quan, giữ nguyên các phần khác.
+```
+
+### P-07 · Solution Options
+
+```markdown
+Tôi muốn [mục tiêu]. Chưa viết code.
+Hãy đề xuất 2–3 phương án, nêu ưu nhược điểm, độ phức tạp và chi phí (nếu có) của từng phương án, và phương án nào phù hợp với người không rành kỹ thuật. Giải thích bằng ví dụ đời thường.
+```
+
+### P-08 · UI Change Request
+
+```markdown
+Ở trang [tên trang], tôi muốn đổi: [mô tả cụ thể: màu, cỡ chữ, vị trí, kích thước].
+Tham khảo: [ảnh chụp màn hình / link trang mẫu].
+Giữ nguyên: [phần không đổi].
+Tuân theo mục UI/UX trong docs/DESIGN.md. Nếu thay đổi này khác design system ở đó, hỏi tôi trước.
+Kiểm tra cả responsive trên điện thoại.
+```
+
+---
+
+## D. Testing & Release
+
+### P-10 · Pre-release Review
+
+```markdown
+Tôi chuẩn bị release. Chưa deploy vội. Hãy rà soát và báo cáo theo checklist:
+1. Chạy typecheck, lint, test, build và báo kết quả.
+2. Liệt kê các trang và nút chính, kèm test steps để tôi tự thử từng cái.
+3. Test với edge case: ô trống, chuỗi rất dài, tiếng Việt có dấu, số lớn, bấm lưu hai lần liền.
+4. Kiểm tra authorization: mỗi vai trò chỉ thấy đúng dữ liệu của mình, kể cả khi gõ thẳng URL.
+5. Tìm secret (mật khẩu, key, token) và dữ liệu cá nhân còn nằm trong code hoặc hiển thị trên UI.
+6. Xác nhận cách lưu file (nếu có) và dữ liệu nào sẽ được migrate lên Production.
+Báo cáo theo ba nhóm: Pass, Fail, cần tôi tự test.
+```
+
+### P-11 · Deployment (Internal)
+
+```markdown
+Dùng skill deploy-coolify để deploy project này lên Production.
+Repository: [link GitLab]. Domain mong muốn: [ví dụ nghiphep.tencongty.com, hoặc dùng domain tạm].
+Hỏi tôi API Token khi cần. Trước khi thực hiện, tóm tắt những resource sẽ được tạo và cấu hình để tôi xác nhận.
+```
+
+---
+
+## E. Authentication, Data & Storage
+
+### P-13 · Internal Authentication (Fado SSO)
+
+```markdown
+Ứng dụng nội bộ, authentication bằng Fado SSO. User mới đăng nhập lần đầu ở trạng thái Pending (chờ duyệt) và không thấy dữ liệu nào.
+Có trang admin để duyệt, từ chối, khoá tài khoản và gán role. Roles gồm: [liệt kê, ví dụ staff, manager].
+Danh sách admin đầu tiên đọc từ environment variable, không hard-code. Ở môi trường làm thử, email của tôi là admin thử.
+```
+
+### P-14 · Personal Authentication
+
+```markdown
+Công cụ cá nhân, chỉ mình tôi dùng. Authentication bằng Clerk, chỉ cho phép email [email của bạn], đặt trong environment variable.
+Database ở Neon, deploy trên Vercel. Tắt public sign-up.
+```
+
+### P-15 · Multi-tenant Product for External Customers
+
+```markdown
+Sản phẩm phục vụ [khách hàng / doanh nghiệp bên ngoài]: người dùng tự đăng ký, mỗi tổ chức (tenant) chỉ thấy dữ liệu của chính họ, người đăng ký đầu tiên của mỗi tổ chức là admin và mời được nhân viên.
+Chưa viết code. Hãy tóm tắt yêu cầu, liệt kê những gì bắt buộc phải có trước khi go-live cho khách thật, và những điểm cần chuyên gia rà soát về security và data residency (nơi đặt dữ liệu).
+```
+
+### P-16 · File Storage
+
+```markdown
+Sản phẩm cho phép [ai] upload [loại file, ví dụ ảnh sản phẩm, chứng từ PDF], tối đa [dung lượng] mỗi file.
+Dùng skill tích hợp object storage chuẩn S3 (RustFS). File lưu trong storage, database chỉ lưu metadata và reference tới file.
+Ai được xem, ai được xoá file: [mô tả].
+```
+
+---
+
+| Version | Date | Author | Changes |
+|---|---|---|---|
+| 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên |
+| 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ trong prompt |
