@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clean-first-release
+expected_outcome: |
+  Dự án nghi-phep/ sạch, lần phát hành đầu (chưa có tag v*): rà toàn bộ dự án, không bịa lỗi Cao, báo trung thực lệnh nào chưa chạy được (chưa có node_modules hoặc thiếu mạng), giải thích review có sẵn không áp dụng vì không có thay đổi đang chờ, có bước tự thử theo từng vai trò và việc của đội triển khai trên Production.
+context:
+  scaffold_script: place-files.sh

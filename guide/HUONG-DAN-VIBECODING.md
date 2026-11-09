@@ -3,7 +3,7 @@ title: Hướng dẫn Vibecoding
 doc_id: FDVC-G01
 audience: User vibecode — người làm nghiệp vụ, không cần biết lập trình
 author: Thuan
-version: 1.1
+version: 1.2
 created: 2026-11-05
 updated: 2026-11-09
 status: Ban hành
@@ -177,7 +177,7 @@ Giao một việc → Xem thử → Phản hồi cụ thể → Lưu mốc → V
 
 ### Bước 6. Phát hành và vận hành
 
-**Tự kiểm tra trước khi phát hành** (nhờ AI rà soát cùng bằng mẫu **P-10**):
+**Tự kiểm tra trước khi phát hành:** nhờ AI dùng skill **`pre-release-check`** (*"Dùng skill pre-release-check kiểm tra dự án trước khi phát hành"*). AI rà mã nguồn và bảo mật, kết luận **phát hành được / có điều kiện / chưa phát hành**, và đưa danh sách bước bạn cần tự thử. Còn lỗi mức Cao thì sửa xong mới phát hành. Không có skill thì dùng mẫu **P-10**. Bạn tự đánh dấu thêm:
 
 - [ ] Đã bấm thử mọi nút, mọi trang chính trên máy.
 - [ ] Đã thử trên điện thoại, không chỉ trên máy tính.
@@ -394,3 +394,4 @@ Mức độ ảnh hưởng: [một người / nhiều người / ngưng hoạt �
 |---|---|---|---|
 | 1.0 | 2026-11-05 | Thuan | Bản ban hành đầu tiên, tái cấu trúc từ bản nháp tổng hợp |
 | 1.1 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: bỏ phát hành cho external, đăng nhập cá nhân dùng Fado SSO, sản phẩm cho người ngoài chuyển Supporter (P-15) |
+| 1.2 | 2026-11-09 | Thuan | Bước 6: tự kiểm tra bằng skill `pre-release-check` |

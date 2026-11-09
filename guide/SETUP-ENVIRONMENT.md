@@ -3,7 +3,7 @@ title: Project Folder & Environment Setup
 doc_id: FDVC-G02
 audience: User vibecode — làm một lần trước dự án đầu tiên
 author: Thuan
-version: 1.0
+version: 1.1
 created: 2026-11-09
 updated: 2026-11-09
 status: Draft
@@ -207,7 +207,7 @@ claude --version
 
 Lần đầu chạy `claude`, trình duyệt mở ra để bạn đăng nhập tài khoản Claude.
 
-**Cài skill của công ty:** làm theo [Skill Catalog](../skills/README.md). Tối thiểu cần: `brd-analyst`, `brd-to-docs`, `init-project`, `publish-to-git`, `deploy-coolify`.
+**Cài skill của công ty:** làm theo [Skill Catalog](../skills/README.md). Tối thiểu cần: `brd-analyst`, `brd-to-docs`, `init-project`, `publish-to-git`, `pre-release-check`, `deploy-coolify`.
 
 > **Nền tảng khác:** skill viết theo chuẩn mở Agent Skills (file `SKILL.md`), nên một số công cụ AI khác cũng đọc được, ví dụ VS Code / JetBrains có tiện ích Claude Code, hoặc Cursor, GitHub Copilot, OpenAI Codex. Công ty **hỗ trợ chính thức Claude Code**; dùng công cụ khác thì hỏi Technical Supporter trước.
 
@@ -284,3 +284,4 @@ Cộng thêm: đăng nhập được Fado SSO, GitLab công ty và supabase.com.
 | Phiên bản | Ngày | Tác giả | Thay đổi |
 |---|---|---|---|
 | 1.0 | 2026-11-09 | Thuan | Bản đầu tiên: thư mục dự án, cài đặt môi trường, tài khoản |
+| 1.1 | 2026-11-09 | Thuan | Thêm `pre-release-check` vào danh sách skill tối thiểu |

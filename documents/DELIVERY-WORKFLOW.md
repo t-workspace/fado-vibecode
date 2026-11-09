@@ -3,7 +3,7 @@ title: Vibecode Delivery Workflow
 doc_id: FDVC-D01
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 0.4
+version: 0.5
 created: 2026-11-06
 updated: 2026-11-09
 status: Draft — chờ review
@@ -256,7 +256,7 @@ Ghi delta **ngay khi thay đổi xảy ra** là cách chính để chống lệc
 |---|---|
 | **Output** | Báo cáo security check + checklist, git tag `vX.Y` |
 | **Gate** | Không còn finding mức Cao; VC đồng ý UAT; TS đồng ý go-live |
-| **Skill** | `pre-release-check` (đề xuất trong FDVC-K01, gộp security check + P-10 + FDVC-D06 §7), `publish-to-git` |
+| **Skill** | `pre-release-check` 1.0.0 (`skills/dist/pre-release-check.skill`: security check + P-10 + FDVC-D06 §7, báo cáo `docs/releases/PRE-RELEASE-*.md`), `publish-to-git` |
 
 ### 3.6 Phase 5.2 — Deploy & As-built
 
@@ -335,7 +335,7 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 | 3 | `brd-to-docs` | **Có (1.0.1)** — `skills/dist/` | Thay đề xuất `init-workspace` / `init-docs`: sinh SPEC, DESIGN, BACKLOG, DECISIONS, GUIDE, AGENT từ BRD v1.0, giữ ID, Appendix BRD Coverage, cập nhật khi BRD re-baseline. `CLAUDE.md` và `STYLE.md` do `init-project` lo |
 | 3 | `init-project` | **Có (1.1.0)** — `skills/dist/` | Thay `init-web`: `create-next-app .` + shadcn/ui ngay trong thư mục dự án, `STYLE.md` theo loại hình, Fado SSO + RBAC theo SPEC, Supabase + Prisma 7, Dockerfile tự migrate; sản phẩm có user ngoài công ty thì dừng, chuyển TS |
 | 4, 5.1 | `publish-to-git` | Có sẵn | Lưu mốc ở Phase 4; tag release ở 5.1 |
-| 5.1 | `pre-release-check` | Đề xuất (FDVC-K01) | Gộp security check, P-10, go-live checklist |
+| 5.1 | `pre-release-check` | **Có (1.0.0)** — `skills/dist/` | Script tĩnh S01–S15 + lint/typecheck/test/build/audit + checklist công ty A–G + `security-review` / `code-review` khi có thay đổi đang chờ; kết luận 3 mức, chỉ đọc và báo cáo |
 | 5.2 | `deploy-coolify` | Có sẵn | Internal |
 | 5.2 | `as-built-report` | **Cần xây** | Sinh RTM từ BRD + SPEC + CHANGELOG, đề xuất re-baseline |
 
@@ -356,3 +356,4 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 | 0.2 | 2026-11-06 | Thuan | Gộp `docs/` vào thư mục dự án (một repo); Phase 3 dùng `init-project` thay `init-web`; thêm `STYLE.md` |
 | 0.3 | 2026-11-06 | Thuan | Phase 3.3.2 dùng skill `brd-to-docs` (thay `init-workspace` cần xây) |
 | 0.4 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: bỏ nhánh external ở Phase 3, 5, open issues |
+| 0.5 | 2026-11-09 | Thuan | Phase 5.1 dùng skill `pre-release-check` 1.0.0 |

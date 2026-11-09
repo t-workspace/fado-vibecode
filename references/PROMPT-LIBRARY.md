@@ -3,7 +3,7 @@ title: Prompt Library
 doc_id: FDVC-R01
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.2
+version: 1.3
 created: 2026-11-05
 updated: 2026-11-09
 status: Released
@@ -188,6 +188,8 @@ Kiểm tra cả responsive trên điện thoại.
 
 ### P-10 · Pre-release Review
 
+Có skill `pre-release-check` thì dùng: *"Dùng skill pre-release-check kiểm tra dự án trước khi phát hành."* Skill làm đủ checklist dưới đây và ghi báo cáo vào `docs/releases/`. Không có skill thì dùng prompt:
+
 ```markdown
 Tôi chuẩn bị release. Chưa deploy vội. Hãy rà soát và báo cáo theo checklist:
 1. Chạy typecheck, lint, test, build và báo kết quả.
@@ -251,3 +253,4 @@ Ai được xem, ai được xoá file: [mô tả].
 | 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ trong prompt |
 | 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: P-14 Owner-only tool trên Fado SSO, P-15 chuyển Supporter thay multi-tenant; quy mô S/M/L |
+| 1.3 | 2026-11-09 | Thuan | P-10: ưu tiên skill `pre-release-check` |
