@@ -19,7 +19,7 @@ title: BRD — [Tên sản phẩm]
 version: 0.1
 status: Draft — chờ review
 scale: S | M | L
-feasibility: Xanh | Vàng | Đỏ
+feasibility: NN% · Xanh | Vàng | Đỏ
 requester: [Tên — email]
 created: [YYYY-MM-DD]
 updated: [YYYY-MM-DD]
@@ -32,7 +32,7 @@ updated: [YYYY-MM-DD]
 - **Người duyệt / stakeholder chính:** [Tên, vai trò] hoặc [Chưa xác nhận]
 - **Mốc thời gian mong muốn:** [...] hoặc [Chưa xác nhận]
 - **Quy mô:** [S / M / L] — [một câu lý do, ví dụ: "8 chức năng, 3 vai trò, 1 tích hợp"]
-- **Mức khả thi vibecode:** [Xanh / Vàng / Đỏ] — [lý do]
+- **Khả năng làm được bằng vibecode:** [NN%] ([Xanh / Vàng / Đỏ]) — Phase 1: [NN%] · Toàn bộ: [NN%] — [một câu lý do; chi tiết ở 7.1]
 
 ## 2. Tổng quan
 
@@ -55,8 +55,8 @@ updated: [YYYY-MM-DD]
 
 ### 2.5 Phạm vi [S]
 - **Trong phạm vi:** [...]
-- **Ngoài phạm vi:** [... — quan trọng để AI không tự làm thêm]
-- **Phase sau:** [...] (nếu có)
+- **Ngoài phạm vi:** [... — chỉ những gì user xác nhận không cần; quan trọng để AI không tự làm thêm]
+- **Phase sau:** [...] (nếu có — phần lớn hoặc khó đặt ở đây và vẫn được phân tích, không đẩy ra ngoài phạm vi)
 
 ## 3. Quy trình hiện tại & vấn đề
 > S: gộp 3.1–3.3 thành một đoạn ngắn. M, L: viết đủ ba mục.
@@ -147,8 +147,12 @@ updated: [YYYY-MM-DD]
 
 ## 7. Ước lượng, rủi ro, giả định
 
-### 7.1 Ước lượng sơ bộ [S]
-[Theo references/estimation.md. Bảng breakdown + mức tự tin + câu nhắc ước tính.]
+### 7.1 Ước lượng sơ bộ & khả năng làm được [S]
+[Theo references/estimation.md và references/feasibility.md. Bảng breakdown có cột Mức (A–E) và % vibecode làm được; dòng tổng Phase 1 và Toàn bộ phạm vi; mức tự tin; câu nhắc ước tính.]
+
+- **Phần vibecode làm được:** [...]
+- **Phần cần Technical Supporter / đội phát triển:** [hạng mục — ai làm] hoặc "Không có"
+- **Cách nâng khả năng:** [1–3 đề xuất kèm % sau khi đổi] hoặc "Không cần"
 
 ### 7.2 Rủi ro & hướng xử lý [M]
 | Rủi ro | Mức độ | Nguyên nhân | Hướng xử lý |
@@ -180,7 +184,7 @@ updated: [YYYY-MM-DD]
 
 ## Ghi chú điền từng mục
 
-- **Frontmatter `scale` và `feasibility`:** S thường là Xanh, M thường Vàng, L thường Đỏ. Ghi đúng mức đánh giá; nếu khác quy ước (ví dụ quy mô S nhưng có dữ liệu lương → Vàng), giải thích ở mục 1.
+- **Frontmatter `scale` và `feasibility`:** `feasibility` ghi % khả năng làm được của Phase 1 kèm màu, ví dụ `85% · Xanh`. Màu quy đổi từ % theo references/feasibility.md §3 (Xanh từ 70%, Vàng 50–69%, Đỏ dưới 50%), không suy từ quy mô; quy mô S vẫn có thể là Vàng nếu có hạng mục nặng (ví dụ dữ liệu lương). Không bao giờ ghi "không khả thi": phần khó nhất cũng có % và người làm.
 - **ID:** không đánh lại số khi xoá hoặc sắp xếp lại. Chức năng bị bỏ thì để nguyên ID, ghi "Bỏ — [lý do]" ở cột mô tả.
 - **Acceptance criteria:** viết được kiểm tra bằng tay, ví dụ *"Khi nhân viên gửi đơn nghỉ, quản lý trực tiếp nhận thông báo trong ứng dụng"*. Tránh câu mơ hồ kiểu *"hệ thống chạy nhanh"*.
 - **Mục 4.3:** ghi tên role đúng như user gọi (VD "Trưởng ca", không tự đổi thành "Manager").
@@ -210,4 +214,20 @@ Trích đoạn minh hoạ mức chi tiết của quy mô S (đăng ký nghỉ ph
 | ID | Quy tắc | Ví dụ | Áp dụng cho |
 |---|---|---|---|
 | BR-01 | Không gửi đơn nghỉ quá số ngày còn lại | Còn 2 ngày, xin 3 ngày → báo lỗi | F-01 |
+
+## 7.1 Ước lượng sơ bộ & khả năng làm được
+| Hạng mục | Chi tiết | Phiên | Mức | Vibecode làm được |
+|---|---|---|---|---|
+| Khởi tạo | Next.js, Fado SSO, database | 1–2 | A | 95% |
+| F-01 Gửi đơn nghỉ | Form + chặn trùng ngày | 1–2 | A | 95% |
+| F-02 Duyệt đơn | Duyệt / từ chối kèm lý do | 1 | A | 95% |
+| F-03 Ngày phép còn lại | Công thức BR-01 | 1 | B | 75% |
+| F-04 Xuất Excel | Theo tháng | 1 | A | 95% |
+| Thử nghiệm & chỉnh sửa | ~40% | 2–3 | A | 95% |
+| **Tổng** | | **7–10 phiên ≈ 2–3 tuần** | | **95%** (🟢 Xanh) |
+
+- **Phần vibecode làm được:** toàn bộ; Supporter rà công thức F-03 trước khi dùng dữ liệu thật.
+- **Phần cần Technical Supporter / đội phát triển:** Không có.
 ```
+
+(Tổng % có trọng số theo điểm giữa số phiên: (7,5×95 + 1×75) / 8,5 ≈ 93% → làm tròn 95%.)

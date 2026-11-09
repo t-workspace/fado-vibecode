@@ -3,7 +3,7 @@ title: Requirements Elicitation Process
 doc_id: FDVC-D02
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 1.2
+version: 1.3
 created: 2026-11-05
 updated: 2026-11-09
 status: Released
@@ -36,7 +36,7 @@ Trước khi hỏi về feature, xác định rõ đang hỗ trợ ai và đang 
 |---|---|---|
 | Technical proficiency | Non-technical / Technical | Non-technical: Supporter giữ toàn bộ technical decision, AI giao tiếp bằng plain language. Technical: user tự review `DESIGN.md` |
 | Customer type | Individual / Business | Quyết định authentication strategy (FDVC-D05) và documentation level (FDVC-D04) |
-| User scope | Trong công ty / Có user ngoài công ty | Trong công ty: self-deploy lên Coolify, dùng Fado SSO. Có user ngoài công ty: out of scope FDVC (FDVC-D05 §5), ghi nhận BRD rồi chuyển đội phát triển |
+| User scope | Trong công ty / Có user ngoài công ty | Trong công ty: self-deploy lên Coolify, dùng Fado SSO. Có user ngoài công ty: vẫn lập BRD đầy đủ và chấm % (§5); phần dành cho người ngoài là mức D, đội phát triển làm chính (FDVC-D05 §5), phần nội bộ chấm như bình thường |
 | User tier (internal) | BOD / Department manager / Staff | BOD: dashboard, reporting, full data visibility, ít thao tác. Manager: approval, team monitoring. Staff: data entry hằng ngày, cần nhanh và mobile-first |
 | Product type | Software (Web app, PWA) / Tool / Skill | Default là Web app. PWA khi cần dùng như app trên điện thoại. Desktop hoặc native app chỉ khi có lý do bắt buộc |
 
@@ -69,7 +69,7 @@ As-is process: [mô tả] · Pain points: [mô tả, kèm số liệu nếu có]
 Requested features: [liệt kê theo lời user]
 Data: [entity và field chính] · Legacy data migration: [có/không, nguồn]
 Authentication: [Strategy 1 / 1A] · File storage: [có/không] · Integrations: [không / tên hệ thống]
-Constraints: [deadline, quy định, hạ tầng] · Feasibility level dự kiến: [1–4]
+Constraints: [deadline, quy định, hạ tầng] · Khả năng làm được dự kiến: [NN% · Green/Yellow/Red] (§5)
 Open questions: [liệt kê]
 ```
 
@@ -80,7 +80,7 @@ Gửi questionnaire cho user (Google Form, file hoặc chat). Các câu đánh d
 | # | Question | Options |
 |---|---|---|
 | 1 | Sản phẩm giúp bạn làm việc gì? | Trả lời một câu |
-| 2 ★ | Ai sẽ dùng? | Chỉ tôi · Nhân viên bộ phận tôi · Nhiều bộ phận · Khách hàng hoặc đối tác bên ngoài (→ out of scope, P-15) |
+| 2 ★ | Ai sẽ dùng? | Chỉ tôi · Nhân viên bộ phận tôi · Nhiều bộ phận · Khách hàng hoặc đối tác bên ngoài (→ vẫn lập BRD, phần cho người ngoài mức D; P-15) |
 | 3 ★ | Khoảng bao nhiêu người dùng? | 1 · 2–20 · 21–50 · 51–500 · Trên 500 |
 | 4 | Hiện bạn đang làm việc này bằng gì? | Excel, Google Sheets · Giấy tờ · Email, Zalo · Phần mềm khác: ___ |
 | 5 ★ | Sản phẩm có cần ghi nhớ thông tin không? | Không · Có, ít · Có, nhiều và cần báo cáo |
@@ -107,6 +107,8 @@ Vận hành theo [references/ba-assistant/README.md](../references/ba-assistant/
 - [ ] Business rules (BRD §4.4) có ví dụ số cụ thể.
 - [ ] Open questions (BRD §7) có owner và deadline trả lời.
 - [ ] Estimate phù hợp với delivery model thực tế (vibecode hay dev team).
+- [ ] Có % khả năng làm được cho Phase 1 và toàn bộ scope (BRD §1, §7.1); mỗi hạng mục có mức A–E; hạng mục C, D có người làm.
+- [ ] Mọi phần user nêu có mặt trong BRD (Phase 1 hoặc Phase sau); out-of-scope chỉ gồm thứ user xác nhận không cần.
 
 ## 3. B2 — Consolidation & Scope Baseline
 
@@ -152,25 +154,42 @@ User thường mô tả bằng danh sách feature, trong khi thực chất đó 
 
 > Product kết hợp nhiều category (ví dụ CMS + CRM) thường ở level Yellow trở lên: chia phase theo từng category. ERP luôn ở level Red.
 
-## 5. Feasibility Assessment
+## 5. Feasibility Assessment — Khả năng làm được (%)
 
-Dùng ma trận sáu factor tại **FDVC-G01 mục 3** (cùng ngưỡng), quy đổi sang bốn level:
+**Nguyên tắc:** FDVC không có kết luận "không làm được". Mọi yêu cầu đều được phân tích thành BRD và chấm **% khả năng làm được bằng vibecode**: bao nhiêu phần công sức user cùng AI làm được, phần còn lại ai làm. Scope lớn không phải lý do bỏ phân tích BRD — scope càng lớn càng cần BRD đầy đủ để chia phase và chia người làm. Phương pháp chi tiết (dùng chung với skill `brd-analyst`): `skills/brd-analyst/references/feasibility.md`.
 
-| Level | Condition | Vibecode feasibility (estimate) | Supporter action |
-|---|---|---|---|
-| **1 · Green** | Mọi factor ở cột "Tự làm được" | 70–100% | User tự làm theo FDVC-G01; Supporter hỗ trợ on-demand |
-| **2 · Yellow** | Có factor ở cột "Làm theo giai đoạn" | 50–70% | Build MVP nhỏ, chia phase; review `DESIGN.md` và authorization trước khi dùng production data |
-| **3 · Red** | Có factor ở cột "Cần hỗ trợ kỹ thuật" | 20–50% | Co-design từ đầu; dùng Method 3 (BRD); cân nhắc chuyển dev team |
-| **4 · Not feasible** | Vi phạm pháp luật hoặc security policy, hoặc không thực hiện được với nguồn lực hiện có | — | Từ chối, giải thích lý do, đề xuất phương án thay thế nếu có |
+### 5.1 Chấm từng hạng mục
 
-**Risk amplifiers** (cân nhắc nâng một level): deadline gấp; legacy data lớn cần migrate; business process chưa thống nhất giữa các bộ phận.
+Liệt kê toàn bộ hạng mục trong scope (mọi feature `F-xx` ở mọi phase, cộng setup, auth/RBAC, từng integration, legacy data migration, notification, deploy), mỗi hạng mục một mức:
+
+| Mức | Dấu hiệu | Vibecode làm được (giá trị tính) |
+|---|---|---|
+| **A — Làm trực tiếp** | CRUD, form, list, report đơn giản, Excel export, approval 1–2 cấp, in-app/email notification, Fado SSO theo `init-project` | 90–100% (95%) |
+| **B — Làm được, Supporter review** | Data-scope RBAC, công thức tiền / tồn kho / hoa hồng, approval nhiều cấp có rẽ nhánh, import legacy data, dữ liệu nhạy cảm, dashboard nhiều nguồn | 70–85% (75%) |
+| **C — Supporter co-build** | Integration có API, two-way sync, real-time, trên 500 concurrent users, file lớn, scheduled job phức tạp | 40–60% (50%) |
+| **D — Dev team làm chính** | Online payment, native app, user ngoài công ty (§1 User scope), hệ thống cũ không API, AI/ML riêng, nghiệp vụ chuẩn mực chuyên ngành (kế toán, y tế) | 10–30% (20%) |
+| **E — Cần điều chỉnh yêu cầu** | Dạng hiện tại vi phạm pháp luật hoặc security policy | 0% ở dạng hiện tại; đề xuất cách điều chỉnh rồi chấm lại theo A–D |
+
+### 5.2 Tính và quy đổi
+
+`Khả năng = Σ(% × công sức) / Σ công sức`, công sức lấy điểm giữa estimate (phiên hoặc man-days). Tính riêng **Phase 1** và **toàn bộ scope**. **Risk amplifiers** trừ 5 điểm mỗi yếu tố, tối đa 20: deadline gấp; legacy data lớn cần migrate; business process chưa thống nhất giữa các bộ phận; từ 3 open question ảnh hưởng scope. Làm tròn 5%.
+
+| Khả năng (Phase 1) | Level | Supporter action |
+|---|---|---|
+| 85–100% | **1 · Green** | User tự làm theo FDVC-G01; Supporter hỗ trợ on-demand |
+| 70–84% | **1 · Green** | User tự làm; Supporter review các hạng mục mức B trước khi dùng production data |
+| 50–69% | **2 · Yellow** | Chia phase, Phase 1 gom hạng mục A, B; review `DESIGN.md` và authorization; co-design hạng mục C |
+| 30–49% | **3 · Red** | Co-design từ đầu; dùng Method 3 (BRD); vibecode làm hạng mục A, B, phần C, D giao Supporter hoặc dev team |
+| Dưới 30% | **3 · Red** | Vibecode làm prototype để chốt nghiệp vụ và các hạng mục A; dev team build sản phẩm chính với BRD làm input |
+
+Mọi đánh giá kèm 1–3 cách **nâng %** (Excel import/export thay integration, one-way thay two-way sync, single-level approval trước, nhân viên gửi link/QR thanh toán thay payment gateway cho khách, PWA thay native app) và % sau khi đổi; user quyết định có đổi không.
 
 ## 6. B3 — Definition of Ready
 
 Chỉ chuyển sang Bước 3 của user (project docs setup, build prototype) khi đủ:
 
 - [ ] `SPEC.md` đã được user approve.
-- [ ] Đã ghi feasibility level và rationale.
+- [ ] Đã ghi % khả năng làm được, level và rationale (§5).
 - [ ] Đã chốt authentication strategy và có dùng file storage hay không.
 - [ ] Đã chọn documentation level theo project scale (FDVC-D04 §3).
 - [ ] Phase 1 tối đa 5 feature P0, mỗi feature có acceptance criteria.
@@ -182,3 +201,4 @@ Chỉ chuyển sang Bước 3 của user (project docs setup, build prototype) k
 | 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ chuyên ngành; bổ sung mapping questionnaire sang SPEC |
 | 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: User scope thay Deployment scope, Strategy 1/1A |
+| 1.3 | 2026-11-09 | Thuan | §5 chấm khả năng làm được theo % (mức A–E từng hạng mục, có trọng số công sức), bỏ level "Not feasible"; scope lớn hoặc có user ngoài công ty vẫn lập BRD đầy đủ; thêm checklist % vào §2.3, §6 |

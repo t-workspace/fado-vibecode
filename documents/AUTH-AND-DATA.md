@@ -3,7 +3,7 @@ title: Authentication & Data Strategy
 doc_id: FDVC-D05
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 2.0
+version: 2.1
 created: 2026-11-05
 updated: 2026-11-09
 status: Released — §6 chờ xác nhận
@@ -86,7 +86,7 @@ Sản phẩm có end user là khách hàng, đối tác hoặc người ngoài c
 
 Supporter làm:
 
-1. Ghi nhận nhu cầu bằng BRD như bình thường (skill `brd-analyst`), đánh dấu feasibility 🔴.
+1. Lập BRD đầy đủ như bình thường (skill `brd-analyst`) và chấm % khả năng làm được (FDVC-D02 §5): phần cho người ngoài mức D, phần nội bộ đi kèm (quản trị, báo cáo cho nhân viên) chấm như bình thường.
 2. Chuyển BRD cho [điền: đội phát triển phụ trách sản phẩm ra bên ngoài] để đánh giá và chọn giải pháp.
 3. User vibecode có thể làm **prototype không có dữ liệu thật** để minh hoạ ý tưởng, không phát hành.
 
@@ -104,3 +104,4 @@ Trang giới thiệu tĩnh (không đăng nhập, không lưu dữ liệu) cho n
 | 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên, gộp từ tài liệu "Triển khai dữ liệu và đăng nhập" |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ chuyên ngành |
 | 2.0 | 2026-11-09 | Thuan | Chỉ phục vụ nội bộ Fado: bỏ Strategy 2A (Clerk/Neon/Vercel) và 2B (multi-tenant), thêm 1A Owner-only trên Fado SSO, §5 Out of Scope cho sản phẩm có user ngoài công ty |
+| 2.1 | 2026-11-09 | Thuan | §5 bước 1: chấm % khả năng làm được (phần cho người ngoài mức D, phần nội bộ chấm bình thường) thay cho gắn cứng 🔴 |

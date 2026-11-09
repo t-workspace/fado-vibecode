@@ -1,6 +1,6 @@
 # Estimation
 
-Ước lượng giúp user và Technical Supporter quyết định có nên làm, làm theo phase nào, và có cần chuyển dev team không. Đây là con số để **ra quyết định sơ bộ**, không phải cam kết.
+Ước lượng giúp user và Technical Supporter quyết định làm theo phase nào, phần nào vibecode làm và phần nào cần Supporter hoặc dev team. Đây là con số để **ra quyết định sơ bộ**, không phải cam kết. Bảng ước lượng cũng là cơ sở tính **% khả năng làm được** ([feasibility.md](feasibility.md)): mỗi hạng mục thêm cột Mức (A–E) và % vibecode làm được.
 
 ## 1. Chọn cách ước lượng theo quy mô
 
@@ -10,7 +10,7 @@
 | M | Công sức vibecode + thời gian Technical Supporter review | Có các điểm cần Supporter rà soát (phân quyền, dữ liệu thật) |
 | L | Công sức vibecode cho Phase 1 **và** man-days nếu chuyển dev team | Để Supporter so sánh hai hướng và quyết định |
 
-Stack chuẩn vibecode: Next.js full-stack, Prisma, PostgreSQL, Fado SSO (internal), deploy lên Coolify. Yêu cầu nằm ngoài stack (app native, real-time nặng, AI/ML riêng, thanh toán) thì ghi vào rủi ro và đánh dấu phần ước lượng đó là ước tính thô.
+Stack chuẩn vibecode: Next.js full-stack, Prisma, PostgreSQL, Fado SSO (internal), deploy lên Coolify. Yêu cầu nằm ngoài stack (app native, real-time nặng, AI/ML riêng, thanh toán) vẫn được ước lượng: ghi vào rủi ro, đánh dấu phần ước lượng đó là ước tính thô, và chấm mức C hoặc D ở bảng khả năng làm được.
 
 ## 2. Công sức vibecode
 
@@ -34,13 +34,15 @@ Một **phiên** = khoảng 1–2 giờ user làm việc cùng AI cho một vi�
 
 **Trình bày:**
 
-| Hạng mục | Chi tiết | Phiên (min–max) |
-|---|---|---|
-| Khởi tạo | Next.js, Fado SSO, database | 1–2 |
-| F-01 Gửi đơn nghỉ | Form + validate trùng ngày | 1–2 |
-| … | | |
-| Thử nghiệm & chỉnh sửa | ~40% | … |
-| **Tổng** | | **? – ? phiên ≈ ? – ? tuần** (giả định 3–5 phiên/tuần) |
+| Hạng mục | Chi tiết | Phiên (min–max) | Mức | Vibecode làm được |
+|---|---|---|---|---|
+| Khởi tạo | Next.js, Fado SSO, database | 1–2 | A | 95% |
+| F-01 Gửi đơn nghỉ | Form + validate trùng ngày | 1–2 | A | 95% |
+| … | | | | |
+| Thử nghiệm & chỉnh sửa | ~40% | … | | |
+| **Tổng** | | **? – ? phiên ≈ ? – ? tuần** (giả định 3–5 phiên/tuần) | | **?%** |
+
+Dự án nhiều phase: một dòng tổng cho Phase 1 và một dòng cho toàn bộ phạm vi. Phase sau chưa đủ chi tiết thì ước lượng theo module, ghi mức tự tin Thấp — vẫn phải có số.
 
 ## 3. Man-days dev team (chỉ quy mô L)
 
@@ -63,7 +65,7 @@ Breakdown theo màn hình, API, module. Mốc tham khảo — Tech lead hiệu c
 
 **Hạng mục bắt buộc phải xét** (ghi 0 hoặc "không áp dụng" kèm lý do nếu không cần): thiết kế UI/UX; kiểm thử và sửa lỗi; UAT cùng user; deploy và cấu hình môi trường; chuyển đổi dữ liệu cũ; quản lý dự án, họp, tài liệu; dự phòng 15–25% tuỳ rủi ro.
 
-Tổng Phase 1 vượt khoảng **60 man-days** → khuyến nghị chia nhỏ thêm hoặc chuyển dev team.
+Tổng Phase 1 vượt khoảng **60 man-days** → khuyến nghị chia nhỏ thêm, và dùng bảng khả năng làm được để chỉ rõ hạng mục nào giao dev team. Ước lượng cho toàn bộ phạm vi vẫn ghi đủ, không dừng ở Phase 1.
 
 ## 4. Mức độ tự tin
 

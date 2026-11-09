@@ -3,7 +3,7 @@ title: Integration Guide — Fado SSO, RustFS, Third-party
 doc_id: FDVC-G04
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.0
+version: 1.1
 created: 2026-11-09
 updated: 2026-11-09
 status: Draft
@@ -205,7 +205,7 @@ Mức 🔴: liên quan sổ sách kế toán và hoá đơn có giá trị pháp
 
 Cổng thanh toán phổ biến ở Việt Nam: VNPay, MoMo, ZaloPay, PayOS (chuyển khoản VietQR). Mức 🔴: **không tự đưa lên bản thật**, Supporter phải rà soát.
 
-**Phạm vi trong FDVC:** công cụ nội bộ để **nhân viên** tạo yêu cầu thanh toán hoặc mã QR gửi khách (qua tin nhắn, in trên phiếu), rồi tự ghi nhận khi khách đã trả và đối soát. Trang web cho **khách tự đăng nhập, tự đặt hàng, tự thanh toán** là sản phẩm có người dùng ngoài công ty: out of scope, chuyển Supporter (mẫu P-15).
+**Phạm vi trong FDVC:** công cụ nội bộ để **nhân viên** tạo yêu cầu thanh toán hoặc mã QR gửi khách (qua tin nhắn, in trên phiếu), rồi tự ghi nhận khi khách đã trả và đối soát. Trang web cho **khách tự đăng nhập, tự đặt hàng, tự thanh toán** là sản phẩm có người dùng ngoài công ty: vẫn lập BRD (mẫu P-15), phần cho khách do đội phát triển làm chính, phần nội bộ đi kèm bạn vẫn tự làm được.
 
 **Luồng chuẩn**
 
@@ -284,3 +284,4 @@ Với mọi hệ thống khác (vận chuyển, ngân hàng, Zalo OA, email/SMS,
 | Phiên bản | Ngày | Tác giả | Thay đổi |
 |---|---|---|---|
 | 1.0 | 2026-11-09 | Thuan | Bản đầu tiên: Fado SSO, RustFS, MISA, thanh toán online, API mở rộng |
+| 1.1 | 2026-11-09 | Thuan | Thanh toán: trang cho khách tự thanh toán vẫn lập BRD (P-15), đội phát triển làm phần cho khách |

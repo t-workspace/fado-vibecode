@@ -37,7 +37,13 @@ Dựa trên đánh giá độ phức tạp ở `core.md`:
 - Khi bỏ hoặc rút gọn một nhóm, mục tương ứng trong BRD vẫn phải có, ghi [Giả định] hoặc [Chưa xác nhận] cho phần chưa hỏi.
 
 ### 0.5 Xử lý phạm vi lớn
-Nếu yêu cầu quá lớn (nhiều module độc lập, ước tính sơ bộ vượt khoảng 60 man-days, hoặc có nhiều nhóm người dùng khác hẳn nhau): đề xuất chia phase (MVP trước, mở rộng sau), hỏi user chọn phase nào đưa vào BRD này, và ghi phần còn lại vào Out-of-scope hoặc "Phase sau".
+Phạm vi lớn **không phải lý do bỏ phân tích**. Nếu yêu cầu quá lớn (nhiều module độc lập, ước tính sơ bộ vượt khoảng 60 man-days, hoặc có nhiều nhóm người dùng khác hẳn nhau): vẫn khai thác và ghi BRD cho **toàn bộ phạm vi**, đề xuất chia phase (MVP trước, mở rộng sau) và hỏi user chọn phần nào vào Phase 1. Phase 1 đặc tả đầy đủ; các phase sau vẫn có danh sách tính năng, quy tắc chính đã biết, tích hợp, ước lượng theo module và câu hỏi mở. Phần lớn hoặc khó ghi vào "Phase sau", **không** đẩy vào Out-of-scope. Out-of-scope chỉ gồm những gì user xác nhận không cần.
+
+### 0.6 Đánh giá khả năng làm được (%)
+Không bao giờ kết luận "không làm được" hay "không khả thi". Luôn chấm **khả năng làm được bằng vibecode theo %**:
+- Mỗi hạng mục trong bảng ước lượng gán một mức: **A** làm trực tiếp (95%) — form, danh sách, báo cáo đơn giản, xuất Excel, duyệt 1–2 cấp; **B** làm được, cần Supporter rà (75%) — phân quyền theo phạm vi dữ liệu, công thức tiền/tồn kho, duyệt nhiều cấp, import dữ liệu cũ, dữ liệu nhạy cảm; **C** Supporter cùng làm (50%) — tích hợp có API, đồng bộ hai chiều, real-time, trên 500 người dùng cùng lúc; **D** đội phát triển làm chính (20%) — thanh toán online, app native, người dùng ngoài công ty, hệ thống cũ không API, AI/ML riêng; **E** cần điều chỉnh yêu cầu (0% ở dạng hiện tại) — vi phạm pháp luật hoặc chính sách bảo mật, đề xuất cách điều chỉnh, các phần khác vẫn phân tích.
+- Khả năng tổng = trung bình có trọng số theo công sức (điểm giữa man-days) của các hạng mục; tính cho Phase 1 và toàn bộ phạm vi. Trừ 5 điểm cho mỗi rủi ro (deadline gấp, dữ liệu cũ lớn, quy trình chưa thống nhất, từ 3 câu hỏi mở ảnh hưởng phạm vi), tối đa 20. Làm tròn 5%.
+- Quy đổi màu: từ 70% Xanh, 50–69% Vàng, dưới 50% Đỏ. Luôn ghi phần vibecode làm được, phần cần Supporter / đội phát triển, và 1–3 cách nâng % (VD: xuất nhập Excel thay tích hợp, đồng bộ một chiều thay hai chiều).
 
 ---
 
@@ -284,21 +290,27 @@ Khi đã thu thập đủ thông tin, tổng hợp BRD theo đúng cấu trúc M
 
 ### 6.1 Breakdown theo hạng mục
 
-| Hạng mục | Chi tiết công việc | Man-days (min–max) |
-|---|---|---|
-| Thiết kế UI/UX | [Các màn hình cần thiết kế] | ? – ? |
-| Frontend (Next.js) | [Từng màn hình/component chính, kèm số ngày từng phần] | ? – ? |
-| Backend (NestJS) | [Từng API/module/service chính, kèm số ngày từng phần] | ? – ? |
-| Database / Setup (SQL + Docker) | [Schema design, migration, Docker setup] | ? – ? |
-| Tích hợp hệ thống ngoài | [Tên hệ thống, loại tích hợp] | ? – ? |
-| Chuyển đổi dữ liệu cũ | [Nguồn, khối lượng] | ? – ? |
-| Kiểm thử & sửa lỗi | [Phạm vi test] | ? – ? |
-| UAT & chỉnh sửa theo feedback | [Số vòng dự kiến] | ? – ? |
-| Triển khai & quản lý dự án | [Deploy, cấu hình, họp] | ? – ? |
-| Dự phòng (buffer) | [% áp dụng và lý do] | ? – ? |
-| **Tổng** | | **? – ?** |
+| Hạng mục | Chi tiết công việc | Man-days (min–max) | Mức (A–E) | Vibecode làm được |
+|---|---|---|---|---|
+| Thiết kế UI/UX | [Các màn hình cần thiết kế] | ? – ? | | |
+| Frontend (Next.js) | [Từng màn hình/component chính, kèm số ngày từng phần] | ? – ? | | |
+| Backend (NestJS) | [Từng API/module/service chính, kèm số ngày từng phần] | ? – ? | | |
+| Database / Setup (SQL + Docker) | [Schema design, migration, Docker setup] | ? – ? | | |
+| Tích hợp hệ thống ngoài | [Tên hệ thống, loại tích hợp] | ? – ? | | |
+| Chuyển đổi dữ liệu cũ | [Nguồn, khối lượng] | ? – ? | | |
+| Kiểm thử & sửa lỗi | [Phạm vi test] | ? – ? | | |
+| UAT & chỉnh sửa theo feedback | [Số vòng dự kiến] | ? – ? | | |
+| Triển khai & quản lý dự án | [Deploy, cấu hình, họp] | ? – ? | | |
+| Dự phòng (buffer) | [% áp dụng và lý do] | ? – ? | | |
+| **Tổng Phase 1** | | **? – ?** | | **?%** |
+| **Tổng toàn bộ phạm vi** | | **? – ?** | | **?%** |
 
 **Mức độ tự tin của ước lượng:** [Cao / Trung bình / Thấp] — [Lý do, ví dụ: còn N mục [Chưa xác nhận] ảnh hưởng tới estimate]
+
+**Khả năng làm được bằng vibecode:** [NN%] ([Xanh / Vàng / Đỏ]) — theo mục 0.6
+- **Phần vibecode làm được:** [...]
+- **Phần cần Technical Supporter / đội phát triển:** [hạng mục — ai làm] hoặc "Không có"
+- **Cách nâng khả năng:** [1–3 đề xuất kèm % sau khi đổi]
 
 ### 6.2 Rủi ro & Phương án xử lý
 

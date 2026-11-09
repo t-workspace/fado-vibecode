@@ -33,7 +33,8 @@ Bảng tóm tắt để người đọc BRD biết mỗi mục sẽ đi về đ�
 | 4.6 Thông báo | §6 Functional Requirements; §10 Non-functional |
 | 5. Ba quyết định nền tảng | `DESIGN.md` (authentication, data, file storage) |
 | 6. Phi chức năng | §10 Non-functional Requirements; `DESIGN.md` |
-| 7.1–7.2 Ước lượng, rủi ro | `BACKLOG.md` milestones; rủi ro lớn ghi `DECISIONS.md` |
+| 1. Khả năng làm được (%) | `AGENT.md` Feasibility level |
+| 7.1–7.2 Ước lượng, khả năng làm được, rủi ro | `BACKLOG.md` milestones (hạng mục mức C, D ghi người làm); rủi ro lớn ghi `DECISIONS.md` |
 | 7.3 Giả định; 8. Câu hỏi còn mở | §12 Open Questions & Assumptions |
 | 9. Lộ trình phase | `BACKLOG.md` milestones |
 

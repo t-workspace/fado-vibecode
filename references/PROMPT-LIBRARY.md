@@ -3,7 +3,7 @@ title: Prompt Library
 doc_id: FDVC-R01
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.4
+version: 1.5
 created: 2026-11-05
 updated: 2026-11-09
 status: Released
@@ -47,7 +47,7 @@ Tôi không rành kỹ thuật: hãy giải thích bằng lời đơn giản, k�
 | P-11 | Deployment (internal) | 6 |
 | P-13 | Internal authentication (Fado SSO) | 2, 4 |
 | P-14 | Owner-only tool (Fado SSO) | 2, 4 |
-| P-15 | Users outside the company (chuyển Supporter) | 2 |
+| P-15 | Users outside the company (lập BRD, chấm %, chuyển Supporter) | 2 |
 | P-16 | File storage | 2, 4 |
 
 ---
@@ -236,13 +236,15 @@ nhưng chỉ cho phép email trong owner list (đọc từ environment variable,
 Không cần trang duyệt người dùng. Ở môi trường làm thử, email của tôi nằm trong owner list.
 ```
 
-### P-15 · Users Outside the Company (Out of Scope)
+### P-15 · Users Outside the Company
 
 ```markdown
 Sản phẩm này có người dùng ngoài công ty: [khách hàng / đối tác / ứng viên…].
-Chưa viết code. Hãy tóm tắt nhu cầu thành một trang để tôi gửi Technical Supporter: ai dùng, làm gì,
-dữ liệu nào được thu thập, và các câu hỏi cần đội phát triển quyết định (đăng nhập cho người ngoài,
-tách dữ liệu giữa các tổ chức, dữ liệu cá nhân, tên miền).
+Chưa viết code. Dùng skill brd-analyst lập BRD đầy đủ cho toàn bộ nhu cầu để tôi gửi Technical Supporter:
+ai dùng, làm gì, dữ liệu nào được thu thập. Chấm % khả năng làm được bằng vibecode cho từng phần,
+tách phần nội bộ tôi tự làm được và phần đội phát triển cần làm chính, đề xuất cách nâng % nếu có,
+và ghi các câu hỏi cần đội phát triển quyết định (đăng nhập cho người ngoài, tách dữ liệu giữa các tổ chức,
+dữ liệu cá nhân, tên miền).
 ```
 
 ### P-16 · File Storage
@@ -262,3 +264,4 @@ Ai được xem, ai được xoá file: [mô tả].
 | 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: P-14 Owner-only tool trên Fado SSO, P-15 chuyển Supporter thay multi-tenant; quy mô S/M/L |
 | 1.3 | 2026-11-09 | Thuan | P-10: ưu tiên skill `pre-release-check` |
 | 1.4 | 2026-11-09 | Thuan | P-11: thêm mẫu triển khai lại bản đã chạy (`deploy-coolify` 1.0.0) |
+| 1.5 | 2026-11-09 | Thuan | P-15: lập BRD đầy đủ bằng `brd-analyst`, chấm % khả năng làm được từng phần thay cho tóm tắt một trang |

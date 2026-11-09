@@ -10,9 +10,9 @@ date: <YYYY-MM-DD>
 commit: <hash ngắn> (<N file chưa commit, nếu có>)
 scope: <Toàn bộ dự án — lần phát hành đầu | Thay đổi từ vX.Y tới HEAD>
 scale: <S | M | L>
-feasibility: <🟢 | 🟡 | 🔴>
+feasibility: <NN% · 🟢 | 🟡 | 🔴>
 verdict: <Chưa phát hành | Phát hành có điều kiện | Phát hành được>
-checked_by: pre-release-check 1.0.0
+checked_by: pre-release-check 1.0.1
 ---
 
 # Kiểm tra trước khi phát hành — <tên dự án>

@@ -3,9 +3,9 @@ title: AI Business Analyst Assistant — Runbook
 doc_id: FDVC-R03
 audience: Technical Supporter, system integrator (internal, không gửi cho user)
 author: Thuan
-version: 2.1
+version: 2.2
 created: 2026-11-05
-updated: 2026-11-05
+updated: 2026-11-09
 status: Released
 language: vi
 related: [FDVC-R04 BRD-PROMPT, FDVC-D02 §2.3, FDVC-T03 SPEC]
@@ -31,7 +31,7 @@ related: [FDVC-R04 BRD-PROMPT, FDVC-D02 §2.3, FDVC-T03 SPEC]
 |---|---|---|
 | Current user info (name, email) | BRD §1 "Người yêu cầu": agent lấy từ đây, không hỏi lại user | System injects |
 | Current date | BRD §1 "Ngày tạo" | System injects |
-| `core.md` (complexity assessment) | §0.4: chọn nhóm câu hỏi theo độ phức tạp | **Chưa có trong bộ tài liệu** — [điền: path hoặc nội dung]. Có thể dùng feasibility scale ở FDVC-D02 §5 |
+| `core.md` (complexity assessment) | §0.4: chọn nhóm câu hỏi theo độ phức tạp | **Chưa có trong bộ tài liệu** — [điền: path hoặc nội dung]. Có thể dùng thang % khả năng làm được ở FDVC-D02 §5 (prompt đã có bản rút gọn ở §0.6) |
 
 ## 3. BRD → SPEC.md Mapping
 
@@ -49,7 +49,7 @@ related: [FDVC-R04 BRD-PROMPT, FDVC-D02 §2.3, FDVC-T03 SPEC]
 | 4.5 Data I/O | §8 Data Requirements |
 | 4.6 Notifications | §6 Functional Requirements; §10 Non-functional Requirements |
 | 5. Non-functional Requirements | §10 Non-functional Requirements; `DESIGN.md` §8, 10 |
-| 6.1–6.2 Estimate, Risks | Milestones trong `BACKLOG.md`; risk lớn ghi `DECISIONS.md` |
+| 6.1–6.2 Estimate, khả năng làm được (%), Risks | Milestones trong `BACKLOG.md`; % ghi `AGENT.md` Feasibility level; risk lớn ghi `DECISIONS.md` |
 | 6.3 Assumptions, 7. Open Questions | §12 Open Questions & Assumptions |
 
 ## 4. Known Gaps & Notes
@@ -62,3 +62,4 @@ related: [FDVC-R04 BRD-PROMPT, FDVC-D02 §2.3, FDVC-T03 SPEC]
 |---|---|---|---|
 | 2.0 | 2026-11-05 | Thuan | Tách khỏi user guide vào folder riêng; giữ nguyên prompt v2; bổ sung runbook và BRD → SPEC mapping |
 | 2.1 | 2026-11-05 | Thuan | Đổi tên folder, heading tiếng Anh, chuẩn hoá thuật ngữ; cập nhật mapping theo heading mới của SPEC |
+| 2.2 | 2026-11-09 | Thuan | `BRD-PROMPT.md`: §0.5 phạm vi lớn vẫn phân tích toàn bộ (phần lớn vào Phase sau, không đẩy ra Out-of-scope); thêm §0.6 chấm % khả năng làm được (mức A–E), bảng estimate thêm cột Mức và %. **Cần regression test `[[BRD_READY]]` trước khi cập nhật ứng dụng** |

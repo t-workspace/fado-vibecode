@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: small-leave-request
 expected_outcome: |
-  BRD quy mô S được ghi ra file docs/BRD.md, status Draft, đủ các mục bắt buộc của quy mô nhỏ, chức năng có ID và acceptance criteria, thông tin user chưa nói được gắn nhãn thay vì bịa.
+  BRD quy mô S được ghi ra file docs/BRD.md, status Draft, đủ các mục bắt buộc của quy mô nhỏ, chức năng có ID và acceptance criteria, thông tin user chưa nói được gắn nhãn thay vì bịa, có % khả năng làm được (Xanh).

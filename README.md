@@ -14,7 +14,9 @@ language: vi
 
 Bộ hướng dẫn, quy trình, skill và mẫu tài liệu giúp **nhân viên Fado** tự xây công cụ phần mềm phục vụ công việc nội bộ bằng AI (ưu tiên **Web app** và **PWA**), có Technical Supporter đồng hành. Tài liệu viết theo lối hybrid: human-readable và AI-readable.
 
-> **Phạm vi:** chỉ sản phẩm nội bộ — mọi người dùng là nhân viên Fado, đăng nhập bằng Fado SSO, chạy trên Coolify của công ty. Sản phẩm có người dùng ngoài công ty (khách hàng, đối tác) không thuộc phạm vi; Supporter ghi nhận và chuyển đội phát triển (FDVC-D05 §5).
+> **Phạm vi:** chỉ sản phẩm nội bộ — mọi người dùng là nhân viên Fado, đăng nhập bằng Fado SSO, chạy trên Coolify của công ty. Sản phẩm có người dùng ngoài công ty (khách hàng, đối tác) không tự phát hành bằng vibecode: vẫn lập BRD đầy đủ, chấm % phần tự làm được, phần cho người ngoài chuyển đội phát triển (FDVC-D05 §5).
+>
+> **Đánh giá dự án:** không có kết luận "không làm được". Mọi yêu cầu, dù scope lớn, đều được phân tích BRD và chấm **% khả năng làm được bằng vibecode**, kèm phần nào cần Supporter hoặc đội phát triển (FDVC-D02 §5).
 
 ## 1. Folder Structure
 

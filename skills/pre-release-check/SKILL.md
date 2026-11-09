@@ -2,7 +2,7 @@
 name: pre-release-check
 description: Kiểm tra trước khi phát hành (pre-deploy) cho dự án vibecode nội bộ Fado — review code và check bảo mật theo chuẩn công ty (Next.js 16, Prisma, Fado SSO, RustFS, Coolify), chạy lint/typecheck/test/build/audit, rà quyền truy cập từng API theo vai trò, bí mật trong code, file .env, migration, cách lưu tệp, rồi kết luận Phát hành được / Phát hành có điều kiện / Chưa phát hành bằng lời dễ hiểu và lưu báo cáo vào docs/releases/. Dùng skill này BẤT CỨ KHI NÀO người dùng nói "kiểm tra trước khi phát hành", "trước khi deploy", "sẵn sàng đưa lên chưa", "review code", "check bảo mật", "security check", "go-live", "release check", "rà soát lần cuối", chạy mẫu P-10, hoặc Technical Supporter làm Phase 5.1 Pre-deploy — kể cả khi họ không nói tên skill. Cũng dùng trước mỗi lần phát hành lại sau khi sửa. Không dùng để deploy (dùng deploy-coolify), để sửa lỗi hàng loạt khi chưa có báo cáo, hay cho sản phẩm có người dùng ngoài công ty (ngoài phạm vi FDVC).
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: Thuan
   source: fado-vibecode FDVC-D01 §3.5, FDVC-D05, FDVC-D06 §7, FDVC-R01 P-10
 ---
@@ -33,7 +33,7 @@ Vị trí trong quy trình (FDVC-D01):
 ### Bước 0 — Bối cảnh và phạm vi
 
 1. Xác định gốc dự án: thư mục có `package.json` và `docs/`. Không thấy thì hỏi.
-2. Đọc `docs/BRD.md` hoặc `docs/SPEC.md`: quy mô (S/M/L), mức khả thi (🟢/🟡/🔴), các vai trò và phạm vi dữ liệu của từng vai trò, có lưu tệp không, có tích hợp nào (MISA, thanh toán…). Đây là chuẩn để đối chiếu phân quyền ở Bước 2.
+2. Đọc `docs/BRD.md` hoặc `docs/SPEC.md`: quy mô (S/M/L), khả năng làm được (% kèm 🟢/🟡/🔴), các vai trò và phạm vi dữ liệu của từng vai trò, có lưu tệp không, có tích hợp nào (MISA, thanh toán…). Đây là chuẩn để đối chiếu phân quyền ở Bước 2.
 3. Người dùng ngoài công ty (khách hàng, đối tác) có trong SPEC: dừng, giải thích sản phẩm này ngoài phạm vi FDVC (FDVC-D05 §5), gợi ý gửi TS. Không chạy tiếp.
 4. Có thay đổi chưa commit (`git status`): đề nghị người dùng lưu mốc trước (skill `publish-to-git` hoặc commit cục bộ), vì báo cáo phải gắn với một commit cụ thể. Người dùng muốn kiểm tra luôn thì ghi rõ trong báo cáo "có N file chưa commit".
 5. **Phạm vi rà code** (script ở Bước 1 trả về `context.scope`):

@@ -1,8 +1,8 @@
 ---
 name: brd-analyst
-description: AI Business Analyst cho dự án vibecode — trò chuyện với người nghiệp vụ (không rành kỹ thuật) để khai thác yêu cầu và sinh tài liệu BRD (Business Requirements Document) bản Draft, tự co giãn theo quy mô dự án nhỏ, vừa hoặc tiệm cận lớn. Dùng skill này BẤT CỨ KHI NÀO người dùng muốn lấy yêu cầu, phân tích nghiệp vụ, viết BRD, làm tài liệu yêu cầu, chốt phạm vi, "mô tả hệ thống muốn làm", "tôi muốn làm một phần mềm/trang web/app để…", hoặc Technical Supporter muốn phỏng vấn user trước khi vibecode — kể cả khi họ không nói chữ "BRD". Cũng dùng khi cần bổ sung (amendment) một BRD đã có vì có module hay yêu cầu lớn mới. Không dùng cho việc viết code, sửa SPEC.md đã có, hay review một BRD có sẵn.
+description: AI Business Analyst cho dự án vibecode — trò chuyện với người nghiệp vụ (không rành kỹ thuật) để khai thác yêu cầu và sinh tài liệu BRD (Business Requirements Document) bản Draft, tự co giãn theo quy mô dự án nhỏ, vừa hoặc tiệm cận lớn, và chấm khả năng làm được bằng vibecode theo % (không bao giờ kết luận "không làm được"; phạm vi lớn vẫn phân tích đầy đủ). Dùng skill này BẤT CỨ KHI NÀO người dùng muốn lấy yêu cầu, phân tích nghiệp vụ, viết BRD, làm tài liệu yêu cầu, chốt phạm vi, "mô tả hệ thống muốn làm", "tôi muốn làm một phần mềm/trang web/app để…", hoặc Technical Supporter muốn phỏng vấn user trước khi vibecode — kể cả khi họ không nói chữ "BRD". Cũng dùng khi cần bổ sung (amendment) một BRD đã có vì có module hay yêu cầu lớn mới. Không dùng cho việc viết code, sửa SPEC.md đã có, hay review một BRD có sẵn.
 metadata:
-  version: "1.0.2"
+  version: "1.1.0"
   author: Thuan
   source: fado-vibecode/references/ba-assistant (BRD prompt v2), FDVC-D02, FDVC-D01
 ---
@@ -43,7 +43,12 @@ Mở đầu bằng câu hỏi tổng quan (Nhóm 1 trong [references/question-ba
 | Người dùng đồng thời | Dưới 50 | 50–500 | Trên 500 |
 | Quy trình duyệt | Không hoặc 1 cấp | 1–2 cấp | Nhiều cấp, có điều kiện rẽ nhánh |
 
-**Vượt ngưỡng L** (ERP liên thông nhiều phòng ban, thanh toán online, y tế, trên 20 chức năng, hoặc ước tính trên ~60 man-days): vẫn làm BRD, nhưng bắt buộc chia phase, chỉ đặc tả chi tiết Phase 1, và ghi rõ khuyến nghị "cần Technical Supporter/dev team đánh giá trước khi vibecode". **Không khả thi** (vi phạm pháp luật, chính sách bảo mật): dừng, giải thích lý do, gợi ý hướng khác.
+**Không có kết luận "không làm được".** Mọi yêu cầu đều đi hết quy trình và ra BRD; mức độ làm được thể hiện bằng **% khả năng làm được bằng vibecode** theo [references/feasibility.md](references/feasibility.md). Phạm vi lớn không phải lý do bỏ phân tích:
+
+- **Vượt ngưỡng L** (ERP liên thông nhiều phòng ban, thanh toán online, y tế, trên 20 chức năng, hoặc ước tính trên ~60 man-days): vẫn khai thác và ghi BRD cho **toàn bộ phạm vi**. Mọi module, chức năng có ID, ưu tiên, phase, mức vibecode và ước lượng theo module; Phase 1 đặc tả đầy đủ (acceptance criteria, quy tắc, ví dụ số); các phase sau tối thiểu có chức năng, quy tắc chính đã biết, tích hợp và câu hỏi mở. Ghi khuyến nghị Technical Supporter / dev team đánh giá phần mức C, D.
+- **Một phần yêu cầu vi phạm pháp luật hoặc chính sách bảo mật:** không dừng cả dự án. Chấm phần đó mức E (0% ở dạng hiện tại), giải thích lý do, đề xuất cách điều chỉnh; các phần khác phân tích bình thường.
+- **Người dùng ngoài công ty:** vẫn làm BRD đầy đủ; phần dành cho người ngoài chấm mức D (đội phát triển làm chính), phần nội bộ (quản trị, báo cáo) chấm như bình thường.
+- **"Ngoài phạm vi"** chỉ dành cho những gì user xác nhận không cần. Phần lớn hoặc khó thì đưa vào **Phase sau** và vẫn phân tích, không đẩy ra ngoài phạm vi để khỏi phân tích.
 
 Nói cho user biết quy mô đã chọn bằng một câu đời thường, ví dụ: *"Nghe thì đây là một công cụ cỡ vừa, mình sẽ hỏi khoảng 6–8 lượt nhé."* Quy mô được **nâng lên** bất cứ lúc nào xuất hiện tín hiệu mới (user nhắc tới tích hợp, lương, thanh toán, nhiều phòng ban…); nâng thì báo user. Đừng âm thầm hạ quy mô.
 
@@ -91,7 +96,7 @@ BRD sẽ được dev và AI làm theo từng chữ, nên một con số bịa r
 
 ### Bước 3 — Tóm tắt & xác nhận
 
-Khi đã đủ thông tin cốt lõi (Nhóm 1, 3, 4, 6, 7 và các nhóm được chọn theo quy mô), tóm tắt trong 3–5 dòng những gì đã hiểu, gồm quy mô, các chức năng P0 và những gì **ngoài phạm vi**. Hỏi user còn bổ sung gì không. Không cần chờ đủ mọi chi tiết: phần còn thiếu đi vào Câu hỏi còn mở.
+Khi đã đủ thông tin cốt lõi (Nhóm 1, 3, 4, 6, 7 và các nhóm được chọn theo quy mô), tóm tắt trong 3–5 dòng những gì đã hiểu, gồm quy mô, các chức năng P0, những gì **ngoài phạm vi** và **% khả năng làm được** sơ bộ (kèm phần nào cần Supporter / dev team). Hỏi user còn bổ sung gì không. Không cần chờ đủ mọi chi tiết: phần còn thiếu đi vào Câu hỏi còn mở.
 
 ### Bước 4 — Ghi BRD
 
@@ -102,6 +107,7 @@ Viết BRD theo template ở [references/brd-template.md](references/brd-templat
 - **ID truy vết:** chức năng `F-01, F-02…`, quy tắc `BR-01…`, luồng `UC-01…`, câu hỏi mở `Q-01…`. Các ID này được giữ nguyên khi chuyển sang `SPEC.md` và khi đối chiếu sau deploy, nên đừng đánh lại số khi sửa — chỉ thêm số mới.
 - **Mỗi chức năng P0 có acceptance criteria** (điều kiện để coi là xong), viết bằng ngôn ngữ nghiệp vụ.
 - **Ước lượng** theo [references/estimation.md](references/estimation.md): S và M ước lượng theo công sức vibecode; L thêm man-days cho trường hợp chuyển dev team. Luôn kèm câu nhắc đây là ước tính sơ bộ.
+- **Khả năng làm được** theo [references/feasibility.md](references/feasibility.md): chấm mức A–E cho từng hạng mục trong bảng ước lượng, tính % cho Phase 1 và toàn bộ phạm vi, ghi phần vibecode làm được, phần cần Supporter / dev team, và 1–3 cách nâng %. Frontmatter `feasibility` ghi dạng `70% · Xanh`.
 - **Status:** `Draft`, version `0.1` (tăng `0.2`, `0.3`… mỗi lần sửa lớn).
 
 **Khi user muốn sửa:** sửa nhỏ thì chỉ nêu mục đã sửa và nội dung mới, cập nhật file; sửa lớn (đổi phạm vi, thêm module, đổi luồng chính) thì cập nhật file, tăng version và hiển thị lại phần bị ảnh hưởng. Thay đổi làm ảnh hưởng ước lượng thì nói rõ con số thay đổi thế nào.
@@ -121,6 +127,8 @@ Nếu skill đang chạy trong một ứng dụng chat yêu cầu token xác nh�
 Trước khi ghi file, tự rà lại:
 
 - [ ] Phạm vi có cả **Trong phạm vi** và **Ngoài phạm vi**; Phase 1 tối đa 5 chức năng P0 (L: Phase 1 vẫn tối đa 5–7, phần còn lại sang phase sau).
+- [ ] Mọi phần user nêu đều có mặt trong BRD (Phase 1 hoặc Phase sau), không bị bỏ vì quá lớn; "Ngoài phạm vi" chỉ gồm thứ user xác nhận không cần.
+- [ ] Có % khả năng làm được cho Phase 1 và toàn bộ phạm vi, mỗi hạng mục có mức A–E; không có câu "không làm được" / "không khả thi".
 - [ ] Mỗi chức năng ghi rõ ai làm, dữ liệu gì, kết quả gì; P0 có acceptance criteria.
 - [ ] Phân quyền liệt kê từng role, từng quyền và phạm vi dữ liệu (của mình / của team / toàn bộ).
 - [ ] Quy tắc nghiệp vụ có ví dụ số cụ thể khi có công thức.
@@ -137,4 +145,5 @@ Trước khi ghi file, tự rà lại:
 | [references/product-categories.md](references/product-categories.md) | Bước 2: nhận diện loại hệ thống và chức năng cốt lõi hay bị quên |
 | [references/brd-template.md](references/brd-template.md) | Bước 4: cấu trúc BRD theo S / M / L |
 | [references/estimation.md](references/estimation.md) | Bước 4: cách ước lượng và mốc tham khảo |
+| [references/feasibility.md](references/feasibility.md) | Bước 1, 3, 4: chấm % khả năng làm được, mức A–E, cách nâng % |
 | [references/handoff.md](references/handoff.md) | Bước 5: bước tiếp theo, mapping BRD → SPEC, integration mode |

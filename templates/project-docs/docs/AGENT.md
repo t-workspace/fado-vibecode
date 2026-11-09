@@ -22,7 +22,7 @@ template: "FDVC-T01 v1.1 — Thuan, 2026-11-05"
 | Technical Supporter | [Tên — email, hoặc "không có"] |
 | Product type | [Web app / PWA / Tool / Skill] |
 | Target users | [Internal / Personal / External] |
-| Feasibility level | [1 Green / 2 Yellow / 3 Red] |
+| Feasibility level | [NN% — 1 Green / 2 Yellow / 3 Red] (khả năng làm được bằng vibecode, FDVC-D02 §5) |
 | Documentation level | [Personal / Internal small-to-medium / External or large-scale] |
 | Owner technical proficiency | [Non-technical / Technical] |
 | Communication & documentation language | [Tiếng Việt] |

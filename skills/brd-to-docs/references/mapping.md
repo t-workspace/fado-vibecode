@@ -71,7 +71,7 @@ DESIGN là phần **suy ra**, nên đây là nơi phần lớn các `[Giả đ�
 | Technical Supporter | Người duyệt kỹ thuật ở BRD mục 1 / mục 10; không thấy thì `[Chưa xác nhận]` |
 | Product type | BRD 2.4 |
 | Target users | BRD 2.4 Phạm vi sử dụng |
-| Feasibility level | Quy đổi ở §4 |
+| Feasibility level | % khả năng làm được (BRD mục 1, frontmatter `feasibility`) + level quy đổi ở §4 |
 | Documentation level | Kết quả Bước 1 |
 | Owner technical proficiency | Mặc định `Non-technical [Giả định]` trừ khi BRD nói khác |
 | Communication & documentation language | Ngôn ngữ BRD |
@@ -171,9 +171,9 @@ Mỗi mục có trong BRD là một dòng (mục bị bỏ theo quy mô thì kh�
 | BRD | Tài liệu dự án |
 |---|---|
 | Phạm vi sử dụng: Nội bộ / Bên ngoài | `users_scope`: Internal / External; Target users tương ứng |
-| Mức khả thi: Xanh / Vàng / Đỏ | Feasibility level: 1 Green / 2 Yellow / 3 Red |
+| Khả năng làm được: NN% · Xanh / Vàng / Đỏ (bản cũ chỉ có màu: giữ màu) | Feasibility level: NN% — 1 Green / 2 Yellow / 3 Red |
 | Đăng nhập: Fado SSO | Authentication: Internal Fado SSO (strategy 1) |
-| Đăng nhập: Tự đăng ký | "Người dùng ngoài công ty: out of scope FDVC, chờ Technical Supporter chuyển đội phát triển (FDVC-D05 §5)" |
+| Đăng nhập: Tự đăng ký | "Người dùng ngoài công ty: phần này mức D (đội phát triển làm chính, FDVC-D05 §5); Technical Supporter chốt người làm trước khi build" |
 | Đăng nhập: Không cần | Authentication: Không cần; bỏ M0-03 |
 | Lưu dữ liệu: Không | Bỏ DESIGN §4 (ghi "Không áp dụng"), bỏ M0-02 |
 | Ưu tiên P0 / P1 / P2 | Giữ nguyên |

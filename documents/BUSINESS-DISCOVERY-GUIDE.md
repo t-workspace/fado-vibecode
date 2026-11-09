@@ -3,7 +3,7 @@ title: Business Discovery Guide
 doc_id: FDVC-D03
 audience: Technical Supporter (internal, không gửi cho phòng ban)
 author: Thuan
-version: 2.0
+version: 2.1
 created: 2026-11-07
 updated: 2026-11-09
 status: Released
@@ -37,7 +37,7 @@ Nhận phiếu → Đọc & đánh dấu → Buổi trao đổi (hỏi sâu) →
 | Việc cần làm | Cách làm |
 |---|---|
 | Đánh giá mức đầy đủ | Các phần ★ (2, 3, 4, 5, 6, 10) đã có thông tin chưa? Phần trống thì ưu tiên hỏi |
-| Kiểm tra phạm vi | Phần 1 "Người dùng cuối" có chọn **người ngoài công ty**: vẫn làm discovery, nhưng ghi rõ out of scope FDVC (FDVC-D05 §5) và chuẩn bị chuyển đội phát triển |
+| Kiểm tra phạm vi | Phần 1 "Người dùng cuối" có chọn **người ngoài công ty**: vẫn làm discovery và lập BRD đầy đủ; phần cho người ngoài do đội phát triển làm chính (FDVC-D05 §5), phần nội bộ đi kèm vẫn chấm % như bình thường (FDVC-D02 §5) |
 | Tìm câu trả lời mơ hồ | Đánh dấu câu chung chung: "hay sai", "khó quản lý", "muốn tự động" |
 | Tìm mâu thuẫn | Ví dụ: Phần 6 ghi 5 người dùng nhưng Phần 3 liệt kê 4 bộ phận; Phần 11 ghi "đã thống nhất" nhưng Phần 2.8 chọn "mỗi nơi một kiểu" |
 | Phác quy trình | Vẽ lại quy trình Phần 4 thành sơ đồ đơn giản, đánh dấu điểm "đứt gãy" (chuyển giao giữa người, nhập lại dữ liệu, chờ đợi) |
@@ -114,8 +114,8 @@ Sau buổi trao đổi, xếp **từng vấn đề** ở Phần 2.2 vào một (
 | 1 | Nguyên nhân chính là quy trình, trách nhiệm hoặc kỹ năng? | **Điều chỉnh quy trình, phân công, đào tạo.** Hẹn đánh giá lại sau 1–2 tháng |
 | 2 | Quy mô nhỏ, nghiệp vụ đơn giản? | **Dùng công cụ công ty đã có**: Google Sheets / Forms, file chia sẻ, nhóm chat có quy tắc, lịch chung |
 | 3 | Nghiệp vụ phổ biến, công ty đã có hoặc nên mua phần mềm chuẩn (kế toán, chấm công, hoá đơn điện tử)? | **Dùng / mở rộng phần mềm hiện có** (ví dụ MISA) hoặc đề xuất mua qua IT; vibecode chỉ làm phần đặc thù và tích hợp (FDVC-G04) |
-| 4 | Người dùng là nhân viên Fado, nghiệp vụ đặc thù, phần mềm có sẵn không đáp ứng? | **Vibecode nội bộ.** Lập BRD bằng skill `brd-analyst`, xếp feasibility 🟢 / 🟡 / 🔴 theo FDVC-D02 |
-| 5 | Người dùng có khách hàng, đối tác, người ngoài công ty? | **Out of scope FDVC.** Gửi bản tóm tắt và BRD cho đội phát triển (FDVC-D05 §5) |
+| 4 | Người dùng là nhân viên Fado, nghiệp vụ đặc thù, phần mềm có sẵn không đáp ứng? | **Vibecode nội bộ.** Lập BRD bằng skill `brd-analyst`, chấm % khả năng làm được (🟢 / 🟡 / 🔴) theo FDVC-D02 §5 |
+| 5 | Người dùng có khách hàng, đối tác, người ngoài công ty? | **Lập BRD đầy đủ, chấm %.** Phần cho người ngoài mức D, gửi BRD cho đội phát triển; phần nội bộ (quản trị, báo cáo) có thể vibecode (FDVC-D05 §5) |
 
 **Lưu ý khi đề xuất:**
 
@@ -184,7 +184,7 @@ Ngày: [YYYY-MM-DD] · Supporter: [tên] · Người nhận: [tên, chức danh]
 - [ ] Đã liệt kê các tình huống ngoại lệ và cách xử lý mong muốn.
 - [ ] Đã biết số người dùng, khối lượng giao dịch, mùa cao điểm, dữ liệu cũ.
 - [ ] Đã xác định ai duyệt, ai làm chủ dự án, ai vibecode, ai dùng hằng ngày, ai quản trị sau khi đưa vào dùng.
-- [ ] Mọi người dùng đều là nhân viên Fado có tài khoản Fado SSO (nếu không: out of scope, §5 câu 5).
+- [ ] Đã biết người dùng có phải toàn bộ là nhân viên Fado có tài khoản Fado SSO không (nếu không: vẫn lập BRD, phần cho người ngoài do đội phát triển làm chính, §5 câu 5).
 - [ ] Các nguyên nhân không thuộc công cụ (quy trình, phân công, đào tạo) đã có kế hoạch xử lý riêng.
 - [ ] Phạm vi giai đoạn 1 đã chốt, những gì "để sau" đã ghi lại; thời hạn và thời gian người làm chủ dành cho dự án đã thống nhất.
 
@@ -194,3 +194,4 @@ Ngày: [YYYY-MM-DD] · Supporter: [tên] · Người nhận: [tên, chức danh]
 |---|---|---|---|
 | 1.0 | 2026-11-07 | Thuan | Bản đầu tiên: hướng dẫn tư vấn khách hàng sau khi nhận phiếu khảo sát |
 | 2.0 | 2026-11-09 | Thuan | Chuyển sang discovery cho phòng ban Fado: đổi vai người tư vấn thành Supporter, thêm kiểm tra phạm vi, hướng "phần mềm hiện có" và "out of scope", bỏ ngân sách và báo giá |
+| 2.1 | 2026-11-09 | Thuan | Bỏ khái niệm "out of scope" ở bước discovery: có người dùng ngoài công ty vẫn lập BRD đầy đủ và chấm % khả năng làm được (FDVC-D02 §5) |

@@ -3,7 +3,7 @@ title: Vibecode Delivery Workflow
 doc_id: FDVC-D01
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 0.6
+version: 0.7
 created: 2026-11-06
 updated: 2026-11-09
 status: Draft — chờ review
@@ -45,17 +45,13 @@ flowchart TD
   classDef doc fill:#FAEEDA,stroke:#854F0B,color:#633806
 
   subgraph P1["1 · Elicitation"]
-    S0["TS: B0 profiling, chấm mức dự án"]:::ts
-    G0{"Khả thi?"}
-    X0["TS: dừng, đề xuất hướng khác"]:::ts
+    S0["TS: B0 profiling, ước nhanh % khả năng"]:::ts
     S1["TS: cài skill brd-analyst vào AI của VC"]:::ts
-    A1["AI: hỏi theo nhóm, sinh BRD"]:::ai
+    A1["AI: hỏi theo nhóm, sinh BRD, chấm % khả năng làm được"]:::ai
     V1["VC: trả lời bằng ngôn ngữ nghiệp vụ"]:::vc
-    D1[/"BRD v0.x — Draft"/]:::doc
+    D1[/"BRD v0.x — Draft (có %)"/]:::doc
   end
-  S0 --> G0
-  G0 -- "Không" --> X0
-  G0 -- "Có" --> S1 --> A1
+  S0 --> S1 --> A1
   A1 <-->|"hỏi đáp"| V1
   A1 --> D1
 
@@ -152,11 +148,11 @@ R = làm chính · A = quyết định, ký duyệt · C = tư vấn, review · 
 | | |
 |---|---|
 | **Input** | Nhu cầu ban đầu của VC; tài liệu, biểu mẫu, 3–5 dòng dữ liệu mẫu đã ẩn thông tin nhạy cảm |
-| **Steps** | 1. TS làm B0 profiling và chấm mức dự án (FDVC-D02 §1, §5). 2. Không khả thi → dừng, giải thích, đề xuất hướng khác. 3. TS cài skill `brd-analyst` vào AI của VC. 4. AI hỏi theo nhóm (2–4 câu mỗi lượt), VC trả lời; TS có thể ngồi cùng hoặc đọc transcript. 5. AI sinh `BRD.md` |
-| **Mode** | Mức Xanh: **BRD Lite** (Overview, Features, Business Rules, Open Questions). Mức Vàng/Đỏ: **BRD Full** |
-| **Output** | `BRD.md` v0.x, status `Draft` |
-| **Gate** | BRD có đủ mục bắt buộc; mọi suy diễn của AI gắn `[Giả định]`, thông tin thiếu gắn `[Chưa xác nhận]` |
-| **Skill** | `brd-analyst` 1.0.2 (`skills/dist/brd-analyst.skill`) |
+| **Steps** | 1. TS làm B0 profiling và ước nhanh % khả năng làm được (FDVC-D02 §1, §5). **Không có nhánh dừng:** mọi yêu cầu, kể cả scope lớn, có user ngoài công ty hay có phần cần điều chỉnh vì pháp lý / bảo mật, đều đi tiếp tới BRD. 2. TS cài skill `brd-analyst` vào AI của VC. 3. AI hỏi theo nhóm (2–4 câu mỗi lượt), VC trả lời; TS có thể ngồi cùng hoặc đọc transcript. 4. AI sinh `BRD.md` phủ toàn bộ scope (Phase 1 chi tiết, phase sau ở mức chức năng), chấm % khả năng làm được cho Phase 1 và toàn bộ scope, ghi phần nào cần TS / dev team |
+| **Mode** | Khả năng từ 70% (Xanh): **BRD Lite** (Overview, Features, Business Rules, Feasibility %, Open Questions). Dưới 70% (Vàng/Đỏ): **BRD Full** |
+| **Output** | `BRD.md` v0.x, status `Draft`, có % khả năng làm được |
+| **Gate** | BRD có đủ mục bắt buộc; mọi phần VC nêu có mặt trong BRD (Phase 1 hoặc Phase sau); có % và mức A–E từng hạng mục; mọi suy diễn của AI gắn `[Giả định]`, thông tin thiếu gắn `[Chưa xác nhận]` |
+| **Skill** | `brd-analyst` 1.1.0 (`skills/dist/brd-analyst.skill`) |
 
 ### 3.2 Phase 2 — Review & Baseline
 
@@ -165,7 +161,7 @@ Ba nguồn review độc lập rồi **đối chiếu**:
 | Nguồn | Tập trung vào |
 |---|---|
 | VC | Đúng nghiệp vụ chưa, có thiếu luồng hay quy tắc nào, ưu tiên đúng chưa |
-| TS | Feasibility, phạm vi Phase 1 (tối đa 5 feature P0), auth, dữ liệu nhạy cảm, tích hợp |
+| TS | % khả năng làm được và mức A–E từng hạng mục (chốt người làm cho hạng mục C, D), phạm vi Phase 1 (tối đa 5 feature P0), auth, dữ liệu nhạy cảm, tích hợp |
 | AI (`review-docs`) | Tính nhất quán nội bộ, mục còn trống, `[Giả định]` chưa được xác nhận, feature thiếu acceptance criteria, mâu thuẫn giữa các mục |
 
 **Quy tắc tổng hợp:**
@@ -224,7 +220,7 @@ Tên dự án viết thường, không dấu, nối gạch ngang; dùng chung ch
 |---|---|
 | **Output** | Dự án chạy được ở Local, giao diện đúng `STYLE.md`, đăng nhập được bằng từng role thử, repo GitLab có commit đầu |
 | **Gate** | AI đọc được `docs/GUIDE.md` và `docs/STYLE.md`; `SPEC.md` map đủ mọi mục BRD; `pnpm build` thành công; app chạy `localhost` |
-| **Skill** | `brd-to-docs` 1.0.1 (`skills/dist/brd-to-docs.skill`) cho 3.3.2; `init-project` 1.1.0 (`skills/dist/init-project.skill`) cho 3.3.3 |
+| **Skill** | `brd-to-docs` 1.0.2 (`skills/dist/brd-to-docs.skill`) cho 3.3.2; `init-project` 1.1.0 (`skills/dist/init-project.skill`) cho 3.3.3 |
 
 ### 3.4 Phase 4 — Vibecode Loop
 
@@ -256,7 +252,7 @@ Ghi delta **ngay khi thay đổi xảy ra** là cách chính để chống lệc
 |---|---|
 | **Output** | Báo cáo security check + checklist, git tag `vX.Y` |
 | **Gate** | Không còn finding mức Cao; VC đồng ý UAT; TS đồng ý go-live |
-| **Skill** | `pre-release-check` 1.0.0 (`skills/dist/pre-release-check.skill`: security check + P-10 + FDVC-D06 §7, báo cáo `docs/releases/PRE-RELEASE-*.md`), `publish-to-git` |
+| **Skill** | `pre-release-check` 1.0.1 (`skills/dist/pre-release-check.skill`: security check + P-10 + FDVC-D06 §7, báo cáo `docs/releases/PRE-RELEASE-*.md`), `publish-to-git` |
 
 ### 3.6 Phase 5.2 — Deploy & As-built
 
@@ -330,12 +326,12 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 
 | Phase | Skill | Status | Ghi chú |
 |---|---|---|---|
-| 1 | `brd-analyst` | **Có (1.0.2)** — `skills/dist/` | Ba quy mô S / M / L; B0 profiling, 3 foundation decisions, P0/P1/P2, acceptance criteria, ID truy vết |
+| 1 | `brd-analyst` | **Có (1.1.0)** — `skills/dist/` | Ba quy mô S / M / L; chấm % khả năng làm được (mức A–E từng hạng mục, không có kết luận "không làm được"); B0 profiling, 3 foundation decisions, P0/P1/P2, acceptance criteria, ID truy vết |
 | 2 | `review-docs` | **Cần xây** | Checklist FDVC-D02 §2.3 + kiểm tra nhất quán, xuất bảng feedback |
-| 3 | `brd-to-docs` | **Có (1.0.1)** — `skills/dist/` | Thay đề xuất `init-workspace` / `init-docs`: sinh SPEC, DESIGN, BACKLOG, DECISIONS, GUIDE, AGENT từ BRD v1.0, giữ ID, Appendix BRD Coverage, cập nhật khi BRD re-baseline. `CLAUDE.md` và `STYLE.md` do `init-project` lo |
+| 3 | `brd-to-docs` | **Có (1.0.2)** — `skills/dist/` | Thay đề xuất `init-workspace` / `init-docs`: sinh SPEC, DESIGN, BACKLOG, DECISIONS, GUIDE, AGENT từ BRD v1.0, giữ ID, Appendix BRD Coverage, cập nhật khi BRD re-baseline. `CLAUDE.md` và `STYLE.md` do `init-project` lo |
 | 3 | `init-project` | **Có (1.1.0)** — `skills/dist/` | Thay `init-web`: `create-next-app .` + shadcn/ui ngay trong thư mục dự án, `STYLE.md` theo loại hình, Fado SSO + RBAC theo SPEC, Supabase + Prisma 7, Dockerfile tự migrate; sản phẩm có user ngoài công ty thì dừng, chuyển TS |
 | 4, 5.1 | `publish-to-git` | Có sẵn | Lưu mốc ở Phase 4; tag release ở 5.1 |
-| 5.1 | `pre-release-check` | **Có (1.0.0)** — `skills/dist/` | Script tĩnh S01–S15 + lint/typecheck/test/build/audit + checklist công ty A–G + `security-review` / `code-review` khi có thay đổi đang chờ; kết luận 3 mức, chỉ đọc và báo cáo |
+| 5.1 | `pre-release-check` | **Có (1.0.1)** — `skills/dist/` | Script tĩnh S01–S15 + lint/typecheck/test/build/audit + checklist công ty A–G + `security-review` / `code-review` khi có thay đổi đang chờ; kết luận 3 mức, chỉ đọc và báo cáo |
 | 5.2 | `deploy-coolify` | **Có (1.0.0)** — `skills/dist/` | Thay bản tổ chức dựa trên `init-web`: cổng `pre-release-check` + tag `vX.Y`, đọc cấu hình từ scaffold `init-project`, kế hoạch chờ VC đồng ý, PostgreSQL riêng trên Coolify, biến bản thật không dùng lại giá trị Local, ghim commit của tag, kiểm tra trên tên miền thật, ghi `DEPLOYMENT.md` + Session Log |
 | 5.2 | `as-built-report` | **Cần xây** | Sinh RTM từ BRD + SPEC + CHANGELOG, đề xuất re-baseline |
 
@@ -358,3 +354,4 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 | 0.4 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: bỏ nhánh external ở Phase 3, 5, open issues |
 | 0.5 | 2026-11-09 | Thuan | Phase 5.1 dùng skill `pre-release-check` 1.0.0 |
 | 0.6 | 2026-11-09 | Thuan | Phase 5.2 dùng skill `deploy-coolify` 1.0.0 của bộ tài liệu |
+| 0.7 | 2026-11-09 | Thuan | Phase 1 bỏ nhánh "Không khả thi → dừng": mọi yêu cầu đều lập BRD phủ toàn bộ scope và chấm % khả năng làm được (FDVC-D02 §5); `brd-analyst` 1.1.0 |

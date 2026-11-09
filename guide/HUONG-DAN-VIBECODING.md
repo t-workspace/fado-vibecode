@@ -3,7 +3,7 @@ title: Hướng dẫn Vibecoding
 doc_id: FDVC-G01
 audience: User vibecode — người làm nghiệp vụ, không cần biết lập trình
 author: Thuan
-version: 1.3
+version: 1.4
 created: 2026-11-05
 updated: 2026-11-09
 status: Ban hành
@@ -15,7 +15,7 @@ related: [FDVC-R01 PROMPT-LIBRARY, FDVC-R02 GLOSSARY, FDVC-K01 Skill Catalog, FD
 
 > **Dành cho:** chủ doanh nghiệp, quản lý, nhân viên vận hành, kế toán, marketing… muốn tự xây công cụ phần mềm cho công việc của mình bằng AI.
 >
-> **Đọc xong, bạn sẽ:** biết ý tưởng của mình có nên tự làm không; đi đúng 6 bước từ ý tưởng đến sản phẩm chạy thật; biết cách giao việc cho AI để ra sản phẩm dùng được, có chất lượng; tự xử lý các lỗi phổ biến và biết khi nào cần gọi hỗ trợ.
+> **Đọc xong, bạn sẽ:** biết ý tưởng của mình tự làm được bao nhiêu phần; đi đúng 6 bước từ ý tưởng đến sản phẩm chạy thật; biết cách giao việc cho AI để ra sản phẩm dùng được, có chất lượng; tự xử lý các lỗi phổ biến và biết khi nào cần gọi hỗ trợ.
 
 **Mục lục**
 
@@ -49,7 +49,7 @@ Nhiều quy trình trong doanh nghiệp đang chạy bằng Excel, email, nhóm 
 
 - **Phù hợp:** công cụ nội bộ cho nhân viên Fado: quản lý công việc, biểu mẫu thu thập thông tin trong công ty, quy trình phê duyệt, trang báo cáo, bản mẫu để thử ý tưởng.
 - **Cần người kỹ thuật rà soát trước khi dùng thật:** thanh toán, dữ liệu cá nhân nhạy cảm (nhân sự, lương), hệ thống đòi hỏi chính xác tuyệt đối (kế toán), kết nối hệ thống khác.
-- **Không thuộc chương trình vibecode:** sản phẩm cho người ngoài công ty dùng (khách hàng, đối tác). Bạn vẫn có thể mô tả ý tưởng (mẫu **P-15**) để hỗ trợ kỹ thuật chuyển cho đội phát triển.
+- **Đội phát triển làm phần chính:** phần dành cho người ngoài công ty (khách hàng, đối tác tự đăng nhập, tự thanh toán). Bạn vẫn lập yêu cầu đầy đủ (mẫu **P-15**); phần nội bộ đi kèm (quản trị, báo cáo cho nhân viên) thường vẫn tự làm được.
 
 ### 1.3 Ba vai trò trong một dự án
 
@@ -73,9 +73,11 @@ Nhiều quy trình trong doanh nghiệp đang chạy bằng Excel, email, nhóm 
 
 **Vì sao ưu tiên Web và PWA:** một bản dùng được trên mọi thiết bị; sửa xong là mọi người thấy ngay, không phải cài lại; không mất phí và thời gian chờ cửa hàng ứng dụng duyệt; dễ triển khai và bảo trì nhất.
 
-## 3. Tự đánh giá: dự án có nên tự làm?
+## 3. Tự đánh giá: tự làm được bao nhiêu phần?
 
-Đối chiếu dự án với bảng dưới. Chỉ cần một yếu tố rơi vào cột nặng hơn thì xếp dự án theo cột đó.
+Không có dự án nào "không làm được". Câu hỏi đúng là: **bạn cùng AI tự làm được bao nhiêu phần trăm**, phần còn lại ai làm cùng. Dự án lớn đến đâu cũng được phân tích đầy đủ (lập BRD) trước, rồi mới chia giai đoạn và chia người làm.
+
+**Ước nhanh trước khi bắt đầu:** đối chiếu với bảng dưới. Yếu tố nào rơi vào cột nặng hơn thì phần đó tự làm được ít hơn.
 
 | Yếu tố | 🟢 Tự làm được | 🟡 Làm theo giai đoạn | 🔴 Cần hỗ trợ kỹ thuật từ đầu |
 |---|---|---|---|
@@ -86,10 +88,16 @@ Nhiều quy trình trong doanh nghiệp đang chạy bằng Excel, email, nhóm 
 | Tiền và độ chính xác | Không liên quan | Đối soát đơn giản | Thanh toán, kế toán, y tế |
 | Người dùng cùng lúc | Dưới 50 | 50 đến 500 | Trên 500 |
 
-- 🟢 **Xanh:** làm theo tài liệu này.
-- 🟡 **Vàng:** làm bản nhỏ trước, chia giai đoạn, nhờ hỗ trợ kỹ thuật rà soát trước khi dùng dữ liệu thật.
-- 🔴 **Đỏ:** mời hỗ trợ kỹ thuật cùng thiết kế từ đầu.
-- ⛔ **Không thực hiện:** sản phẩm vi phạm pháp luật hoặc chính sách bảo mật của công ty.
+**Con số chính thức** do AI (skill `brd-analyst`) hoặc hỗ trợ kỹ thuật tính khi lập BRD: chấm từng chức năng, cộng lại theo công sức, ra một con số % cho giai đoạn 1 và cho toàn bộ dự án.
+
+| Khả năng tự làm | Màu | Cách làm |
+|---|---|---|
+| Từ 70% | 🟢 Xanh | Làm theo tài liệu này; hỗ trợ kỹ thuật rà những phần khó trước khi dùng dữ liệu thật |
+| 50–69% | 🟡 Vàng | Làm bản nhỏ trước, chia giai đoạn; hỗ trợ kỹ thuật cùng thiết kế phần khó |
+| Dưới 50% | 🔴 Đỏ | Hỗ trợ kỹ thuật cùng thiết kế từ đầu; bạn làm các màn hình, báo cáo nội bộ, đội phát triển làm phần nặng (thanh toán, kết nối hệ thống cũ, phần cho khách ngoài) |
+
+- AI luôn kèm cách **nâng phần tự làm được**, ví dụ xuất nhập Excel thay vì kết nối tự động, duyệt một cấp trước rồi nhiều cấp sau. Bạn chọn có đổi hay không.
+- Một phần yêu cầu vi phạm pháp luật hoặc chính sách bảo mật của công ty: phần đó phải sửa lại cách làm trước (AI sẽ đề xuất); các phần khác vẫn làm bình thường.
 
 ---
 
@@ -277,7 +285,7 @@ Cần đăng nhập khi mỗi người chỉ được xem phần của mình, kh
 |---|---|---|
 | Nhân viên công ty | Đăng nhập bằng tài khoản công ty (Fado SSO); quản trị viên duyệt người mới | Mẫu **P-13** |
 | Chỉ mình bạn | Vẫn đăng nhập bằng Fado SSO, chỉ cho phép đúng email của bạn | Mẫu **P-14** |
-| Người ngoài công ty | Không thuộc chương trình vibecode | Mẫu **P-15** để tóm tắt nhu cầu, gửi hỗ trợ kỹ thuật |
+| Người ngoài công ty | Đội phát triển làm phần đăng nhập cho người ngoài | Mẫu **P-15**: vẫn lập BRD đầy đủ, AI chấm phần bạn tự làm được, gửi hỗ trợ kỹ thuật |
 
 Chi tiết cách tích hợp: [Tích hợp hệ thống](INTEGRATION-GUIDE.md) mục 1.
 
@@ -406,3 +414,4 @@ Mức độ ảnh hưởng: [một người / nhiều người / ngưng hoạt �
 | 1.1 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: bỏ phát hành cho external, đăng nhập cá nhân dùng Fado SSO, sản phẩm cho người ngoài chuyển Supporter (P-15) |
 | 1.2 | 2026-11-09 | Thuan | Bước 6: tự kiểm tra bằng skill `pre-release-check` |
 | 1.3 | 2026-11-09 | Thuan | Bước 6: phát hành bằng `deploy-coolify` 1.0.0 — điều kiện trước, những thứ cần chuẩn bị, cách cập nhật bản thật |
+| 1.4 | 2026-11-09 | Thuan | Mục 3: đánh giá theo % phần tự làm được thay cho "nên / không nên làm", bỏ mức "Không thực hiện"; dự án lớn hoặc có người ngoài công ty vẫn lập BRD đầy đủ |
