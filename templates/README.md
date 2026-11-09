@@ -1,23 +1,30 @@
 ---
-title: Project Docs Template
+title: Templates
 doc_id: FDVC-T00
 audience: User vibecode, Technical Supporter, AI agent
 author: Thuan
-version: 1.1
+version: 2.0
 created: 2026-11-05
-updated: 2026-11-05
+updated: 2026-11-09
 status: Released
 language: vi
-related: [FDVC-D04 Documentation Standard, FDVC-R01 P-04]
+related: [FDVC-D04 Documentation Standard, FDVC-R01 P-04, FDVC-D03 Business Discovery Guide]
 ---
 
-# PROJECT DOCS TEMPLATE
+# TEMPLATES
+
+| Template | Dùng khi | Ai dùng |
+|---|---|---|
+| [project-docs/docs/](project-docs/docs/) (FDVC-T01…T07) | Mở dự án mới: bộ hồ sơ `docs/` copy vào thư mục dự án | User, AI agent, Supporter |
+| [BUSINESS-REQUIREMENT-FORM.md](BUSINESS-REQUIREMENT-FORM.md) (FDVC-T08) | Phòng ban đề xuất nhu cầu, trước khi lập BRD | Phòng ban điền, Supporter nhận (FDVC-D03) |
+
+Phần dưới mô tả bộ hồ sơ `project-docs/docs/`.
 
 Template thư mục `docs/` dùng chung cho mọi project vibecode, mọi domain. AI agent đọc bộ hồ sơ này ở đầu mỗi session để không hỏi lại từ đầu và không đi sai hướng.
 
 ## 1. Usage
 
-1. **Copy** thư mục `docs/` vào root của project.
+1. **Copy** thư mục `project-docs/docs/` vào gốc thư mục dự án (cạnh `package.json`).
 2. **Điền frontmatter** đầu mỗi file (`project`, `owner`, `created`…) và mục Project Profile trong `AGENT.md`.
 3. **Nhờ AI điền nội dung** bằng prompt **P-04**. AI tự lược bỏ phần không cần theo project scale. Dự án đã có `docs/BRD.md` v1.0: dùng skill **`brd-to-docs`** thay cho bước 1–3, skill tự copy template và điền từ BRD.
 4. **Mỗi session** bắt đầu bằng prompt **P-00**: AI đọc `GUIDE.md` rồi đọc tiếp theo reading order trong đó.
@@ -26,11 +33,11 @@ Các dòng bắt đầu bằng `> Gợi ý:` là hướng dẫn điền, xoá đ
 
 ## 2. File Inventory & Requirement Level
 
-| File | Template ID | Personal | Internal small-to-medium | External or large-scale |
+| File | Template ID | Small (S) | Medium (M) | Large (L) |
 |---|---|---|---|---|
 | `AGENT.md` | FDVC-T01 | Required | Required | Required |
 | `GUIDE.md` | FDVC-T02 | Required | Required | Required |
-| `SPEC.md` | FDVC-T03 | Lite (§1, 3, 4, 6) | Full | Full, đối tác sign-off |
+| `SPEC.md` | FDVC-T03 | Lite (§1, 3, 4, 6) | Full | Full, trưởng bộ phận sign-off |
 | `DESIGN.md` | FDVC-T04 | Lite (§2, 6, 11) | Full | Full, Supporter approve |
 | `BACKLOG.md` | FDVC-T05 | Lite | Full | Full |
 | `DECISIONS.md` | FDVC-T06 | Không cần | Khi có nhiều session | Required |
@@ -60,3 +67,4 @@ ID giúp traceability: task `M2-03` implement feature `F-04`, tuân theo busines
 |---|---|---|---|
 | 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên |
 | 1.1 | 2026-11-05 | Thuan | Heading tiếng Anh, chuẩn hoá thuật ngữ chuyên ngành |
+| 2.0 | 2026-11-09 | Thuan | Thành README của `templates/` (FDVC): thêm bảng template gồm phiếu đề xuất FDVC-T08; bộ hồ sơ chuyển vào `project-docs/docs/`; cột requirement level theo quy mô S/M/L |

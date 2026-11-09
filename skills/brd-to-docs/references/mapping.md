@@ -173,7 +173,7 @@ Mỗi mục có trong BRD là một dòng (mục bị bỏ theo quy mô thì kh�
 | Phạm vi sử dụng: Nội bộ / Bên ngoài | `users_scope`: Internal / External; Target users tương ứng |
 | Mức khả thi: Xanh / Vàng / Đỏ | Feasibility level: 1 Green / 2 Yellow / 3 Red |
 | Đăng nhập: Fado SSO | Authentication: Internal Fado SSO (strategy 1) |
-| Đăng nhập: Tự đăng ký | "Chờ Technical Supporter chốt: 2A Personal hoặc 2B Multi-tenant (FDVC-D05)" |
+| Đăng nhập: Tự đăng ký | "Người dùng ngoài công ty: out of scope FDVC, chờ Technical Supporter chuyển đội phát triển (FDVC-D05 §5)" |
 | Đăng nhập: Không cần | Authentication: Không cần; bỏ M0-03 |
 | Lưu dữ liệu: Không | Bỏ DESIGN §4 (ghi "Không áp dụng"), bỏ M0-02 |
 | Ưu tiên P0 / P1 / P2 | Giữ nguyên |

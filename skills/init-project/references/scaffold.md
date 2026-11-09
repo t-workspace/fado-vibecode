@@ -75,7 +75,7 @@ const fontMono = Geist_Mono({
 - Mọi thay đổi cấu trúc dữ liệu đi qua Prisma migration.
 ```
 
-**`docs/`** — nếu dự án chưa có bộ hồ sơ, copy từ `templates/project-docs/docs/` của bộ tài liệu vibecode (Technical Supporter cung cấp) hoặc tạo tối thiểu `GUIDE.md`, `SPEC.md`, `DESIGN.md`, `BACKLOG.md`, `STYLE.md`. Không ghi đè file đã có.
+**`docs/`** — nếu dự án chưa có bộ hồ sơ, copy từ `templates/project-docs/docs/` của Fado Vibecode Playbook (Technical Supporter cung cấp) hoặc tạo tối thiểu `GUIDE.md`, `SPEC.md`, `DESIGN.md`, `BACKLOG.md`, `STYLE.md`. Không ghi đè file đã có.
 
 **`.dockerignore`**:
 

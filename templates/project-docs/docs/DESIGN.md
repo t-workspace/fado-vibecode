@@ -8,7 +8,7 @@ reviewer: "[Supporter, nếu có]"
 created: "[YYYY-MM-DD]"
 updated: "[YYYY-MM-DD]"
 language: "[vi]"
-template: "FDVC-T04 v1.1 — Thuan, 2026-11-05"
+template: "FDVC-T04 v1.2 — Thuan, 2026-11-09"
 ---
 
 # DESIGN DOCUMENT — [Tên project]
@@ -30,11 +30,11 @@ template: "FDVC-T04 v1.1 — Thuan, 2026-11-05"
 | Layer | Choice | Version | Rationale |
 |---|---|---|---|
 | Framework | Next.js (App Router) + shadcn (Base UI, Tailwind 4, Inter, lucide) | [x.y] | Company standard, scaffold bằng `init-project` |
-| Database | PostgreSQL (dev: Supabase/Neon; prod: Coolify) | [x.y] | Company standard |
+| Database | PostgreSQL (dev: Supabase; prod: Coolify) | [x.y] | Company standard |
 | ORM | Prisma | [x.y] | Schema management qua migration |
-| Authentication | [Fado SSO / Clerk / Better Auth] | [x.y] | Theo target users |
+| Authentication | Fado SSO | [x.y] | Company standard (FDVC-D05) |
 | File storage | [RustFS / Không dùng] | — | — |
-| Hosting | [Coolify / Vercel] | — | — |
+| Hosting | Coolify | — | Company standard |
 
 ## 3. Project Structure
 
@@ -59,7 +59,7 @@ Rules: mọi thay đổi schema đi qua migration; không lưu file binary vào 
 
 ## 6. Authentication & Authorization
 
-- **Authentication strategy:** [1 Internal Fado SSO / 2A Personal / 2B Multi-tenant]
+- **Authentication strategy:** [1 Internal — Fado SSO + user approval / 1A Owner-only — Fado SSO, chỉ owner email]
 - **Bootstrap admin:** [Đọc từ environment variable, đội deploy đặt ở Production]
 - **Account status:** [Pending / Approved / Rejected / Suspended]
 
@@ -107,7 +107,7 @@ Mọi authorization check thực hiện ở server side.
 | Item | Local | Production |
 |---|---|---|
 | URL | `http://localhost:3000` | [domain] |
-| Database | [Supabase / Neon] | PostgreSQL trên Coolify |
+| Database | Supabase | PostgreSQL trên Coolify |
 | File storage | [Dev storage] | RustFS trên Coolify |
 | Deployment | Chạy local | Skill `deploy-coolify` |
 

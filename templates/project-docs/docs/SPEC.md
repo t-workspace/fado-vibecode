@@ -11,7 +11,7 @@ language: "[vi]"
 ui_languages: "[vi / en / vi, en]"
 domain: "[Ngành, ví dụ retail, HR, logistics, education]"
 users_scope: "[Internal / Personal / External]"
-template: "FDVC-T03 v1.1 — Thuan, 2026-11-05"
+template: "FDVC-T03 v1.2 — Thuan, 2026-11-09"
 ---
 
 # PRODUCT SPECIFICATION — [Tên project]
@@ -102,7 +102,7 @@ template: "FDVC-T03 v1.1 — Thuan, 2026-11-05"
 |---|---|
 | Devices | [Mobile và desktop] |
 | UI languages | [Tiếng Việt] |
-| Authentication | [Internal Fado SSO / Personal / Multi-tenant / Không cần] |
+| Authentication | [Fado SSO — Internal / Fado SSO — Owner-only / Không cần] |
 | Concurrent users | [Dưới 50] |
 | Integrations | [Không / Tên hệ thống, dữ liệu trao đổi, one-way hay two-way sync] |
 | Notifications | [Không / Email / Telegram / In-app] |

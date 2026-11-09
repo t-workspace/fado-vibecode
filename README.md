@@ -1,79 +1,95 @@
 ---
-title: Vibecoding Documentation Set — Document Map
+title: Fado Vibecode Playbook — Document Map
 doc_id: FDVC-00
 audience: All (User vibecode, Technical Supporter, AI agent)
 author: Thuan
-version: 1.4
+version: 2.0
 created: 2026-11-05
 updated: 2026-11-09
 status: Released
 language: vi
 ---
 
-# VIBECODING DOCUMENTATION SET
+# FADO VIBECODE PLAYBOOK
 
-Bộ tài liệu giúp business user tự xây dựng công cụ phần mềm bằng AI (ưu tiên **Web app** và **PWA**), có Technical Supporter đồng hành. Tài liệu viết theo lối hybrid: human-readable và AI-readable.
+Bộ hướng dẫn, quy trình, skill và mẫu tài liệu giúp **nhân viên Fado** tự xây công cụ phần mềm phục vụ công việc nội bộ bằng AI (ưu tiên **Web app** và **PWA**), có Technical Supporter đồng hành. Tài liệu viết theo lối hybrid: human-readable và AI-readable.
 
-## 1. Audience Matrix
+> **Phạm vi:** chỉ sản phẩm nội bộ — mọi người dùng là nhân viên Fado, đăng nhập bằng Fado SSO, chạy trên Coolify của công ty. Sản phẩm có người dùng ngoài công ty (khách hàng, đối tác) không thuộc phạm vi; Supporter ghi nhận và chuyển đội phát triển (FDVC-D05 §5).
 
-| Folder | Audience | Share with User? | Content |
+## 1. Folder Structure
+
+| Folder | Chứa gì | Người đọc | Gửi cho User? |
 |---|---|---|---|
-| [01-user-guide](guide/) | User vibecode | **Có** | User guide, environment setup, project init, integration guide, prompt library, glossary |
-| [02-technical-support](documents/) | Technical Supporter | Không | Requirements elicitation, documentation standard, authentication & data, build & deployment |
-| [03-project-docs-template](templates/) | AI agent, User, Supporter | **Có** (copy vào từng project) | Template thư mục `docs/` cho mỗi project |
-| [04-skills](skills/) | User, Supporter | **Có** | Skill catalog dùng trong workflow |
-| [05-ba-assistant](references/ba-assistant/) | Supporter, AI system | Không | System prompt của AI Business Analyst (sinh BRD) |
+| [guide/](guide/) | Hướng dẫn thực hành từng bước: cài đặt, khởi tạo dự án, vibecode, tích hợp | User vibecode | **Có** |
+| [documents/](documents/) | Quy trình và tiêu chuẩn nội bộ: workflow, khai thác yêu cầu, tài liệu dự án, đăng nhập & dữ liệu, triển khai | Technical Supporter | Không |
+| [references/](references/) | Tra cứu: thư viện prompt, thuật ngữ, prompt của AI Business Analyst | User, Supporter, AI system | Có (trừ `ba-assistant/`) |
+| [skills/](skills/) | Mã nguồn skill, bản đóng gói `dist/`, danh mục và cách cài | User, Supporter | **Có** |
+| [templates/](templates/) | Mẫu để copy: bộ hồ sơ `docs/` cho từng dự án, phiếu đề xuất nhu cầu | User, Supporter, AI agent | **Có** |
 
-## 2. Repository Structure
+**Quy tắc đặt tài liệu mới:** hướng dẫn "làm thế nào" cho User → `guide/`; quy trình, tiêu chuẩn, quyết định kỹ thuật cho Supporter → `documents/`; nội dung để tra khi cần → `references/`; mẫu để copy và điền → `templates/`; skill → `skills/<tên-skill>/`. Không trộn nội dung của hai nhóm người đọc trong một file; dẫn chiếu thay vì chép lại.
+
+## 2. Repository Map
 
 ```
-vibecode/
-├── README.md                                 FDVC-00  Document map (file này)
-├── 01-user-guide/
-│   ├── HUONG-DAN-VIBECODING.md               FDVC-G01 User guide (tài liệu chính cho User)
-│   ├── PROMPT-LIBRARY.md                     FDVC-R01 Prompt library P-00 → P-16
-│   ├── GLOSSARY.md                           FDVC-R02 Glossary
-│   ├── SETUP-ENVIRONMENT.md                  FDVC-G02 Project folder, cài đặt môi trường, tài khoản
-│   ├── PROJECT-INIT.md                       FDVC-G03 Khởi tạo Next.js, shadcn/ui, Prisma, Supabase
-│   └── INTEGRATION-GUIDE.md                  FDVC-G04 Tích hợp Fado SSO, RustFS, third-party
-├── 02-technical-support/
-│   ├── REQUIREMENTS-ELICITATION.md           FDVC-D02 Elicitation, product classification, feasibility assessment
-│   ├── DOCUMENTATION-STANDARD.md             FDVC-D04 Project documentation standard, document groups A–G
-│   ├── AUTH-AND-DATA.md                      FDVC-D05 Authentication, authorization, data strategy
-│   ├── BUILD-AND-DEPLOYMENT.md               FDVC-D06 Tech stack, environments, deployment pipeline
-│   └── DELIVERY-WORKFLOW.md                  FDVC-D01 End-to-end workflow theo vai trò, AS-BUILT (Draft)
-├── 03-project-docs-template/
-│   ├── README.md                             FDVC-T00 Template usage
-│   └── docs/
-│       ├── AGENT.md                          FDVC-T01 Agent rules
-│       ├── GUIDE.md                          FDVC-T02 Reading guide
-│       ├── SPEC.md                           FDVC-T03 Product specification
-│       ├── DESIGN.md                         FDVC-T04 Technical & UI/UX design
-│       ├── BACKLOG.md                        FDVC-T05 Backlog & progress tracking
-│       ├── DECISIONS.md                      FDVC-T06 Decision log (ADR) — project cỡ vừa trở lên
-│       └── STYLE.md                          FDVC-T07 Style guide: màu, typography, bố cục theo loại hình
-├── 04-skills/
-│   ├── SKILL-CATALOG.md                      FDVC-K01 Skill catalog, cách cài skill
-│   ├── brd-analyst/                          Source skill brd-analyst (SKILL.md, references/, evals/)
-│   ├── init-project/                         Source skill init-project (thay init-web)
-│   └── dist/                                 Skill đã đóng gói (.skill, .zip): brd-analyst, init-project
-└── 05-ba-assistant/
-    ├── README.md                             FDVC-R03 BA assistant runbook
-    └── BRD-PROMPT.md                         FDVC-R04 System prompt (giữ nguyên bản v2)
+fado-vibecode/
+├── README.md                             FDVC-00  Document map (file này)
+├── guide/
+│   ├── HUONG-DAN-VIBECODING.md           FDVC-G01 Hướng dẫn vibecoding (tài liệu chính cho User)
+│   ├── SETUP-ENVIRONMENT.md              FDVC-G02 Thư mục dự án, cài đặt môi trường, tài khoản
+│   ├── PROJECT-INIT.md                   FDVC-G03 Khởi tạo Next.js, shadcn/ui, Prisma, Supabase
+│   └── INTEGRATION-GUIDE.md              FDVC-G04 Tích hợp Fado SSO, RustFS, third-party
+├── documents/
+│   ├── DELIVERY-WORKFLOW.md              FDVC-D01 End-to-end workflow theo vai trò (Draft)
+│   ├── REQUIREMENTS-ELICITATION.md       FDVC-D02 Elicitation, product classification, feasibility
+│   ├── BUSINESS-DISCOVERY-GUIDE.md       FDVC-D03 Trao đổi với phòng ban sau khi nhận phiếu đề xuất
+│   ├── DOCUMENTATION-STANDARD.md         FDVC-D04 Documentation standard, document groups A–G
+│   ├── AUTH-AND-DATA.md                  FDVC-D05 Authentication, authorization, data strategy, phạm vi
+│   └── BUILD-AND-DEPLOYMENT.md           FDVC-D06 Tech stack, environments, deployment pipeline
+├── references/
+│   ├── PROMPT-LIBRARY.md                 FDVC-R01 Prompt library P-00 → P-16
+│   ├── GLOSSARY.md                       FDVC-R02 Glossary
+│   └── ba-assistant/
+│       ├── README.md                     FDVC-R03 BA assistant runbook
+│       └── BRD-PROMPT.md                 FDVC-R04 System prompt (giữ nguyên bản v2)
+├── skills/
+│   ├── README.md                         FDVC-K01 Skill catalog, cách cài skill
+│   ├── brd-analyst/                      Source: lấy yêu cầu, sinh docs/BRD.md
+│   ├── brd-to-docs/                      Source: sinh SPEC, DESIGN, BACKLOG… từ BRD
+│   ├── init-project/                     Source: khởi tạo dự án (thay init-web)
+│   └── dist/                             Bản đóng gói .skill / .zip (không gồm evals/)
+└── templates/
+    ├── README.md                         FDVC-T00 Cách dùng template
+    ├── BUSINESS-REQUIREMENT-FORM.md      FDVC-T08 Phiếu đề xuất nhu cầu nghiệp vụ (phòng ban điền)
+    └── project-docs/docs/
+        ├── AGENT.md                      FDVC-T01 Agent rules
+        ├── GUIDE.md                      FDVC-T02 Reading guide
+        ├── SPEC.md                       FDVC-T03 Product specification
+        ├── DESIGN.md                     FDVC-T04 Technical & UI/UX design
+        ├── BACKLOG.md                    FDVC-T05 Backlog & progress tracking
+        ├── DECISIONS.md                  FDVC-T06 Decision log (ADR) — dự án cỡ vừa trở lên
+        └── STYLE.md                      FDVC-T07 Style guide theo loại hình sản phẩm
 ```
 
 ## 3. Reading Path
 
-**User vibecode:** `SETUP-ENVIRONMENT.md` (làm một lần) → `HUONG-DAN-VIBECODING.md` → `PROJECT-INIT.md` khi dựng mã nguồn → `INTEGRATION-GUIDE.md` khi cần đăng nhập, lưu tệp, kết nối hệ thống khác → dùng `PROMPT-LIBRARY.md` khi làm → tra `GLOSSARY.md` khi gặp thuật ngữ lạ.
+**User vibecode**
 
-**Technical Supporter (onboarding project mới):**
-0. `DELIVERY-WORKFLOW.md`: bức tranh toàn cảnh 6 phase, ai làm gì, gate giữa các phase (bản Draft).
-1. `REQUIREMENTS-ELICITATION.md`: phân loại stakeholder, chọn phương pháp elicitation, feasibility assessment.
-2. `DOCUMENTATION-STANDARD.md`: chọn documentation level theo project scale.
-3. `AUTH-AND-DATA.md`: chọn authentication strategy.
-4. `BUILD-AND-DEPLOYMENT.md`: chuẩn bị go-live lên Production.
+1. [SETUP-ENVIRONMENT](guide/SETUP-ENVIRONMENT.md) — làm một lần: tạo thư mục dự án, cài công cụ, tạo tài khoản.
+2. [HUONG-DAN-VIBECODING](guide/HUONG-DAN-VIBECODING.md) — sáu bước từ ý tưởng tới sản phẩm.
+3. [PROJECT-INIT](guide/PROJECT-INIT.md) — khi dựng mã nguồn.
+4. [INTEGRATION-GUIDE](guide/INTEGRATION-GUIDE.md) — khi cần đăng nhập, lưu tệp, kết nối hệ thống khác.
+5. Tra cứu trong lúc làm: [PROMPT-LIBRARY](references/PROMPT-LIBRARY.md), [GLOSSARY](references/GLOSSARY.md).
 
-**AI agent (trong một project):** đọc `docs/GUIDE.md` và làm theo reading order trong đó.
+**Technical Supporter (onboarding dự án mới)**
+
+1. [DELIVERY-WORKFLOW](documents/DELIVERY-WORKFLOW.md) — bức tranh 6 phase, ai làm gì, gate giữa các phase.
+2. [BUSINESS-DISCOVERY-GUIDE](documents/BUSINESS-DISCOVERY-GUIDE.md) + [phiếu đề xuất](templates/BUSINESS-REQUIREMENT-FORM.md) — hiểu vấn đề trước khi bàn giải pháp.
+3. [REQUIREMENTS-ELICITATION](documents/REQUIREMENTS-ELICITATION.md) — phân loại, chọn phương pháp, feasibility.
+4. [DOCUMENTATION-STANDARD](documents/DOCUMENTATION-STANDARD.md) — chọn documentation level theo quy mô S / M / L.
+5. [AUTH-AND-DATA](documents/AUTH-AND-DATA.md) — authentication strategy, phạm vi nội bộ.
+6. [BUILD-AND-DEPLOYMENT](documents/BUILD-AND-DEPLOYMENT.md) — chuẩn bị go-live.
+
+**AI agent (trong một dự án):** đọc `docs/GUIDE.md` của dự án và làm theo reading order trong đó.
 
 ## 4. Conventions
 
@@ -81,23 +97,27 @@ vibecode/
 |---|---|
 | Frontmatter metadata | `doc_id`, `author`, `version`, `created`, `updated`, `status`. Mọi tài liệu đều có |
 | Versioning `X.Y` | Tăng `Y` khi bổ sung, chỉnh sửa; tăng `X` khi đổi cấu trúc hoặc workflow |
+| Document ID `FDVC-<nhóm><số>` | `G` guide · `D` documents · `R` references · `K` skills · `T` templates · `00` README. Số tăng theo thứ tự nên đọc. Dùng khi cross-reference |
+| Tên file | `UPPER-KEBAB-CASE.md`, thuật ngữ tiếng Anh; riêng `HUONG-DAN-VIBECODING.md` giữ tên tiếng Việt cho User |
+| Tên folder | chữ thường, tiếng Anh, không đánh số |
 | `[điền: ...]` | Placeholder cần điền |
 | `[Giả định]` | Assumption: nội dung AI hoặc Supporter tự suy ra, chưa được Product Owner xác nhận |
 | `[Chưa xác nhận]` | Thông tin còn thiếu, cần làm rõ |
-| `P-xx` | Prompt ID trong `PROMPT-LIBRARY.md` |
-| `VC-xxx` | Document ID, dùng khi cross-reference |
+| `P-xx` | Prompt ID trong `references/PROMPT-LIBRARY.md` |
 | `§n` | Section số `n` của tài liệu được dẫn chiếu |
+
+**Đổi mã tài liệu từ bản 1.x:** `VC-00`→`FDVC-00` · `VC-U01/U04/U05/U06`→`FDVC-G01/G02/G03/G04` · `VC-S05/S01/S02/S03/S04`→`FDVC-D01/D02/D04/D05/D06` · `VC-U02/U03`→`FDVC-R01/R02` · `VC-B01/B02`→`FDVC-R03/R04` · `VC-K01`→`FDVC-K01` · `VC-T00…T07`→`FDVC-T00…T07`. Mới: `FDVC-D03`, `FDVC-T08`.
 
 ## 5. Open Placeholders Before Release
 
-- [ ] Support contacts, working hours, response SLA (`HUONG-DAN-VIBECODING.md` mục 10).
-- [ ] Deployment contact cho user external (`HUONG-DAN-VIBECODING.md` mục 4, `BUILD-AND-DEPLOYMENT.md` §3).
+- [ ] Support contacts, working hours, response SLA (`guide/HUONG-DAN-VIBECODING.md` mục 10).
 - [ ] Cách nhận từng skill (`skills/README.md`).
-- [ ] Xác nhận Fado SSO trả về verified email và stable user ID (`AUTH-AND-DATA.md` §6).
-- [ ] Free tier limits hiện hành của Clerk, Neon, Vercel (`AUTH-AND-DATA.md` §6).
+- [ ] Xác nhận Fado SSO trả về verified email và stable user ID (`documents/AUTH-AND-DATA.md` §6).
+- [ ] Đầu mối nhận BRD của sản phẩm có người dùng ngoài công ty (`documents/AUTH-AND-DATA.md` §5–6).
 - [ ] File `core.md` mà BA assistant tham chiếu (`references/ba-assistant/README.md` §2).
-- [ ] Địa chỉ GitLab công ty, cách cấp tài khoản Claude (`SETUP-ENVIRONMENT.md` §2.4, §2.5).
-- [ ] Bucket RustFS dùng thử cho Local (`INTEGRATION-GUIDE.md` §2.2).
+- [ ] Địa chỉ GitLab công ty, cách cấp tài khoản Claude (`guide/SETUP-ENVIRONMENT.md` §2.4, §2.5).
+- [ ] Bucket RustFS dùng thử cho Local (`guide/INTEGRATION-GUIDE.md` §2.2).
+- [ ] Kênh nhận phiếu đề xuất nhu cầu (`templates/BUSINESS-REQUIREMENT-FORM.md`, Bước tiếp theo).
 
 ## 6. Changelog
 
@@ -105,6 +125,7 @@ vibecode/
 |---|---|---|---|
 | 1.0 | 2026-11-05 | Thuan | Tái cấu trúc từ bản nháp tổng hợp: tách theo audience, gộp nội dung trùng lặp, chuẩn hoá project docs template, tách BA prompt, bổ sung skill catalog |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên folder, file và heading sang thuật ngữ tiếng Anh chuyên ngành; chuẩn hoá thuật ngữ kỹ thuật trong tài liệu Supporter và template (trừ `HUONG-DAN-VIBECODING.md`) |
-| 1.2 | 2026-11-06 | Thuan | Thêm FDVC-D01 Delivery Workflow (Draft) vào document map và reading path; thêm skill `brd-analyst` (source + bản đóng gói) |
-| 1.3 | 2026-11-06 | Thuan | Thêm skill `init-project` (thay `init-web`) và template `STYLE.md` (FDVC-T07) |
-| 1.4 | 2026-11-09 | Thuan | Thêm FDVC-G02 Setup Environment, FDVC-G03 Project Init, FDVC-G04 Integration Guide vào `01-user-guide` |
+| 1.2 | 2026-11-06 | Thuan | Thêm VC-S05 Delivery Workflow (Draft) vào document map và reading path; thêm skill `brd-analyst` (source + bản đóng gói) |
+| 1.3 | 2026-11-06 | Thuan | Thêm skill `init-project` (thay `init-web`) và template `STYLE.md` (VC-T07) |
+| 1.4 | 2026-11-09 | Thuan | Thêm VC-U04 Setup Environment, VC-U05 Project Init, VC-U06 Integration Guide vào `01-user-guide` |
+| 2.0 | 2026-11-09 | Thuan | Đổi tên thành **Fado Vibecode Playbook** (`fado-vibecode`), chỉ phục vụ nội bộ Fado. Cấu trúc mới không đánh số: `guide/`, `documents/`, `references/`, `skills/`, `templates/`; mã tài liệu `FDVC-*`. Đưa `business-discovery/` vào `documents/` (FDVC-D03) và `templates/` (FDVC-T08); bỏ strategy cá nhân và multi-tenant; `init-project` 1.1.0 dựng ngay trong thư mục dự án |
