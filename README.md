@@ -26,7 +26,7 @@ Bộ hướng dẫn, quy trình, skill và mẫu tài liệu giúp **nhân viên
 | [documents/](documents/) | Quy trình và tiêu chuẩn nội bộ: workflow, khai thác yêu cầu, tài liệu dự án, đăng nhập & dữ liệu, triển khai | Technical Supporter | Không |
 | [references/](references/) | Tra cứu: thư viện prompt, thuật ngữ, prompt của AI Business Analyst | User, Supporter, AI system | Có (trừ `ba-assistant/`) |
 | [skills/](skills/) | Mã nguồn skill, bản đóng gói `dist/`, danh mục và cách cài | User, Supporter | **Có** |
-| [templates/](templates/) | Mẫu để copy: bộ hồ sơ `docs/` cho từng dự án, phiếu đề xuất nhu cầu | User, Supporter, AI agent | **Có** |
+| [templates/](templates/) | Mẫu để copy: bộ hồ sơ `docs/` cho từng dự án, phiếu đề xuất nhu cầu, mẫu cấu trúc thư mục tham khảo | User, Supporter, AI agent | **Có** |
 
 **Quy tắc đặt tài liệu mới:** hướng dẫn "làm thế nào" cho User → `guide/`; quy trình, tiêu chuẩn, quyết định kỹ thuật cho Supporter → `documents/`; nội dung để tra khi cần → `references/`; mẫu để copy và điền → `templates/`; skill → `skills/<tên-skill>/`. Không trộn nội dung của hai nhóm người đọc trong một file; dẫn chiếu thay vì chép lại.
 
@@ -64,6 +64,7 @@ fado-vibecode/
 └── templates/
     ├── README.md                         FDVC-T00 Cách dùng template
     ├── BUSINESS-REQUIREMENT-FORM.md      FDVC-T08 Phiếu đề xuất nhu cầu nghiệp vụ (phòng ban điền)
+    ├── FOLDER_STRUCTURE.md               FDVC-T09 Mẫu cấu trúc thư mục dự án (tham khảo, chỉ đọc)
     └── project-docs/docs/
         ├── AGENT.md                      FDVC-T01 Agent rules
         ├── GUIDE.md                      FDVC-T02 Reading guide

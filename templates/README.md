@@ -3,7 +3,7 @@ title: Templates
 doc_id: FDVC-T00
 audience: User vibecode, Technical Supporter, AI agent
 author: Thuan
-version: 2.0
+version: 2.1
 created: 2026-11-05
 updated: 2026-11-09
 status: Released
@@ -17,6 +17,7 @@ related: [FDVC-D04 Documentation Standard, FDVC-R01 P-04, FDVC-D03 Business Disc
 |---|---|---|
 | [project-docs/docs/](project-docs/docs/) (FDVC-T01…T07) | Mở dự án mới: bộ hồ sơ `docs/` copy vào thư mục dự án | User, AI agent, Supporter |
 | [BUSINESS-REQUIREMENT-FORM.md](BUSINESS-REQUIREMENT-FORM.md) (FDVC-T08) | Phòng ban đề xuất nhu cầu, trước khi lập BRD | Phòng ban điền, Supporter nhận (FDVC-D03) |
+| [FOLDER_STRUCTURE.md](FOLDER_STRUCTURE.md) (FDVC-T09) | Tham khảo cấu trúc thư mục của các dự án đã làm (fullstack Next.js, DDD, monorepo Turborepo / Nx). Chỉ để đọc, không phải đầu vào của skill | User, Supporter, developer |
 
 Phần dưới mô tả bộ hồ sơ `project-docs/docs/`.
 
@@ -68,3 +69,4 @@ ID giúp traceability: task `M2-03` implement feature `F-04`, tuân theo busines
 | 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên |
 | 1.1 | 2026-11-05 | Thuan | Heading tiếng Anh, chuẩn hoá thuật ngữ chuyên ngành |
 | 2.0 | 2026-11-09 | Thuan | Thành README của `templates/` (FDVC): thêm bảng template gồm phiếu đề xuất FDVC-T08; bộ hồ sơ chuyển vào `project-docs/docs/`; cột requirement level theo quy mô S/M/L |
+| 2.1 | 2026-11-09 | Thuan | Thêm FDVC-T09 `FOLDER_STRUCTURE.md`: mẫu cấu trúc dự án tham khảo |
