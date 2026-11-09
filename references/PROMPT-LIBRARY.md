@@ -3,7 +3,7 @@ title: Prompt Library
 doc_id: FDVC-R01
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.3
+version: 1.4
 created: 2026-11-05
 updated: 2026-11-09
 status: Released
@@ -209,6 +209,13 @@ Repository: [link GitLab]. Domain mong muốn: [ví dụ nghiphep.tencongty.com,
 Hỏi tôi API Token khi cần. Trước khi thực hiện, tóm tắt những resource sẽ được tạo và cấu hình để tôi xác nhận.
 ```
 
+Cập nhật bản đã chạy (sau khi `pre-release-check` đạt và đã gắn tag mới):
+
+```markdown
+Dùng skill deploy-coolify triển khai lại bản vX.Y lên Production.
+Báo tôi nếu có biến môi trường mới hoặc migration có thể làm mất dữ liệu trước khi triển khai.
+```
+
 ---
 
 ## E. Authentication, Data & Storage
@@ -254,3 +261,4 @@ Ai được xem, ai được xoá file: [mô tả].
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ trong prompt |
 | 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: P-14 Owner-only tool trên Fado SSO, P-15 chuyển Supporter thay multi-tenant; quy mô S/M/L |
 | 1.3 | 2026-11-09 | Thuan | P-10: ưu tiên skill `pre-release-check` |
+| 1.4 | 2026-11-09 | Thuan | P-11: thêm mẫu triển khai lại bản đã chạy (`deploy-coolify` 1.0.0) |

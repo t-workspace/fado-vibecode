@@ -3,7 +3,7 @@ title: Vibecode Delivery Workflow
 doc_id: FDVC-D01
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 0.5
+version: 0.6
 created: 2026-11-06
 updated: 2026-11-09
 status: Draft — chờ review
@@ -272,7 +272,7 @@ Ghi delta **ngay khi thay đổi xảy ra** là cách chính để chống lệc
 | | |
 |---|---|
 | **Gate** | Production chạy đúng như UAT; `AS-BUILT` được TS duyệt và VC xác nhận |
-| **Skill** | `deploy-coolify` (có sẵn), `as-built-report` (cần xây) |
+| **Skill** | `deploy-coolify` 1.0.0 (`skills/dist/deploy-coolify.skill`: chặn khi chưa có báo cáo `pre-release-check` / tag, PostgreSQL riêng, SSO client bản thật, ghi `docs/releases/DEPLOYMENT.md`), `as-built-report` (cần xây) |
 
 ### 3.7 Phase 6 — Feedback & Next Cycle
 
@@ -336,7 +336,7 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 | 3 | `init-project` | **Có (1.1.0)** — `skills/dist/` | Thay `init-web`: `create-next-app .` + shadcn/ui ngay trong thư mục dự án, `STYLE.md` theo loại hình, Fado SSO + RBAC theo SPEC, Supabase + Prisma 7, Dockerfile tự migrate; sản phẩm có user ngoài công ty thì dừng, chuyển TS |
 | 4, 5.1 | `publish-to-git` | Có sẵn | Lưu mốc ở Phase 4; tag release ở 5.1 |
 | 5.1 | `pre-release-check` | **Có (1.0.0)** — `skills/dist/` | Script tĩnh S01–S15 + lint/typecheck/test/build/audit + checklist công ty A–G + `security-review` / `code-review` khi có thay đổi đang chờ; kết luận 3 mức, chỉ đọc và báo cáo |
-| 5.2 | `deploy-coolify` | Có sẵn | Internal |
+| 5.2 | `deploy-coolify` | **Có (1.0.0)** — `skills/dist/` | Thay bản tổ chức dựa trên `init-web`: cổng `pre-release-check` + tag `vX.Y`, đọc cấu hình từ scaffold `init-project`, kế hoạch chờ VC đồng ý, PostgreSQL riêng trên Coolify, biến bản thật không dùng lại giá trị Local, ghim commit của tag, kiểm tra trên tên miền thật, ghi `DEPLOYMENT.md` + Session Log |
 | 5.2 | `as-built-report` | **Cần xây** | Sinh RTM từ BRD + SPEC + CHANGELOG, đề xuất re-baseline |
 
 ## 6. Open Issues
@@ -357,3 +357,4 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 | 0.3 | 2026-11-06 | Thuan | Phase 3.3.2 dùng skill `brd-to-docs` (thay `init-workspace` cần xây) |
 | 0.4 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: bỏ nhánh external ở Phase 3, 5, open issues |
 | 0.5 | 2026-11-09 | Thuan | Phase 5.1 dùng skill `pre-release-check` 1.0.0 |
+| 0.6 | 2026-11-09 | Thuan | Phase 5.2 dùng skill `deploy-coolify` 1.0.0 của bộ tài liệu |

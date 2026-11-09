@@ -3,7 +3,7 @@ title: Build & Deployment Guide
 doc_id: FDVC-D06
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 1.2
+version: 1.3
 created: 2026-11-05
 updated: 2026-11-09
 status: Released
@@ -77,12 +77,16 @@ User yêu cầu AI: "Dùng skill deploy-coolify để deploy project này lên P
 
 | # | Step | Owner | Supporter checkpoint |
 |---|---|---|---|
+| 0 | Gate: báo cáo `pre-release-check` không phải ⛔, gắn với commit đang deploy; tag `vX.Y` đã push | AI kiểm tra, dừng nếu thiếu | Project 🟡 / 🔴 hoặc chạm tiền, kế toán, nhân sự: TS đồng ý go-live trước |
 | 1 | Invoke skill `deploy-coolify` | User | — |
-| 2 | Cung cấp repository URL, domain, Coolify API Token | User | Token do Admin/IT cấp theo project, least privilege; revoke khi kết thúc hoặc nghi lộ |
+| 2 | Cung cấp domain, Coolify API Token, Fado SSO confidential client cho domain thật (redirect `https://<domain>/api/auth/callback`), email bootstrap admin | User (token, SSO client do Admin/IT cấp) | Token theo project, least privilege; revoke khi kết thúc hoặc nghi lộ. Không dùng `test-fado` ở Production |
 | 3 | Push source code lên repository, cấp read access cho private repo (deploy key) | User và AI (skill `publish-to-git`) | Kiểm tra `.env` không bị commit |
 | 4 | Xác nhận deployment plan: provision PostgreSQL, set environment variables, provision RustFS (nếu có), chạy migration, gán domain | User xác nhận, AI thực hiện | Domain đang được ứng dụng khác dùng: AI phải hỏi lại, không overwrite |
 | 5 | Chờ build và deploy, thường vài phút | AI monitor | Lỗi phổ biến AI tự đọc deployment log và fix; chưa được thì báo rõ blocker |
 | 6 | Smoke test trên domain thật | User | Đối chiếu go-live checklist §7 |
+| 7 | Ghi `docs/releases/DEPLOYMENT.md` (domain, UUID tài nguyên Coolify, tên env vars, lịch sử deploy, checklist §7) và Session Log của `BACKLOG.md`; xoá token, private key, env file tạm | AI | Không có giá trị secret trong file; mục "Chờ TS" (thường là backup + test restore) |
+
+**Ghi chú kỹ thuật của skill:** env vars đặt qua `scripts/coolify.mjs` từ file tạm ngoài repo (giá trị không đi qua command line hay transcript); `SESSION_SECRET` và mật khẩu database sinh mới dạng hex; app ghim `git_commit_sha` vào commit của tag và không bật auto deploy; redeploy dừng lại xin TS khi migration mới có thao tác phá dữ liệu (drop, rename, đổi kiểu, `NOT NULL` không default).
 
 ## 7. Go-live Technical Checklist
 
@@ -110,3 +114,4 @@ Bổ sung cho self-check checklist của user (FDVC-G01 bước 6):
 | 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ chuyên ngành |
 | 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: bỏ Vercel, Clerk/Better Auth, Neon; dev database chỉ Supabase |
+| 1.3 | 2026-11-09 | Thuan | §6 theo skill `deploy-coolify` 1.0.0: bước 0 gate pre-release, SSO client bản thật, bước 7 ghi `DEPLOYMENT.md` |

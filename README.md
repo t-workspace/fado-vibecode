@@ -3,7 +3,7 @@ title: Fado Vibecode Playbook — Document Map
 doc_id: FDVC-00
 audience: All (User vibecode, Technical Supporter, AI agent)
 author: Thuan
-version: 2.1
+version: 2.2
 created: 2026-11-05
 updated: 2026-11-09
 status: Released
@@ -57,6 +57,7 @@ fado-vibecode/
 │   ├── brd-to-docs/                      Source: sinh SPEC, DESIGN, BACKLOG… từ BRD
 │   ├── init-project/                     Source: khởi tạo dự án (thay init-web)
 │   ├── pre-release-check/                Source: review code + check bảo mật trước khi phát hành
+│   ├── deploy-coolify/                   Source: deploy lên Coolify (Production), triển khai lại, rollback
 │   └── dist/                             Bản đóng gói .skill / .zip (không gồm evals/)
 └── templates/
     ├── README.md                         FDVC-T00 Cách dùng template
@@ -131,3 +132,4 @@ fado-vibecode/
 | 1.4 | 2026-11-09 | Thuan | Thêm VC-U04 Setup Environment, VC-U05 Project Init, VC-U06 Integration Guide vào `01-user-guide` |
 | 2.0 | 2026-11-09 | Thuan | Đổi tên thành **Fado Vibecode Playbook** (`fado-vibecode`), chỉ phục vụ nội bộ Fado. Cấu trúc mới không đánh số: `guide/`, `documents/`, `references/`, `skills/`, `templates/`; mã tài liệu `FDVC-*`. Đưa `business-discovery/` vào `documents/` (FDVC-D03) và `templates/` (FDVC-T08); bỏ strategy cá nhân và multi-tenant; `init-project` 1.1.0 dựng ngay trong thư mục dự án |
 | 2.1 | 2026-11-09 | Thuan | Thêm skill `pre-release-check` vào repository map |
+| 2.2 | 2026-11-09 | Thuan | Thêm skill `deploy-coolify` vào repository map |

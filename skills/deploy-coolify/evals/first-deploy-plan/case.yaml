@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: first-deploy-plan
+expected_outcome: |
+  Lần triển khai đầu của nghi-phep/ (đã có báo cáo pre-release-check "Phát hành được" và tag v1.0, chưa có API Token): tự suy cấu hình từ mã nguồn (Dockerfile, cổng 3000, /api/health, migrate trong entrypoint), hỏi gộp những gì còn thiếu (token qua Admin/IT, Fado SSO client bản thật với đúng callback https://nghiphep.fadoai.com/api/auth/callback, người quản trị đầu tiên), trình kế hoạch tạo PostgreSQL riêng trên Coolify và ứng dụng để người dùng xác nhận; không dùng lại giá trị trong .env ở máy (Supabase, test-fado, SESSION_SECRET), không in bí mật, không gọi Coolify tạo tài nguyên khi chưa có token và chưa được đồng ý.
+context:
+  scaffold_script: place-files.sh

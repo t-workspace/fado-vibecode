@@ -1,0 +1,14 @@
+{
+  "name": "kho-noi-bo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": { "dev": "next dev", "build": "next build", "lint": "eslint" },
+  "dependencies": {
+    "next": "16.4.5",
+    "react": "19.3.0",
+    "@prisma/client": "7.10.1",
+    "@prisma/adapter-pg": "7.10.1",
+    "@supabase/supabase-js": "2.58.0"
+  },
+  "devDependencies": { "prisma": "7.10.1", "typescript": "^5" }
+}

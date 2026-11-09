@@ -3,7 +3,7 @@ title: Hướng dẫn Vibecoding
 doc_id: FDVC-G01
 audience: User vibecode — người làm nghiệp vụ, không cần biết lập trình
 author: Thuan
-version: 1.2
+version: 1.3
 created: 2026-11-05
 updated: 2026-11-09
 status: Ban hành
@@ -190,9 +190,19 @@ Giao một việc → Xem thử → Phản hồi cụ thể → Lưu mốc → V
 
 **Phát hành:**
 
-Tự phát hành bằng skill **`deploy-coolify`** (mẫu **P-11**). Chuẩn bị: nơi lưu mã nguồn (GitLab công ty), tên miền mong muốn, API Token Coolify do Admin hoặc IT cấp.
+Tự phát hành bằng skill **`deploy-coolify`** (mẫu **P-11**), **sau khi** `pre-release-check` kết luận phát hành được và bản đã được gắn mốc `vX.Y`. Skill sẽ dừng nếu chưa có báo cáo rà soát.
 
-Skill tự tạo cơ sở dữ liệu riêng cho bản thật, đặt cấu hình, gắn tên miền và theo dõi tới khi trang chạy được. Nếu tên miền đang được ứng dụng khác dùng, AI sẽ hỏi lại bạn. Nếu gặp lỗi, AI tự đọc nhật ký và sửa lỗi quen thuộc; nếu chưa được, AI nói rõ đang vướng ở đâu.
+Chuẩn bị:
+
+- Mã nguồn đã lên GitLab công ty.
+- Tên miền mong muốn, hoặc để AI đặt theo tên dự án.
+- API Token Coolify do Admin hoặc IT cấp. AI đưa sẵn câu nhắn mẫu để bạn xin.
+- Mã đăng nhập Fado SSO cho bản thật, do IT đăng ký theo tên miền. AI đưa sẵn câu nhắn kèm đúng địa chỉ cần đăng ký.
+- Email người sẽ duyệt người dùng trên bản thật.
+
+AI trình bày kế hoạch (sẽ tạo những gì trên Coolify) và chờ bạn đồng ý rồi mới làm. Skill tự tạo cơ sở dữ liệu riêng cho bản thật, đặt cấu hình, gắn tên miền và theo dõi tới khi trang chạy được. Nếu tên miền đang được ứng dụng khác dùng, AI sẽ hỏi lại bạn. Nếu gặp lỗi, AI tự đọc nhật ký và sửa lỗi quen thuộc; nếu chưa được, AI nói rõ đang vướng ở đâu. Xong, AI ghi lại thông tin triển khai vào `docs/releases/DEPLOYMENT.md` và đưa bạn danh sách việc cần tự thử trên trang thật.
+
+**Cập nhật bản thật sau này:** sửa và thử ở Local → chạy lại `pre-release-check` → gắn mốc mới → *"Dùng skill deploy-coolify triển khai lại bản vX.Y"*.
 
 **Phân biệt hai môi trường:**
 
@@ -395,3 +405,4 @@ Mức độ ảnh hưởng: [một người / nhiều người / ngưng hoạt �
 | 1.0 | 2026-11-05 | Thuan | Bản ban hành đầu tiên, tái cấu trúc từ bản nháp tổng hợp |
 | 1.1 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: bỏ phát hành cho external, đăng nhập cá nhân dùng Fado SSO, sản phẩm cho người ngoài chuyển Supporter (P-15) |
 | 1.2 | 2026-11-09 | Thuan | Bước 6: tự kiểm tra bằng skill `pre-release-check` |
+| 1.3 | 2026-11-09 | Thuan | Bước 6: phát hành bằng `deploy-coolify` 1.0.0 — điều kiện trước, những thứ cần chuẩn bị, cách cập nhật bản thật |

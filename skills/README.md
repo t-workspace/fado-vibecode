@@ -3,7 +3,7 @@ title: Skill Catalog
 doc_id: FDVC-K01
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.6
+version: 1.7
 created: 2026-11-05
 updated: 2026-11-09
 status: Released — cột "How to Get" chờ điền
@@ -23,7 +23,7 @@ language: vi
 | `init-project` | 3. Project Docs, 4. Prototype | Khởi tạo dự án ngay trong thư mục có sẵn `docs/`: `create-next-app .` + shadcn/ui (Inter, lucide, Tailwind 4, bản ổn định mới nhất), chốt phong cách theo loại hình sản phẩm thành `docs/STYLE.md`; dự án internal gắn sẵn Fado SSO, phân quyền theo SPEC, Supabase + Prisma 7, Dockerfile tự migrate cho `deploy-coolify`; sản phẩm có người dùng ngoài công ty thì dừng để Technical Supporter chuyển đội phát triển. **Thay thế `init-web`** | User, Supporter | [dist/init-project.skill](dist/init-project.skill) — xem §4 |
 | `publish-to-git` | 5. Iterate, 6. Release | Commit và push source code lên GitLab hoặc GitHub an toàn: tạo repository, commit, push; chặn secret file như `.env` | User | [điền] |
 | `minio-storage-integration` | 2. Scoping, 4. Prototype (khi có file upload) | Tích hợp S3-compatible object storage (MinIO, RustFS): upload, lưu metadata, resolve URL (proxy hoặc presigned URL), xoá file | User, Supporter | [điền] |
-| `deploy-coolify` | 6. Release | Deploy lên Coolify: phân tích source code để suy ra cấu hình, xin API token, repository, domain; tạo deploy key cho private repo; provision PostgreSQL riêng; set environment variables; chạy migration; monitor tới khi ứng dụng chạy | **Chỉ user internal** | [điền] |
+| `deploy-coolify` | 6. Release (Phase 5.2 Deploy) | Deploy lên Coolify (`deploy.fadoai.com`): chặn khi chưa có báo cáo `pre-release-check` hoặc tag `vX.Y`; đọc scaffold `init-project` (Dockerfile tự migrate, `/api/health`) để suy cấu hình; trình kế hoạch chờ user đồng ý; tạo deploy key cho repo GitLab riêng tư, PostgreSQL riêng (không Supabase), ứng dụng ghim đúng commit của tag; đặt env vars bản thật (SSO client bản thật, `SESSION_SECRET` mới, `ADMIN_EMAILS`, RustFS) qua script không lộ secret; theo dõi, smoke test trên domain thật, ghi `docs/releases/DEPLOYMENT.md`; triển khai lại và quay về bản trước. **Thay bản tổ chức dựa trên `init-web`** | **Chỉ user internal** | [dist/deploy-coolify.skill](dist/deploy-coolify.skill) — xem §4 |
 | `skill-creator` | Khi sản phẩm là một Skill | Tạo mới, chỉnh sửa và evaluate skill | User build Skill | [điền] |
 | `brd-analyst` | 2. Scoping | AI Business Analyst: phỏng vấn user bằng ngôn ngữ nghiệp vụ, tự co giãn theo quy mô Nhỏ / Vừa / Tiệm cận lớn, sinh `docs/BRD.md` bản Draft có ID truy vết (`F-xx`, `BR-xx`), acceptance criteria, ước lượng | Supporter (cài vào AI của user) | [dist/brd-analyst.skill](dist/brd-analyst.skill) — xem §4 |
 | `pre-release-check` | 6. Release (Phase 5.1 Pre-deploy) | Review code và check bảo mật trước khi phát hành: script kiểm tra tĩnh 15 mục (`.env` trong git, secret, `NEXT_PUBLIC_`, Supabase SDK, tệp trong database, migration, phân quyền ở server…), chạy lint/typecheck/test/build/audit, rà theo checklist công ty (Fado SSO, RustFS, Coolify), gọi `security-review` / `code-review` có sẵn khi có thay đổi đang chờ; kết luận Phát hành được / có điều kiện / chưa, ghi `docs/releases/PRE-RELEASE-*.md`. Chỉ đọc và báo cáo, không tự sửa hay deploy | User, Supporter | [dist/pre-release-check.skill](dist/pre-release-check.skill) — xem §4 |
@@ -38,6 +38,8 @@ language: vi
               integration (nếu có file)
 ```
 
+> Tổ chức cũng có một skill tên `deploy-coolify` (hiện trong Claude là `anthropic-skills:deploy-coolify`), viết cho dự án `init-web` (Drizzle, `npm run db:migrate`) và không kiểm tra cổng `pre-release-check`. Dự án vibecode dùng bản trong bộ tài liệu này; khi cài cả hai, gọi rõ *"skill deploy-coolify của Fado Vibecode"* hoặc gỡ bản tổ chức khỏi máy user.
+>
 > `init-web` (skill của tổ chức) vẫn tồn tại nhưng **không dùng cho dự án vibecode**: nó dùng npm, `src/`, Drizzle, `middleware.ts`, mẫu TailAdmin, trong khi chuẩn hiện tại là pnpm, shadcn, Prisma 7, `proxy.ts` (Next.js 16) và `STYLE.md`. Nếu user gọi `init-web`, AI nên đề xuất `init-project`.
 
 ## 2. Business Document Skills (Optional)
@@ -69,6 +71,7 @@ Skill do bộ tài liệu này đóng gói nằm ở [dist/](dist/), mã nguồn
 | `brd-to-docs` | 1.0.1 | `dist/brd-to-docs.skill`, `.zip` | *"BRD duyệt rồi, dùng skill brd-to-docs sinh tài liệu dự án trong fanaro-erp/docs/."* |
 | `init-project` | 1.1.0 | `dist/init-project.skill`, `.zip` | *"Dùng skill init-project dựng dự án fanaro-erp theo BRD trong docs/."* |
 | `pre-release-check` | 1.0.0 | `dist/pre-release-check.skill`, `.zip` | *"Dùng skill pre-release-check kiểm tra fanaro-erp trước khi phát hành."* |
+| `deploy-coolify` | 1.0.0 | `dist/deploy-coolify.skill`, `.zip` | *"Dùng skill deploy-coolify đưa fanaro-erp bản v1.0 lên Production, tên miền fanaro.fadoai.com."* |
 
 Skill cũng tự kích hoạt khi user mô tả đúng nhu cầu. **`init-project` cần điền trước khi phân phối nội bộ:** secret của Fado SSO test client trong `references/fado-sso.md` §2 (để trống trong repo vì repo tài liệu có thể được chia sẻ ra ngoài).
 
@@ -83,3 +86,4 @@ Skill cũng tự kích hoạt khi user mô tả đúng nhu cầu. **`init-projec
 | 1.4 | 2026-11-06 | Thuan | Phát hành `brd-to-docs` 1.0.0 (thay đề xuất `init-docs`); `brd-analyst` 1.0.1 trỏ bàn giao sang `brd-to-docs` |
 | 1.5 | 2026-11-09 | Thuan | Chuyển sang `skills/` (FDVC), đổi tên thành README; `init-project` 1.1.0 dựng ngay trong thư mục dự án (`create-next-app .`, `.env`); `brd-analyst` 1.0.2, `brd-to-docs` 1.0.1 cập nhật mã tài liệu, đường dẫn; đóng gói lại `dist/` |
 | 1.6 | 2026-11-09 | Thuan | Phát hành `pre-release-check` 1.0.0 (Phase 5.1 Pre-deploy: review code + check bảo mật); thêm `review-docs`, `as-built-report` vào danh sách đề xuất |
+| 1.7 | 2026-11-09 | Thuan | Phát hành `deploy-coolify` 1.0.0 trong bộ tài liệu (thay bản tổ chức dựa trên `init-web`): cổng pre-release + tag, script `coolify.mjs` không lộ secret, `DEPLOYMENT.md`, triển khai lại / quay về bản trước |

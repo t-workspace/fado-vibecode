@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Order {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  customer  String
+  receipt   Bytes?
+  createdAt DateTime @default(now())
+}
