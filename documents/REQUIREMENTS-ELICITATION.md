@@ -3,9 +3,9 @@ title: Requirements Elicitation Process
 doc_id: FDVC-D02
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 1.1
+version: 1.2
 created: 2026-11-05
-updated: 2026-11-05
+updated: 2026-11-09
 status: Released
 language: vi
 related: [FDVC-G01 §3, FDVC-D04, FDVC-D05, FDVC-R03 BA Assistant, FDVC-T03 SPEC]
@@ -36,7 +36,7 @@ Trước khi hỏi về feature, xác định rõ đang hỗ trợ ai và đang 
 |---|---|---|
 | Technical proficiency | Non-technical / Technical | Non-technical: Supporter giữ toàn bộ technical decision, AI giao tiếp bằng plain language. Technical: user tự review `DESIGN.md` |
 | Customer type | Individual / Business | Quyết định authentication strategy (FDVC-D05) và documentation level (FDVC-D04) |
-| Deployment scope | Internal / External | Internal: self-deploy lên Coolify, dùng Fado SSO. External: không self-deploy, documentation đầy đủ hơn, legal review về personal data |
+| User scope | Trong công ty / Có user ngoài công ty | Trong công ty: self-deploy lên Coolify, dùng Fado SSO. Có user ngoài công ty: out of scope FDVC (FDVC-D05 §5), ghi nhận BRD rồi chuyển đội phát triển |
 | User tier (internal) | BOD / Department manager / Staff | BOD: dashboard, reporting, full data visibility, ít thao tác. Manager: approval, team monitoring. Staff: data entry hằng ngày, cần nhanh và mobile-first |
 | Product type | Software (Web app, PWA) / Tool / Skill | Default là Web app. PWA khi cần dùng như app trên điện thoại. Desktop hoặc native app chỉ khi có lý do bắt buộc |
 
@@ -62,13 +62,13 @@ Trước khi hỏi về feature, xác định rõ đang hỗ trợ ai và đang 
 ```markdown
 # Requirements Draft — [Tên project]
 Requester: [tên, bộ phận] · Date: [YYYY-MM-DD] · Supporter: [tên]
-Profile (B0): [non-tech/tech] · [individual/business] · [internal/external] · [BOD/manager/staff] · [Web app/PWA/Tool/Skill]
+Profile (B0): [non-tech/tech] · [individual/business] · [internal/out-of-scope] · [BOD/manager/staff] · [Web app/PWA/Tool/Skill]
 Goal: [một câu]
 User roles: [role — số lượng — việc chính]
 As-is process: [mô tả] · Pain points: [mô tả, kèm số liệu nếu có]
 Requested features: [liệt kê theo lời user]
 Data: [entity và field chính] · Legacy data migration: [có/không, nguồn]
-Authentication: [Strategy 1 / 2A / 2B] · File storage: [có/không] · Integrations: [không / tên hệ thống]
+Authentication: [Strategy 1 / 1A] · File storage: [có/không] · Integrations: [không / tên hệ thống]
 Constraints: [deadline, quy định, hạ tầng] · Feasibility level dự kiến: [1–4]
 Open questions: [liệt kê]
 ```
@@ -80,7 +80,7 @@ Gửi questionnaire cho user (Google Form, file hoặc chat). Các câu đánh d
 | # | Question | Options |
 |---|---|---|
 | 1 | Sản phẩm giúp bạn làm việc gì? | Trả lời một câu |
-| 2 ★ | Ai sẽ dùng? | Chỉ tôi · Nhân viên bộ phận tôi · Nhiều bộ phận · Khách hàng hoặc đối tác bên ngoài |
+| 2 ★ | Ai sẽ dùng? | Chỉ tôi · Nhân viên bộ phận tôi · Nhiều bộ phận · Khách hàng hoặc đối tác bên ngoài (→ out of scope, P-15) |
 | 3 ★ | Khoảng bao nhiêu người dùng? | 1 · 2–20 · 21–50 · 51–500 · Trên 500 |
 | 4 | Hiện bạn đang làm việc này bằng gì? | Excel, Google Sheets · Giấy tờ · Email, Zalo · Phần mềm khác: ___ |
 | 5 ★ | Sản phẩm có cần ghi nhớ thông tin không? | Không · Có, ít · Có, nhiều và cần báo cáo |
@@ -143,7 +143,7 @@ User thường mô tả bằng danh sách feature, trong khi thực chất đó 
 | Nhận đơn, theo dõi trạng thái, quản lý tồn | Order & inventory management | Order status, stock level, inbound/outbound history, Excel export, RBAC |
 | Bán hàng online, giỏ hàng, thanh toán | E-commerce | Product catalog, cart & checkout, order management, promotion, payment (bắt buộc technical review) |
 | Gửi đề nghị, quản lý duyệt một hoặc nhiều cấp | Approval workflow | Request form, approval chain, status tracking, notification, audit trail |
-| Thu thập thông tin từ bên ngoài rồi xem lại | Form & response management | Duplicate prevention, anti-spam, data export, personal data protection |
+| Thu thập thông tin từ nhân viên, phòng ban rồi xem lại | Form & response management | Duplicate prevention, anti-spam, data export, personal data protection |
 | Xem số liệu, biểu đồ, báo cáo | Dashboard & reporting | Data sources, time-range filters, data access control, export |
 | Khoá học, học viên, bài kiểm tra | LMS | Course management, enrollment, progress tracking, assessment, certification |
 | Đặt lịch, giữ chỗ, đặt phòng | Booking system | Availability, reservation, conflict prevention, reminder, cancellation policy |
@@ -163,7 +163,7 @@ Dùng ma trận sáu factor tại **FDVC-G01 mục 3** (cùng ngưỡng), quy đ
 | **3 · Red** | Có factor ở cột "Cần hỗ trợ kỹ thuật" | 20–50% | Co-design từ đầu; dùng Method 3 (BRD); cân nhắc chuyển dev team |
 | **4 · Not feasible** | Vi phạm pháp luật hoặc security policy, hoặc không thực hiện được với nguồn lực hiện có | — | Từ chối, giải thích lý do, đề xuất phương án thay thế nếu có |
 
-**Risk amplifiers** (cân nhắc nâng một level): non-technical user làm sản phẩm external; deadline gấp; legacy data lớn cần migrate; business process chưa thống nhất giữa các bộ phận.
+**Risk amplifiers** (cân nhắc nâng một level): deadline gấp; legacy data lớn cần migrate; business process chưa thống nhất giữa các bộ phận.
 
 ## 6. B3 — Definition of Ready
 
@@ -181,3 +181,4 @@ Chỉ chuyển sang Bước 3 của user (project docs setup, build prototype) k
 |---|---|---|---|
 | 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ chuyên ngành; bổ sung mapping questionnaire sang SPEC |
+| 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: User scope thay Deployment scope, Strategy 1/1A |

@@ -3,9 +3,9 @@ title: Vibecode Delivery Workflow
 doc_id: FDVC-D01
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 0.3
+version: 0.4
 created: 2026-11-06
-updated: 2026-11-06
+updated: 2026-11-09
 status: Draft — chờ review
 language: vi
 related: [FDVC-D02, FDVC-D04, FDVC-D06, FDVC-R03 BA Assistant, FDVC-K01 Skill Catalog, FDVC-T00 Project Docs Template]
@@ -203,7 +203,7 @@ fanaro-erp/                   ← mở AI tool tại đây; repo GitLab fanaro-e
 | Phase 3 | Code, đủ `docs/`, git + commit đầu, remote GitLab |
 | Phase 5.2 | Thêm `README.md` hoàn chỉnh, `docs/releases/AS-BUILT-*.md`, tag release |
 
-Tên dự án viết thường, không dấu, nối gạch ngang; dùng chung cho thư mục, `package.json`, repo GitLab, ứng dụng Coolify. **Dự án nội bộ** giữ cả BRD trong repo (repo GitLab công ty, private). **Dự án external** hoặc sẽ bàn giao repo ra ngoài: BRD bản có ước lượng do TS giữ riêng, trong repo chỉ giữ SPEC và các file còn lại. Next.js chỉ phục vụ công khai thư mục `public/`, nên `docs/` không lộ ra web.
+Tên dự án viết thường, không dấu, nối gạch ngang; dùng chung cho thư mục, `package.json`, repo GitLab, ứng dụng Coolify. **Dự án nội bộ** giữ cả BRD trong repo (repo GitLab công ty, private). **Repo sẽ bàn giao ra ngoài công ty** (trường hợp hiếm): BRD bản có ước lượng do TS giữ riêng, trong repo chỉ giữ SPEC và các file còn lại. Next.js chỉ phục vụ công khai thư mục `public/`, nên `docs/` không lộ ra web.
 
 **3.3.2 Generate docs from BRD.** Dùng skill `brd-to-docs` (chạy **trước** `init-project`): skill copy template `templates/project-docs/docs/` (trừ `STYLE.md`), điền từ BRD theo mapping trong skill, chọn độ chi tiết theo quy mô, và dừng hỏi lại nếu BRD chưa phải v1.0 Baseline. Kết quả có thêm **Appendix A — BRD Coverage** cuối `SPEC.md` để kiểm tra gate "SPEC map đủ mọi mục BRD". Mỗi feature trong `SPEC.md` mang ID `F-xx`, mỗi business rule mang `BR-xx` và ghi nguồn mục BRD tương ứng: đây là gốc của traceability ở Phase 5.2.
 
@@ -214,7 +214,7 @@ Tên dự án viết thường, không dấu, nối gạch ngang; dùng chung ch
 | Dựng khung | `pnpm dlx shadcn@latest init -t next -n <tên-dự-án> --no-monorepo -d` từ thư mục cha. Thư mục đã có `docs/` thì skill tạm chuyển `docs/` ra ngoài rồi đưa lại (lệnh dựng từ chối thư mục đã tồn tại) |
 | Framework | Next.js (App Router, không `src/`), shadcn Base UI, Tailwind 4, font **Inter** (subset `vietnamese`), icon **lucide**, pnpm. Luôn bản ổn định mới nhất |
 | Phong cách | Chốt theo loại hình (ERP, CRM, CMS, dashboard, landing page…) thành **`docs/STYLE.md`**: màu chủ đạo, radius, mật độ, bố cục, component. Áp ngay vào `app/globals.css` và app shell |
-| Authentication | Internal: Fado SSO (BFF, `proxy.ts` của Next.js 16). External: TS chốt theo FDVC-D05 trước khi gắn |
+| Authentication | Fado SSO (BFF, `proxy.ts` của Next.js 16), Strategy 1 hoặc 1A theo FDVC-D05 |
 | Authorization | Role và data scope lấy từ `SPEC.md` §3 / BRD §4.3; seed user thử cho từng role |
 | Database (Local) | Supabase hosted, **chỉ dùng như PostgreSQL** qua Prisma 7 + `@prisma/adapter-pg`. Không dùng Supabase Auth, Storage, RLS hay Realtime vì Production chạy PostgreSQL riêng trên Coolify (FDVC-D06 §2, §4) |
 | Đóng gói | `Dockerfile` + `docker/entrypoint.sh` chạy `prisma migrate deploy` trước khi phục vụ, để `deploy-coolify` dùng ngay |
@@ -260,7 +260,7 @@ Ghi delta **ngay khi thay đổi xảy ra** là cách chính để chống lệc
 
 ### 3.6 Phase 5.2 — Deploy & As-built
 
-1. AI deploy bằng `deploy-coolify` (internal). External: TS triển khai (FDVC-D06 §3).
+1. AI deploy bằng `deploy-coolify`.
 2. TS rà soát Production: domain, database riêng, env vars, đăng nhập SSO, phân quyền.
 3. AI sinh hai tài liệu:
 
@@ -309,7 +309,7 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 2. **Dung hợp — khi cần re-baseline.** Gộp các delta đã duyệt vào BRD, tăng version (`v1.0 → v1.1`; tăng major khi đổi phạm vi lớn), ký lại. Re-baseline khi có ít nhất một điều kiện:
    - Có thay đổi loại Lớn đã được duyệt trong release.
    - Từ 30% số dòng RTM có status khác `Đúng BRD` trở lên `[Giả định — TS hiệu chỉnh ngưỡng]`.
-   - Chuẩn bị bàn giao cho người khác, cho dev team, hoặc cho đối tác external.
+   - Chuẩn bị bàn giao cho người khác, cho dev team, hoặc cho đội phát triển.
 
    Không thoả điều kiện nào → giữ BRD cũ, `AS-BUILT` là bản mô tả hiện trạng có hiệu lực.
 
@@ -333,7 +333,7 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 | 1 | `brd-analyst` | **Có (1.0.1)** — `skills/dist/` | Ba quy mô S / M / L; B0 profiling, 3 foundation decisions, P0/P1/P2, acceptance criteria, ID truy vết |
 | 2 | `review-docs` | **Cần xây** | Checklist FDVC-D02 §2.3 + kiểm tra nhất quán, xuất bảng feedback |
 | 3 | `brd-to-docs` | **Có (1.0.0)** — `skills/dist/` | Thay đề xuất `init-workspace` / `init-docs`: sinh SPEC, DESIGN, BACKLOG, DECISIONS, GUIDE, AGENT từ BRD v1.0, giữ ID, Appendix BRD Coverage, cập nhật khi BRD re-baseline. `CLAUDE.md` và `STYLE.md` do `init-project` lo |
-| 3 | `init-project` | **Có (1.0.0)** — `skills/dist/` | Thay `init-web`: shadcn Next.js, `STYLE.md` theo loại hình, Fado SSO + RBAC theo SPEC, Supabase + Prisma 7, Dockerfile tự migrate; external dừng chờ TS |
+| 3 | `init-project` | **Có (1.0.0)** — `skills/dist/` | Thay `init-web`: shadcn Next.js, `STYLE.md` theo loại hình, Fado SSO + RBAC theo SPEC, Supabase + Prisma 7, Dockerfile tự migrate; sản phẩm có user ngoài công ty thì dừng, chuyển TS |
 | 4, 5.1 | `publish-to-git` | Có sẵn | Lưu mốc ở Phase 4; tag release ở 5.1 |
 | 5.1 | `pre-release-check` | Đề xuất (FDVC-K01) | Gộp security check, P-10, go-live checklist |
 | 5.2 | `deploy-coolify` | Có sẵn | Internal |
@@ -347,7 +347,7 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 - [ ] **Nơi lưu `docs/`:** repo GitLab private riêng hay thư mục đồng bộ — [điền].
 - [ ] **Ngưỡng re-baseline** (§4) cần TS hiệu chỉnh sau 2–3 project thực tế.
 - [ ] **Mức Xanh có bắt buộc BRD không:** đề xuất BRD Lite; cần chốt có cho phép bỏ qua BRD, đi thẳng `SPEC.md` (Method 1, 2 ở FDVC-D02) hay không.
-- [ ] **External:** Phase 5.2 do TS triển khai; đầu mối chưa có (FDVC-00 §5).
+- [ ] Đầu mối nhận BRD của sản phẩm có user ngoài công ty (FDVC-D05 §5–6).
 - [ ] Cập nhật FDVC-K01 (Skill Catalog) và FDVC-G01 (User guide) cho khớp workflow này sau khi được duyệt.
 
 | Version | Date | Author | Changes |
@@ -355,3 +355,4 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 | 0.1 | 2026-11-06 | Thuan | Bản nháp đầu tiên: 6 phase theo 3 vai trò, RACI, phân loại thay đổi, cơ chế AS-BUILT + RTM chống lệch BRD, skill map |
 | 0.2 | 2026-11-06 | Thuan | Gộp `docs/` vào thư mục dự án (một repo); Phase 3 dùng `init-project` thay `init-web`; thêm `STYLE.md` |
 | 0.3 | 2026-11-06 | Thuan | Phase 3.3.2 dùng skill `brd-to-docs` (thay `init-workspace` cần xây) |
+| 0.4 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: bỏ nhánh external ở Phase 3, 5, open issues |

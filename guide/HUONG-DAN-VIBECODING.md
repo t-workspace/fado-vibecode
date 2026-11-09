@@ -3,9 +3,9 @@ title: Hướng dẫn Vibecoding
 doc_id: FDVC-G01
 audience: User vibecode — người làm nghiệp vụ, không cần biết lập trình
 author: Thuan
-version: 1.0
+version: 1.1
 created: 2026-11-05
-updated: 2026-11-05
+updated: 2026-11-09
 status: Ban hành
 language: vi
 related: [FDVC-R01 PROMPT-LIBRARY, FDVC-R02 GLOSSARY, FDVC-K01 Skill Catalog, FDVC-T00 Project Docs Template]
@@ -47,8 +47,9 @@ Nhiều quy trình trong doanh nghiệp đang chạy bằng Excel, email, nhóm 
 
 ### 1.2 Phù hợp và cần thận trọng
 
-- **Phù hợp:** công cụ nội bộ, trang giới thiệu, biểu mẫu thu thập thông tin, quy trình phê duyệt, trang báo cáo, bản mẫu để thử ý tưởng.
-- **Cần người kỹ thuật rà soát trước khi dùng thật:** thanh toán, dữ liệu cá nhân nhạy cảm, hệ thống đòi hỏi chính xác tuyệt đối (kế toán, y tế), sản phẩm cho khách hàng bên ngoài.
+- **Phù hợp:** công cụ nội bộ cho nhân viên Fado: quản lý công việc, biểu mẫu thu thập thông tin trong công ty, quy trình phê duyệt, trang báo cáo, bản mẫu để thử ý tưởng.
+- **Cần người kỹ thuật rà soát trước khi dùng thật:** thanh toán, dữ liệu cá nhân nhạy cảm (nhân sự, lương), hệ thống đòi hỏi chính xác tuyệt đối (kế toán), kết nối hệ thống khác.
+- **Không thuộc chương trình vibecode:** sản phẩm cho người ngoài công ty dùng (khách hàng, đối tác). Bạn vẫn có thể mô tả ý tưởng (mẫu **P-15**) để hỗ trợ kỹ thuật chuyển cho đội phát triển.
 
 ### 1.3 Ba vai trò trong một dự án
 
@@ -189,10 +190,7 @@ Giao một việc → Xem thử → Phản hồi cụ thể → Lưu mốc → V
 
 **Phát hành:**
 
-| Bạn là | Cách phát hành |
-|---|---|
-| Nhân viên công ty (internal) | Tự phát hành bằng skill **`deploy-coolify`** (mẫu **P-11**). Chuẩn bị: nơi lưu mã nguồn (GitLab công ty), tên miền mong muốn, API Token Coolify do Admin hoặc IT cấp |
-| Khách hàng bên ngoài (external) | Không tự phát hành. Liên hệ [điền: đầu mối phụ trách triển khai] |
+Tự phát hành bằng skill **`deploy-coolify`** (mẫu **P-11**). Chuẩn bị: nơi lưu mã nguồn (GitLab công ty), tên miền mong muốn, API Token Coolify do Admin hoặc IT cấp.
 
 Skill tự tạo cơ sở dữ liệu riêng cho bản thật, đặt cấu hình, gắn tên miền và theo dõi tới khi trang chạy được. Nếu tên miền đang được ứng dụng khác dùng, AI sẽ hỏi lại bạn. Nếu gặp lỗi, AI tự đọc nhật ký và sửa lỗi quen thuộc; nếu chưa được, AI nói rõ đang vướng ở đâu.
 
@@ -268,8 +266,10 @@ Cần đăng nhập khi mỗi người chỉ được xem phần của mình, kh
 | Ai dùng | Hướng | Cách nói với AI |
 |---|---|---|
 | Nhân viên công ty | Đăng nhập bằng tài khoản công ty (Fado SSO); quản trị viên duyệt người mới | Mẫu **P-13** |
-| Chỉ mình bạn | Đăng nhập bằng Google, chỉ cho phép đúng email của bạn | Mẫu **P-14** |
-| Khách hàng hoặc doanh nghiệp bên ngoài | Nhiều tổ chức, mỗi tổ chức chỉ thấy dữ liệu của mình | Mẫu **P-15**, và liên hệ hỗ trợ kỹ thuật (mức 🔴) |
+| Chỉ mình bạn | Vẫn đăng nhập bằng Fado SSO, chỉ cho phép đúng email của bạn | Mẫu **P-14** |
+| Người ngoài công ty | Không thuộc chương trình vibecode | Mẫu **P-15** để tóm tắt nhu cầu, gửi hỗ trợ kỹ thuật |
+
+Chi tiết cách tích hợp: [Tích hợp hệ thống](INTEGRATION-GUIDE.md) mục 1.
 
 Hai nguyên tắc không đổi: không tự viết hệ thống đăng nhập từ đầu; không đưa mật khẩu, khoá bí mật vào mã nguồn.
 
@@ -393,3 +393,4 @@ Mức độ ảnh hưởng: [một người / nhiều người / ngưng hoạt �
 | Phiên bản | Ngày | Tác giả | Thay đổi |
 |---|---|---|---|
 | 1.0 | 2026-11-05 | Thuan | Bản ban hành đầu tiên, tái cấu trúc từ bản nháp tổng hợp |
+| 1.1 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: bỏ phát hành cho external, đăng nhập cá nhân dùng Fado SSO, sản phẩm cho người ngoài chuyển Supporter (P-15) |

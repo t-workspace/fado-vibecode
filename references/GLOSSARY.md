@@ -3,9 +3,9 @@ title: Vibecoding Glossary
 doc_id: FDVC-R02
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.1
+version: 1.2
 created: 2026-11-05
-updated: 2026-11-05
+updated: 2026-11-09
 status: Released
 language: vi
 ---
@@ -54,7 +54,7 @@ Bạn không cần nhớ hết, chỉ cần tra ở đây khi gặp thuật ng�
 |---|---|
 | Database | Nơi lưu thông tin có tổ chức của sản phẩm, giống một bộ bảng tính lớn mà chương trình tự đọc và ghi |
 | PostgreSQL | Hệ quản trị cơ sở dữ liệu phổ biến, miễn phí. Bản thật (Production) dùng PostgreSQL riêng trên Coolify |
-| Supabase, Neon | Dịch vụ PostgreSQL trên cloud, thường dùng lúc làm và thử |
+| Supabase | Dịch vụ PostgreSQL trên cloud, chỉ dùng lúc làm và thử; bản thật dùng PostgreSQL trên Coolify |
 | Migration | Việc tạo hoặc cập nhật cấu trúc bảng của database cho khớp với phiên bản mới của sản phẩm |
 | Seed data | Dữ liệu mẫu tạo sẵn để thử |
 | pg_dump | Công cụ xuất dữ liệu PostgreSQL ra file, dùng khi chuyển dữ liệu giữa hai nơi |
@@ -63,7 +63,6 @@ Bạn không cần nhớ hết, chỉ cần tra ở đây khi gặp thuật ng�
 | Node.js | Môi trường chạy JavaScript ngoài trình duyệt, cần có trên máy để chạy bản thử |
 | Library | Bộ mã viết sẵn giúp làm nhanh một việc cụ thể thay vì tự viết từ đầu |
 | Prisma | Thư viện (ORM) giúp chương trình đọc, ghi database và quản lý cấu trúc bảng |
-| Clerk, Better Auth | Dịch vụ và thư viện lo phần đăng ký, đăng nhập, quản lý người dùng |
 | Object storage, S3, RustFS | Kho lưu trữ hình ảnh và tệp. S3 là chuẩn giao tiếp phổ biến; RustFS là kho lưu trữ dùng chuẩn này |
 
 ## 4. AI & AI Tooling
@@ -101,3 +100,4 @@ Bạn không cần nhớ hết, chỉ cần tra ở đây khi gặp thuật ng�
 |---|---|---|---|
 | 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh; bổ sung Acceptance criteria, Phase, Milestone, Rollback, Seed data, Authentication, Authorization, Go-live, Secret, System prompt |
+| 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: bỏ Clerk, Better Auth, Neon |

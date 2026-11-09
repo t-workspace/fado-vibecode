@@ -3,9 +3,9 @@ title: Prompt Library
 doc_id: FDVC-R01
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.1
+version: 1.2
 created: 2026-11-05
-updated: 2026-11-05
+updated: 2026-11-09
 status: Released
 language: vi
 related: [FDVC-G01 HUONG-DAN-VIBECODING]
@@ -22,7 +22,7 @@ Dán khối này ở đầu session đầu tiên của project. Khi project đã
 ```markdown
 Project: [Tên project]
 Domain: [ví dụ: bán lẻ, nhân sự, logistics, giáo dục, F&B, sản xuất]
-Users: [nội bộ công ty / chỉ mình tôi / khách hàng bên ngoài]
+Users: [nhân viên bộ phận tôi / nhiều bộ phận / chỉ mình tôi]
 Ngôn ngữ trao đổi với tôi: [tiếng Việt]
 Ngôn ngữ giao diện (UI language): [tiếng Việt / tiếng Anh / cả hai]
 Tôi không rành kỹ thuật: hãy giải thích bằng lời đơn giản, kèm ví dụ đời thường.
@@ -46,8 +46,8 @@ Tôi không rành kỹ thuật: hãy giải thích bằng lời đơn giản, k�
 | P-10 | Pre-release review | 6 |
 | P-11 | Deployment (internal) | 6 |
 | P-13 | Internal authentication (Fado SSO) | 2, 4 |
-| P-14 | Personal authentication | 2, 4 |
-| P-15 | Multi-tenant product for external customers | 2 |
+| P-14 | Owner-only tool (Fado SSO) | 2, 4 |
+| P-15 | Users outside the company (chuyển Supporter) | 2 |
 | P-16 | File storage | 2, 4 |
 
 ---
@@ -101,7 +101,7 @@ Sau khi tôi duyệt, hãy viết docs/SPEC.md theo template có sẵn trong th�
 ### P-04 · Project Docs Setup
 
 ```markdown
-Project thuộc quy mô [personal / internal small-to-medium / external hoặc large-scale].
+Project thuộc quy mô [small / medium / large].
 Thư mục docs/ đã có template. Hãy:
 1. Điền docs/SPEC.md theo nội dung đã chốt (nếu chưa có).
 2. Điền docs/DESIGN.md và docs/BACKLOG.md.
@@ -219,18 +219,21 @@ Có trang admin để duyệt, từ chối, khoá tài khoản và gán role. Ro
 Danh sách admin đầu tiên đọc từ environment variable, không hard-code. Ở môi trường làm thử, email của tôi là admin thử.
 ```
 
-### P-14 · Personal Authentication
+### P-14 · Owner-only Tool
 
 ```markdown
-Công cụ cá nhân, chỉ mình tôi dùng. Authentication bằng Clerk, chỉ cho phép email [email của bạn], đặt trong environment variable.
-Database ở Neon, deploy trên Vercel. Tắt public sign-up.
+Công cụ chỉ mình tôi dùng cho công việc. Authentication bằng Fado SSO như ứng dụng nội bộ,
+nhưng chỉ cho phép email trong owner list (đọc từ environment variable, không hard-code); mọi email khác bị từ chối.
+Không cần trang duyệt người dùng. Ở môi trường làm thử, email của tôi nằm trong owner list.
 ```
 
-### P-15 · Multi-tenant Product for External Customers
+### P-15 · Users Outside the Company (Out of Scope)
 
 ```markdown
-Sản phẩm phục vụ [khách hàng / doanh nghiệp bên ngoài]: người dùng tự đăng ký, mỗi tổ chức (tenant) chỉ thấy dữ liệu của chính họ, người đăng ký đầu tiên của mỗi tổ chức là admin và mời được nhân viên.
-Chưa viết code. Hãy tóm tắt yêu cầu, liệt kê những gì bắt buộc phải có trước khi go-live cho khách thật, và những điểm cần chuyên gia rà soát về security và data residency (nơi đặt dữ liệu).
+Sản phẩm này có người dùng ngoài công ty: [khách hàng / đối tác / ứng viên…].
+Chưa viết code. Hãy tóm tắt nhu cầu thành một trang để tôi gửi Technical Supporter: ai dùng, làm gì,
+dữ liệu nào được thu thập, và các câu hỏi cần đội phát triển quyết định (đăng nhập cho người ngoài,
+tách dữ liệu giữa các tổ chức, dữ liệu cá nhân, tên miền).
 ```
 
 ### P-16 · File Storage
@@ -247,3 +250,4 @@ Ai được xem, ai được xoá file: [mô tả].
 |---|---|---|---|
 | 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ trong prompt |
+| 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: P-14 Owner-only tool trên Fado SSO, P-15 chuyển Supporter thay multi-tenant; quy mô S/M/L |

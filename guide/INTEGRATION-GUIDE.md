@@ -26,7 +26,7 @@ related: [FDVC-G03 PROJECT-INIT, FDVC-D05 AUTH-AND-DATA, FDVC-D06 BUILD-AND-DEPL
 | **Fado SSO** | Nhân viên công ty đăng nhập | Email admin đầu tiên; đăng ký mã ứng dụng khi lên bản thật | Supporter / IT | 🟢 |
 | **RustFS** | Có upload ảnh, chứng từ, tài liệu | Loại tệp, dung lượng tối đa, ai được xem | Supporter | 🟢–🟡 |
 | **MISA** | Đẩy chứng từ, hoá đơn sang kế toán | Tài khoản MISA, mã kết nối API, bảng đối chiếu dữ liệu | Kế toán trưởng / IT | 🔴 |
-| **Thanh toán online** | Khách trả tiền trên web | Hợp đồng với cổng thanh toán, mã merchant, tài khoản thử (sandbox) | Kế toán / Supporter | 🔴 |
+| **Thanh toán online** | Nhân viên tạo yêu cầu thanh toán / mã QR gửi khách, hệ thống tự ghi nhận đã thu | Hợp đồng với cổng thanh toán, mã merchant, tài khoản thử (sandbox) | Kế toán / Supporter | 🔴 |
 | **API khác** | Lấy / gửi dữ liệu với hệ thống khác | Tài liệu API, tài khoản thử, người liên hệ bên kia | Chủ hệ thống đó | 🟡–🔴 |
 
 🟢 tự làm theo tài liệu · 🟡 làm cùng Supporter rà soát · 🔴 Supporter thiết kế cùng từ đầu, không tự đưa lên bản thật.
@@ -203,18 +203,20 @@ Mức 🔴: liên quan sổ sách kế toán và hoá đơn có giá trị pháp
 
 ### 3.3 Thanh toán online
 
-Cổng thanh toán phổ biến ở Việt Nam: VNPay, MoMo, ZaloPay, PayOS (chuyển khoản VietQR); quốc tế: Stripe. Mức 🔴: **không tự đưa lên bản thật**, Supporter phải rà soát.
+Cổng thanh toán phổ biến ở Việt Nam: VNPay, MoMo, ZaloPay, PayOS (chuyển khoản VietQR). Mức 🔴: **không tự đưa lên bản thật**, Supporter phải rà soát.
+
+**Phạm vi trong FDVC:** công cụ nội bộ để **nhân viên** tạo yêu cầu thanh toán hoặc mã QR gửi khách (qua tin nhắn, in trên phiếu), rồi tự ghi nhận khi khách đã trả và đối soát. Trang web cho **khách tự đăng nhập, tự đặt hàng, tự thanh toán** là sản phẩm có người dùng ngoài công ty: out of scope, chuyển Supporter (mẫu P-15).
 
 **Luồng chuẩn**
 
 ```
 ① Tạo đơn hàng, trạng thái "Chờ thanh toán", số tiền tính ở SERVER
 ② Server tạo yêu cầu thanh toán có chữ ký (mã đơn, số tiền, hạn thanh toán)
-③ Chuyển khách sang trang thanh toán / hiện mã QR
+③ Gửi khách link thanh toán hoặc mã QR
 ④ Khách trả tiền
 ⑤ Cổng thanh toán gọi IPN/Webhook vào server ──► kiểm tra chữ ký, mã đơn, SỐ TIỀN
                                                  ──► cập nhật "Đã thanh toán" (chỉ một lần)
-⑥ Khách quay về trang kết quả ──► chỉ HIỂN THỊ trạng thái đã lưu ở bước ⑤
+⑥ Màn hình đơn hàng (và trang kết quả nếu có) ──► chỉ HIỂN THỊ trạng thái đã lưu ở bước ⑤
 ```
 
 > ⚠️ Lỗi nghiêm trọng hay gặp: đánh dấu "Đã thanh toán" dựa trên đường link quay về ở bước ⑥. Đường link này người dùng sửa được. **Chỉ tin kết quả ở bước ⑤ sau khi kiểm tra chữ ký.**

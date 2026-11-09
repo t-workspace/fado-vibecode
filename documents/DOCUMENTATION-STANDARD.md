@@ -3,9 +3,9 @@ title: Project Documentation Standard
 doc_id: FDVC-D04
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 1.1
+version: 1.2
 created: 2026-11-05
-updated: 2026-11-05
+updated: 2026-11-09
 status: Released
 language: vi
 related: [FDVC-T00 Project Docs Template, FDVC-D02]
@@ -30,7 +30,7 @@ related: [FDVC-T00 Project Docs Template, FDVC-D02]
 | `DECISIONS.md` | Project cỡ vừa trở lên, nhiều session | E | AI ghi, user và Supporter approve |
 | `DATABASE.md`, `API.md` | Khi `DESIGN.md` quá dài (thường trên 10 bảng hoặc trên 20 endpoint) | E | AI agent, Supporter |
 | `INTEGRATIONS.md` | Có tích hợp hệ thống bên ngoài | E | AI agent, Supporter |
-| `TEST-PLAN.md`, `UAT.md` | Sản phẩm external hoặc large-scale | G | Supporter, user |
+| `TEST-PLAN.md`, `UAT.md` | Sản phẩm large-scale hoặc nhiều bộ phận cùng dùng | G | Supporter, user |
 | `RUNBOOK.md` | Sản phẩm đã go-live, có người vận hành | G | Supporter |
 
 `GUIDE.md` và `AGENT.md` là chỉ dẫn cho AI agent nên không thuộc group nào.
@@ -62,11 +62,11 @@ related: [FDVC-T00 Project Docs Template, FDVC-D02]
 
 ## 3. Documentation Level by Project Scale
 
-Mức risk assessment nặng hay nhẹ tuỳ đối tác: user external (doanh nghiệp bên ngoài) cần chú trọng hơn. Dù vậy vẫn phải cân scope, scale và cost trước khi quyết định.
+Mức chi tiết tuỳ quy mô (S / M / L theo BRD) và mức độ ảnh hưởng: sản phẩm nhiều bộ phận cùng dùng, hoặc chạm tới tiền, kế toán, dữ liệu nhân sự cần chú trọng hơn. Luôn cân scope, scale và cost trước khi quyết định.
 
-| Group | Personal | Internal small-to-medium | External or large-scale |
+| Group | Small (S) — một người hoặc một nhóm nhỏ | Medium (M) — một bộ phận | Large (L) — nhiều bộ phận, nghiệp vụ trọng yếu |
 |---|---|---|---|
-| A | Một đoạn goal, 1–3 use case | Đủ các mục, mỗi mục vài dòng | Đầy đủ, đối tác sign-off |
+| A | Một đoạn goal, 1–3 use case | Đủ các mục, mỗi mục vài dòng | Đầy đủ, trưởng bộ phận sign-off |
 | B | Gần như bỏ qua, chỉ vài use case | Các business rule chính | Đầy đủ, review cùng domain expert |
 | C | Feature list | Feature list kèm behavior từng feature | Đặc tả chi tiết, có acceptance criteria |
 | D | Bỏ qua, hoặc vài dòng về style | Design System cơ bản và main user flows | Đầy đủ, gồm wireframe và UI Specification |
@@ -80,7 +80,7 @@ Prompt để AI chọn đúng level: **P-04** trong [PROMPT-LIBRARY.md](../refer
 
 Có hai format, cấu trúc chi tiết trong [BACKLOG.md template](../templates/project-docs/docs/BACKLOG.md):
 
-- **Lite** (project nhỏ, personal): Done, In Progress, To Do.
+- **Lite** (project nhỏ, quy mô S): Done, In Progress, To Do.
 - **Full** (nhiều milestone, nhiều session): How to Use, Resume Here, Blocked by Owner, phases & epics, Idea Parking Lot, Session Log, Spec Changes, Open Questions.
 
 **Lessons learned từ project thực tế:**
@@ -128,3 +128,4 @@ Project có dark mode hoặc i18n (đa ngôn ngữ giao diện): bổ sung tiêu
 |---|---|---|---|
 | 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ chuyên ngành |
+| 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: cột documentation level theo quy mô S/M/L thay Personal/Internal/External |

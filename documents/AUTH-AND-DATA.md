@@ -3,9 +3,9 @@ title: Authentication & Data Strategy
 doc_id: FDVC-D05
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 1.1
+version: 2.0
 created: 2026-11-05
-updated: 2026-11-05
+updated: 2026-11-09
 status: Released — §6 chờ xác nhận
 language: vi
 related: [FDVC-G01 mục 6, FDVC-R01 P-13 → P-15, FDVC-D06]
@@ -17,15 +17,17 @@ related: [FDVC-G01 mục 6, FDVC-R01 P-13 → P-15, FDVC-D06]
 
 ## 1. Strategy Selection
 
+FDVC chỉ phục vụ sản phẩm nội bộ Fado: mọi end user là nhân viên công ty, mọi sản phẩm đăng nhập bằng Fado SSO và chạy trên Coolify.
+
 | Target user | Strategy | Authentication | Database (dev → prod) | Hosting |
 |---|---|---|---|---|
-| Nhân viên công ty (một hay nhiều người) | **1. Internal** | Fado SSO | Supabase/Neon → PostgreSQL trên Coolify | Coolify |
-| Chỉ một mình user | **2A. Personal** | Clerk | Neon | Vercel |
-| Khách hàng hoặc doanh nghiệp bên ngoài | **2B. Multi-tenant** | Better Auth (default) | Supabase/Neon → PostgreSQL trên Coolify hoặc managed database | Coolify hoặc managed hosting |
+| Nhân viên công ty (một bộ phận hoặc nhiều bộ phận) | **1. Internal** | Fado SSO + user approval | Supabase → PostgreSQL trên Coolify | Coolify |
+| Chỉ người build dùng (công cụ cá nhân phục vụ công việc) | **1A. Owner-only** | Fado SSO, chỉ owner email | Supabase → PostgreSQL trên Coolify | Coolify |
+| Khách hàng, đối tác, người ngoài công ty | **Out of scope** | — | — | — |
 
 ## 2. Core Principles
 
-1. **Development phase:** dùng Supabase hoặc Neon (managed), không self-host. Chỉ dùng seed data.
+1. **Development phase:** dùng Supabase (managed), không self-host. Chỉ dùng seed data.
 2. **Authorization nằm trong database của ứng dụng,** không phụ thuộc identity provider. Identity provider chỉ trả lời "bạn là ai".
 3. **Không tự build authentication từ đầu.**
 4. **Không hard-code secret vào source code.** Đặt trong environment variables.
@@ -39,7 +41,7 @@ Fado SSO chỉ làm authentication; quyền truy cập do ứng dụng tự qu�
 
 Người build cũng đăng nhập qua SSO như mọi người, nên lần đầu họ ở trạng thái `Pending` và không ai approve được họ. **Giải pháp:** người build khai báo app owner, đội quản lý Coolify/SSO xác nhận bootstrap admin lúc deploy. Người build không tự approve mình.
 
-### 3.2 Development Phase (Supabase or Neon)
+### 3.2 Development Phase (Supabase)
 
 - Người build khai báo email của mình là **dev admin** trong environment config của môi trường dev.
 - Nhờ đó tự test được toàn bộ flow: user mới `Pending`, approve, reject, suspend.
@@ -68,45 +70,37 @@ Không có đường privilege escalation cho người build: bootstrap admin li
 - Đăng ký SSO callback URL cho domain thật.
 - Quy trình data migration chung: FDVC-D06 §4.
 
-## 4. Strategy 2A — Personal (Single User)
+## 4. Strategy 1A — Owner-only Tool
 
-Stack **Clerk + Neon + Vercel** thường chạy được trên free tier, không cần thuê server hay database riêng.
+Công cụ chỉ người build dùng cho công việc của mình (tổng hợp báo cáo, theo dõi việc cá nhân). Dùng chung stack và quy trình deploy với Strategy 1 để không phát sinh tài khoản, dịch vụ ngoài công ty.
 
-- **Authentication:** Clerk, ví dụ Google sign-in. Không build user management.
-- **Owner-only access:** ứng dụng luôn kiểm tra email đăng nhập khớp với owner email (đặt trong environment variable) rồi mới trả dữ liệu. Nếu plan Clerk cho phép, tắt public sign-up để thêm một lớp bảo vệ.
-- **Database:** Neon. **Hosting:** Vercel.
-- Không có bootstrap admin problem.
-- **Lưu ý:** Vercel free tier (Hobby) thường dành cho mục đích cá nhân, phi thương mại. Sản phẩm có thu tiền hoặc phục vụ khách thì phải xem lại plan. Mở cho nhiều người: chuyển sang Strategy 2B.
+- **Authentication:** Fado SSO như Strategy 1.
+- **Owner-only access:** ứng dụng chỉ chấp nhận email nằm trong owner list (environment variable, ví dụ `INITIAL_ADMIN_EMAILS`); mọi email khác bị từ chối, không có màn hình approve user.
+- **Bootstrap:** owner list ở Production do đội deploy đặt như §3.3.
+- Muốn mở cho đồng nghiệp: bật user approval, chuyển sang Strategy 1, không cần đổi authentication.
+- Không dùng dịch vụ cá nhân bên ngoài (Clerk, Vercel, Neon…) cho dữ liệu công việc.
 
-## 5. Strategy 2B — Multi-tenant
+## 5. Out of Scope — Users Outside Fado
 
-Khác hẳn các strategy trên ở hai điểm: self sign-up, và tenant isolation (mỗi tổ chức chỉ thấy dữ liệu của chính mình).
+Sản phẩm có end user là khách hàng, đối tác hoặc người ngoài công ty **không nằm trong phạm vi FDVC**, vì cần quyết định mà người không chuyên không tự làm được: cách đăng ký và đăng nhập cho người ngoài, tách dữ liệu giữa các tổ chức (tenant isolation), tuân thủ Nghị định 13/2023/NĐ-CP về dữ liệu cá nhân, hosting và SLA.
 
-| Option | Use when | Trade-offs |
-|---|---|---|
-| **Better Auth** (default) | Auth library chạy trong database của ứng dụng, có khái niệm organization | Người đăng ký đầu tiên của mỗi organization là org admin và invite được member |
-| Clerk | Cần time-to-market nhanh, dùng tính năng Organizations | Per-user pricing, vendor lock-in với dữ liệu account |
-| WorkOS | Khách hàng yêu cầu enterprise SSO/SAML riêng | Chi phí và complexity cao hơn |
+Supporter làm:
 
-**Go-live checklist bắt buộc:**
+1. Ghi nhận nhu cầu bằng BRD như bình thường (skill `brd-analyst`), đánh dấu feasibility 🔴.
+2. Chuyển BRD cho [điền: đội phát triển phụ trách sản phẩm ra bên ngoài] để đánh giá và chọn giải pháp.
+3. User vibecode có thể làm **prototype không có dữ liệu thật** để minh hoạ ý tưởng, không phát hành.
 
-- [ ] Email verification và password reset.
-- [ ] Rate limiting cho login sai.
-- [ ] MFA cho admin account.
-- [ ] Terms of Service và Privacy Policy; đối chiếu Nghị định 13/2023/NĐ-CP với bộ phận pháp chế nếu xử lý dữ liệu cá nhân.
-- [ ] Tenant isolation test bằng hai tenant thử: user của tenant này không thấy dữ liệu của tenant kia.
-- [ ] Đã bật backup và đã test restore.
-
-**Approval gate:** với khách hàng doanh nghiệp, AI tóm tắt requirement và đề nghị chuyên gia review security và data residency trước khi go-live (prompt P-15).
+Trang giới thiệu tĩnh (không đăng nhập, không lưu dữ liệu) cho người ngoài xem: hỏi [điền: bộ phận Marketing / IT] trước khi làm, vì liên quan thương hiệu và tên miền công ty.
 
 ## 6. Pending Verification
 
 | # | Item | Impact | Verified by |
 |---|---|---|---|
 | 1 | Fado SSO có trả về verified email và stable subject ID không | Cơ chế auto-approve theo bootstrap admin list ở §3.3 phụ thuộc vào điều này. Nếu SSO có sẵn group hoặc role claim, có thể dùng trực tiếp thay cho environment variable | [điền: đội quản lý SSO] |
-| 2 | Free tier limits hiện hành của Clerk, Neon, Vercel | Các plan thay đổi thường xuyên, chưa được tra cứu. Chưa ghi số cụ thể vào tài liệu | [điền: người phụ trách] |
+| 2 | Đầu mối nhận BRD của sản phẩm cho người ngoài công ty (§5) | Không có đầu mối thì nhu cầu bị treo hoặc user tự làm ngoài quy trình | [điền: người phụ trách] |
 
 | Version | Date | Author | Changes |
 |---|---|---|---|
 | 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên, gộp từ tài liệu "Triển khai dữ liệu và đăng nhập" |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ chuyên ngành |
+| 2.0 | 2026-11-09 | Thuan | Chỉ phục vụ nội bộ Fado: bỏ Strategy 2A (Clerk/Neon/Vercel) và 2B (multi-tenant), thêm 1A Owner-only trên Fado SSO, §5 Out of Scope cho sản phẩm có user ngoài công ty |

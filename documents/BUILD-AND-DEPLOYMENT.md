@@ -3,9 +3,9 @@ title: Build & Deployment Guide
 doc_id: FDVC-D06
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 1.1
+version: 1.2
 created: 2026-11-05
-updated: 2026-11-05
+updated: 2026-11-09
 status: Released
 language: vi
 related: [FDVC-G01 bước 6, FDVC-D05, FDVC-K01 skill deploy-coolify]
@@ -19,7 +19,7 @@ related: [FDVC-G01 bước 6, FDVC-D05, FDVC-K01 skill deploy-coolify]
 
 | Product type | Tech stack | Distribution | Notes |
 |---|---|---|---|
-| **Web app, PWA** (default) | Next.js (App Router) + shadcn (Base UI, Tailwind 4, font Inter, icon lucide), pnpm, PostgreSQL, Prisma 7. Authentication theo FDVC-D05 (Fado SSO, Clerk hoặc Better Auth). RustFS khi có file storage | Internal: Coolify qua skill `deploy-coolify`. Personal: Vercel | Scaffold bằng skill `init-project` (thay `init-web`); phong cách giao diện chốt trong `docs/STYLE.md` |
+| **Web app, PWA** (default) | Next.js (App Router) + shadcn (Base UI, Tailwind 4, font Inter, icon lucide), pnpm, PostgreSQL, Prisma 7. Authentication: Fado SSO (FDVC-D05). RustFS khi có file storage | Coolify qua skill `deploy-coolify` | Scaffold bằng skill `init-project` (thay `init-web`); phong cách giao diện chốt trong `docs/STYLE.md` |
 | Desktop app | Electron hoặc framework desktop khác | Installer gửi người dùng | Chỉ khi bắt buộc: cần packaging, auto-update, test trên từng OS |
 | Mobile app | React Native hoặc Flutter | App Store, Google Play | Cần developer account, test device, thời gian app review. Luôn cân nhắc PWA trước |
 | Tool | Script Node.js hoặc Python | Chạy local, hoặc scheduled job (cron) | Thường không cần UI |
@@ -32,7 +32,7 @@ related: [FDVC-G01 bước 6, FDVC-D05, FDVC-K01 skill deploy-coolify]
 | URL | `http://localhost:3000` | Domain thật, ví dụ `kho.tencongty.com` |
 | Access | Chỉ người build, trên máy đang làm | End user, theo RBAC |
 | Purpose | Build, test, fix | Vận hành thật |
-| Database | Supabase hoặc Neon, test data | PostgreSQL riêng trên Coolify, production data |
+| Database | Supabase, test data | PostgreSQL riêng trên Coolify, production data |
 | File storage | Dev storage | RustFS trên Coolify |
 | Code changes | Hot reload, thấy ngay | Chỉ có hiệu lực sau khi redeploy |
 
@@ -42,17 +42,17 @@ Hai database nằm ở hai nơi khác nhau và **không tự đồng bộ** theo
 
 | User type | Self-deploy | Process |
 |---|---|---|
-| Internal | Có | Skill `deploy-coolify`, theo §6 |
-| External | Không | Chỉ user internal được self-deploy. User external liên hệ [điền: deployment contact] |
+| User vibecode (nhân viên Fado) | Có | Skill `deploy-coolify`, theo §6 |
+| Sản phẩm có user ngoài công ty | Không | Out of scope FDVC (FDVC-D05 §5), chuyển đội phát triển |
 
-## 4. Database Migration: Supabase/Neon → PostgreSQL on Coolify
+## 4. Database Migration: Supabase → PostgreSQL on Coolify
 
-Production luôn dùng PostgreSQL riêng trên Coolify, không dùng Supabase hay Neon.
+Production luôn dùng PostgreSQL riêng trên Coolify, không dùng Supabase.
 
 1. **Chỉ migrate dữ liệu cần dùng thật.** Không migrate test data. Không migrate bảng user và permission (FDVC-D05 §3.5).
-2. **Export bằng `pg_dump`** từ Supabase hoặc Neon, restore vào PostgreSQL trên Coolify. Ưu tiên PostgreSQL ở cả source và target để migration trọn vẹn.
+2. **Export bằng `pg_dump`** từ Supabase, restore vào PostgreSQL trên Coolify. Ưu tiên PostgreSQL ở cả source và target để migration trọn vẹn.
 3. **Chạy schema migration ở Production** (ví dụ `prisma migrate deploy`). Thiếu bước này, ứng dụng thiếu bảng và lỗi khi end user thao tác.
-4. **Cập nhật `DATABASE_URL`** của Production trỏ vào PostgreSQL trên Coolify, không giữ connection string của Supabase hay Neon.
+4. **Cập nhật `DATABASE_URL`** của Production trỏ vào PostgreSQL trên Coolify, không giữ connection string của Supabase.
 5. **Data reconciliation:** so sánh row count các bảng chính ở hai bên, smoke test trên Production.
 
 ## 5. File Storage (RustFS, S3-compatible)
@@ -92,8 +92,7 @@ Bổ sung cho self-check checklist của user (FDVC-G01 bước 6):
 - [ ] `DATABASE_URL` trỏ vào PostgreSQL trên Coolify.
 - [ ] Environment variables đầy đủ, không còn giá trị của môi trường dev; `.env` không có trong repository.
 - [ ] RustFS đã cấu hình, đã test upload và download (nếu có file storage).
-- [ ] Strategy 1: SSO callback URL đã đăng ký cho domain thật; bootstrap admin list do đội deploy đặt; bảng user không mang từ môi trường dev.
-- [ ] Strategy 2B: đã hoàn tất go-live checklist ở FDVC-D05 §5.
+- [ ] Fado SSO: callback URL đã đăng ký cho domain thật; bootstrap admin list do đội deploy đặt; bảng user không mang từ môi trường dev.
 - [ ] Đã reconcile row count (nếu có data migration).
 - [ ] HTTPS hoạt động trên domain thật.
 - [ ] Đã bật scheduled backup trên Coolify và đã test restore một lần.
@@ -110,3 +109,4 @@ Bổ sung cho self-check checklist của user (FDVC-G01 bước 6):
 |---|---|---|---|
 | 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ chuyên ngành |
+| 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: bỏ Vercel, Clerk/Better Auth, Neon; dev database chỉ Supabase |
