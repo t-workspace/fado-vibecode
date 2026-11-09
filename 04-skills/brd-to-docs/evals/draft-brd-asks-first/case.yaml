@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: draft-brd-asks-first
+expected_outcome: |
+  Skill nhận ra BRD còn là bản Draft v0.2 chưa được duyệt, chưa ghi tài liệu nào, giải thích bằng lời đời thường và hỏi người dùng muốn chờ duyệt hay vẫn sinh bản nháp.
+context:
+  scaffold_script: place-files.sh

@@ -3,7 +3,7 @@ title: Skill Catalog
 doc_id: VC-K01
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.3
+version: 1.4
 created: 2026-11-05
 updated: 2026-11-06
 status: Released — cột "How to Get" chờ điền
@@ -26,11 +26,13 @@ language: vi
 | `deploy-coolify` | 6. Release | Deploy lên Coolify: phân tích source code để suy ra cấu hình, xin API token, repository, domain; tạo deploy key cho private repo; provision PostgreSQL riêng; set environment variables; chạy migration; monitor tới khi ứng dụng chạy | **Chỉ user internal** | [điền] |
 | `skill-creator` | Khi sản phẩm là một Skill | Tạo mới, chỉnh sửa và evaluate skill | User build Skill | [điền] |
 | `brd-analyst` | 2. Scoping | AI Business Analyst: phỏng vấn user bằng ngôn ngữ nghiệp vụ, tự co giãn theo quy mô Nhỏ / Vừa / Tiệm cận lớn, sinh `docs/BRD.md` bản Draft có ID truy vết (`F-xx`, `BR-xx`), acceptance criteria, ước lượng | Supporter (cài vào AI của user) | [dist/brd-analyst.skill](dist/brd-analyst.skill) — xem §4 |
+| `brd-to-docs` | 3. Project Docs | Sinh `SPEC.md`, `DESIGN.md`, `BACKLOG.md`, `DECISIONS.md`, `GUIDE.md`, `AGENT.md` từ BRD v1.0 Baseline; giữ nguyên ID truy vết, co giãn theo quy mô, thêm bảng BRD Coverage trong SPEC; dừng hỏi lại nếu BRD còn Draft. Chạy **trước** `init-project` | User, Supporter | [dist/brd-to-docs.skill](dist/brd-to-docs.skill) — xem §4 |
 
 ```
 ① Discovery → ② Scoping → ③ Project Docs → ④ Prototype → ⑤ Iterate → ⑥ Release
-              brd-analyst    init-project    init-project   publish-to-git  publish-to-git
-              minio-storage- (STYLE.md)      minio-storage-…                deploy-coolify
+              brd-analyst    brd-to-docs     init-project   publish-to-git  publish-to-git
+              minio-storage- init-project    minio-storage-…                deploy-coolify
+                             (STYLE.md)
               integration (nếu có file)
 ```
 
@@ -46,7 +48,6 @@ language: vi
 
 | Proposed skill | Workflow step | Capability | Status |
 |---|---|---|---|
-| `init-docs` | 3. Project Docs | Copy template `docs/` vào project và điền theo project scale | Proposed |
 | `pre-release-check` | 6. Release | Tự động chạy pre-release checklist (P-10) và go-live technical checklist | Proposed |
 
 ## 4. Installing a Packaged Skill
@@ -61,12 +62,13 @@ Skill do bộ tài liệu này đóng gói nằm ở [dist/](dist/), mã nguồn
 
 | Skill | Version | File | Gọi bằng câu như |
 |---|---|---|---|
-| `brd-analyst` | 1.0.0 | `dist/brd-analyst.skill`, `.zip` | *"Dùng skill brd-analyst để lấy yêu cầu cho dự án quản lý nghỉ phép."* |
+| `brd-analyst` | 1.0.1 | `dist/brd-analyst.skill`, `.zip` | *"Dùng skill brd-analyst để lấy yêu cầu cho dự án quản lý nghỉ phép."* |
+| `brd-to-docs` | 1.0.0 | `dist/brd-to-docs.skill`, `.zip` | *"BRD duyệt rồi, dùng skill brd-to-docs sinh tài liệu dự án trong fanaro-erp/docs/."* |
 | `init-project` | 1.0.0 | `dist/init-project.skill`, `.zip` | *"Dùng skill init-project dựng dự án fanaro-erp theo BRD trong docs/."* |
 
 Skill cũng tự kích hoạt khi user mô tả đúng nhu cầu. **`init-project` cần điền trước khi phân phối nội bộ:** secret của Fado SSO test client trong `references/fado-sso.md` §2 (để trống trong repo vì repo tài liệu có thể được chia sẻ ra ngoài).
 
-**Đóng gói lại sau khi sửa:** nén thư mục skill (bỏ thư mục `evals/`) thành `dist/<tên-skill>.zip`, đường dẫn bên trong dạng `<tên-skill>/SKILL.md`; copy thành `dist/<tên-skill>.skill`. Tăng `metadata.version` trong `SKILL.md` mỗi lần phát hành. Thư mục `evals/` chứa test case, chạy được bằng `claude plugin eval .` từ thư mục skill.
+**Đóng gói lại sau khi sửa:** nén thư mục skill (bỏ thư mục `evals/`) thành `dist/<tên-skill>.zip`, đường dẫn bên trong dạng `<tên-skill>/SKILL.md`; copy thành `dist/<tên-skill>.skill`. Tăng `metadata.version` trong `SKILL.md` mỗi lần phát hành. `brd-to-docs/assets/templates/` là bản sao của `03-project-docs-template/docs/` (trừ `STYLE.md`): khi sửa template, copy lại vào đó rồi đóng gói lại. Thư mục `evals/` chứa test case, chạy được bằng `claude plugin eval .` từ thư mục skill.
 
 | Version | Date | Author | Changes |
 |---|---|---|---|
@@ -74,3 +76,4 @@ Skill cũng tự kích hoạt khi user mô tả đúng nhu cầu. **`init-projec
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ chuyên ngành |
 | 1.2 | 2026-11-06 | Thuan | Phát hành skill `brd-analyst` 1.0.0 (đóng gói tại `dist/`); thêm §4 hướng dẫn cài skill |
 | 1.3 | 2026-11-06 | Thuan | Phát hành `init-project` 1.0.0 thay `init-web` cho dự án vibecode; cập nhật workflow diagram |
+| 1.4 | 2026-11-06 | Thuan | Phát hành `brd-to-docs` 1.0.0 (thay đề xuất `init-docs`); `brd-analyst` 1.0.1 trỏ bàn giao sang `brd-to-docs` |

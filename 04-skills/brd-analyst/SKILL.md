@@ -2,7 +2,7 @@
 name: brd-analyst
 description: AI Business Analyst cho dự án vibecode — trò chuyện với người nghiệp vụ (không rành kỹ thuật) để khai thác yêu cầu và sinh tài liệu BRD (Business Requirements Document) bản Draft, tự co giãn theo quy mô dự án nhỏ, vừa hoặc tiệm cận lớn. Dùng skill này BẤT CỨ KHI NÀO người dùng muốn lấy yêu cầu, phân tích nghiệp vụ, viết BRD, làm tài liệu yêu cầu, chốt phạm vi, "mô tả hệ thống muốn làm", "tôi muốn làm một phần mềm/trang web/app để…", hoặc Technical Supporter muốn phỏng vấn user trước khi vibecode — kể cả khi họ không nói chữ "BRD". Cũng dùng khi cần bổ sung (amendment) một BRD đã có vì có module hay yêu cầu lớn mới. Không dùng cho việc viết code, sửa SPEC.md đã có, hay review một BRD có sẵn.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: Thuan
   source: vibecode/05-ba-assistant (BRD prompt v2), VC-S01, VC-S05
 ---
@@ -112,7 +112,7 @@ Khi user xác nhận rõ ràng cho **chính bản BRD mới nhất** (một ch�
 
 1. Cập nhật file, giữ status `Draft — chờ review`.
 2. Nhắc ngắn số câu hỏi còn mở và số mục `[Giả định]` cần xác nhận.
-3. Nói bước tiếp theo theo [references/handoff.md](references/handoff.md): Technical Supporter review (cùng user và AI review), rồi mới thành BRD v1.0 và sinh `SPEC.md`.
+3. Nói bước tiếp theo theo [references/handoff.md](references/handoff.md): Technical Supporter review (cùng user và AI review), rồi mới thành BRD v1.0 và sinh tài liệu dự án bằng skill `brd-to-docs`.
 
 Nếu skill đang chạy trong một ứng dụng chat yêu cầu token xác nhận (ví dụ `[[BRD_READY]]`), làm theo quy tắc ở mục "Integration mode" trong [references/handoff.md](references/handoff.md).
 

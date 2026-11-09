@@ -388,7 +388,7 @@ Mức độ ảnh hưởng: [một người / nhiều người / ngưng hoạt �
 
 ---
 
-**Tài liệu liên quan:** [Thư viện prompt mẫu](PROMPT-LIBRARY.md) · [Từ điển thuật ngữ](GLOSSARY.md) · [Danh sách skill](../04-skills/SKILL-CATALOG.md) · [Bộ mẫu hồ sơ dự án](../03-project-docs-template/README.md)
+**Tài liệu liên quan:** [Cài đặt môi trường](SETUP-ENVIRONMENT.md) · [Khởi tạo dự án](PROJECT-INIT.md) · [Tích hợp hệ thống](INTEGRATION-GUIDE.md) · [Thư viện prompt mẫu](PROMPT-LIBRARY.md) · [Từ điển thuật ngữ](GLOSSARY.md) · [Danh sách skill](../04-skills/SKILL-CATALOG.md) · [Bộ mẫu hồ sơ dự án](../03-project-docs-template/README.md)
 
 | Phiên bản | Ngày | Tác giả | Thay đổi |
 |---|---|---|---|

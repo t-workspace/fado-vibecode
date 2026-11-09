@@ -19,7 +19,7 @@ Template thư mục `docs/` dùng chung cho mọi project vibecode, mọi domain
 
 1. **Copy** thư mục `docs/` vào root của project.
 2. **Điền frontmatter** đầu mỗi file (`project`, `owner`, `created`…) và mục Project Profile trong `AGENT.md`.
-3. **Nhờ AI điền nội dung** bằng prompt **P-04**. AI tự lược bỏ phần không cần theo project scale.
+3. **Nhờ AI điền nội dung** bằng prompt **P-04**. AI tự lược bỏ phần không cần theo project scale. Dự án đã có `docs/BRD.md` v1.0: dùng skill **`brd-to-docs`** thay cho bước 1–3, skill tự copy template và điền từ BRD.
 4. **Mỗi session** bắt đầu bằng prompt **P-00**: AI đọc `GUIDE.md` rồi đọc tiếp theo reading order trong đó.
 
 Các dòng bắt đầu bằng `> Gợi ý:` là hướng dẫn điền, xoá đi khi đã điền xong.

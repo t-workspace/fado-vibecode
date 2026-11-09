@@ -3,7 +3,7 @@ title: Vibecode Delivery Workflow
 doc_id: VC-S05
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 0.2
+version: 0.3
 created: 2026-11-06
 updated: 2026-11-06
 status: Draft — chờ review
@@ -75,7 +75,7 @@ flowchart TD
 
   subgraph P3["3 · Workspace Setup"]
     W1["TS: kiểm tra thư mục dự án có docs/BRD.md"]:::ts
-    W2["AI: BRD → SPEC, DESIGN, BACKLOG…"]:::ai
+    W2["AI: brd-to-docs — BRD → SPEC, DESIGN, BACKLOG…"]:::ai
     W3["AI: init-project — shadcn Next.js, STYLE.md, Fado SSO, RBAC, DB"]:::ai
     W4["TS: tạo repo GitLab, gắn remote, push commit đầu"]:::ts
   end
@@ -156,7 +156,7 @@ R = làm chính · A = quyết định, ký duyệt · C = tư vấn, review · 
 | **Mode** | Mức Xanh: **BRD Lite** (Overview, Features, Business Rules, Open Questions). Mức Vàng/Đỏ: **BRD Full** |
 | **Output** | `BRD.md` v0.x, status `Draft` |
 | **Gate** | BRD có đủ mục bắt buộc; mọi suy diễn của AI gắn `[Giả định]`, thông tin thiếu gắn `[Chưa xác nhận]` |
-| **Skill** | `brd-analyst` 1.0.0 (`04-skills/dist/brd-analyst.skill`) |
+| **Skill** | `brd-analyst` 1.0.1 (`04-skills/dist/brd-analyst.skill`) |
 
 ### 3.2 Phase 2 — Review & Baseline
 
@@ -205,7 +205,7 @@ fanaro-erp/                   ← mở AI tool tại đây; repo GitLab fanaro-e
 
 Tên dự án viết thường, không dấu, nối gạch ngang; dùng chung cho thư mục, `package.json`, repo GitLab, ứng dụng Coolify. **Dự án nội bộ** giữ cả BRD trong repo (repo GitLab công ty, private). **Dự án external** hoặc sẽ bàn giao repo ra ngoài: BRD bản có ước lượng do TS giữ riêng, trong repo chỉ giữ SPEC và các file còn lại. Next.js chỉ phục vụ công khai thư mục `public/`, nên `docs/` không lộ ra web.
 
-**3.3.2 Generate docs from BRD.** Copy template `03-project-docs-template/docs/`, AI điền từ BRD theo mapping VC-B01 §3. Mỗi feature trong `SPEC.md` mang ID `F-xx`, mỗi business rule mang `BR-xx` và ghi nguồn mục BRD tương ứng: đây là gốc của traceability ở Phase 5.2.
+**3.3.2 Generate docs from BRD.** Dùng skill `brd-to-docs` (chạy **trước** `init-project`): skill copy template `03-project-docs-template/docs/` (trừ `STYLE.md`), điền từ BRD theo mapping trong skill, chọn độ chi tiết theo quy mô, và dừng hỏi lại nếu BRD chưa phải v1.0 Baseline. Kết quả có thêm **Appendix A — BRD Coverage** cuối `SPEC.md` để kiểm tra gate "SPEC map đủ mọi mục BRD". Mỗi feature trong `SPEC.md` mang ID `F-xx`, mỗi business rule mang `BR-xx` và ghi nguồn mục BRD tương ứng: đây là gốc của traceability ở Phase 5.2.
 
 **3.3.3 Init app & style.** Dùng skill `init-project` (thay `init-web`):
 
@@ -224,7 +224,7 @@ Tên dự án viết thường, không dấu, nối gạch ngang; dùng chung ch
 |---|---|
 | **Output** | Dự án chạy được ở Local, giao diện đúng `STYLE.md`, đăng nhập được bằng từng role thử, repo GitLab có commit đầu |
 | **Gate** | AI đọc được `docs/GUIDE.md` và `docs/STYLE.md`; `SPEC.md` map đủ mọi mục BRD; `pnpm build` thành công; app chạy `localhost` |
-| **Skill** | `init-project` 1.0.0 (`04-skills/dist/init-project.skill`); `init-workspace` (cần xây: tự động 3.3.2) |
+| **Skill** | `brd-to-docs` 1.0.0 (`04-skills/dist/brd-to-docs.skill`) cho 3.3.2; `init-project` 1.0.0 (`04-skills/dist/init-project.skill`) cho 3.3.3 |
 
 ### 3.4 Phase 4 — Vibecode Loop
 
@@ -330,9 +330,9 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 
 | Phase | Skill | Status | Ghi chú |
 |---|---|---|---|
-| 1 | `brd-analyst` | **Có (1.0.0)** — `04-skills/dist/` | Ba quy mô S / M / L; B0 profiling, 3 foundation decisions, P0/P1/P2, acceptance criteria, ID truy vết |
+| 1 | `brd-analyst` | **Có (1.0.1)** — `04-skills/dist/` | Ba quy mô S / M / L; B0 profiling, 3 foundation decisions, P0/P1/P2, acceptance criteria, ID truy vết |
 | 2 | `review-docs` | **Cần xây** | Checklist VC-S01 §2.3 + kiểm tra nhất quán, xuất bảng feedback |
-| 3 | `init-workspace` | **Cần xây** (thay `init-docs` đang đề xuất) | Tạo workspace, `CLAUDE.md`, copy template, sinh docs từ BRD, import design style |
+| 3 | `brd-to-docs` | **Có (1.0.0)** — `04-skills/dist/` | Thay đề xuất `init-workspace` / `init-docs`: sinh SPEC, DESIGN, BACKLOG, DECISIONS, GUIDE, AGENT từ BRD v1.0, giữ ID, Appendix BRD Coverage, cập nhật khi BRD re-baseline. `CLAUDE.md` và `STYLE.md` do `init-project` lo |
 | 3 | `init-project` | **Có (1.0.0)** — `04-skills/dist/` | Thay `init-web`: shadcn Next.js, `STYLE.md` theo loại hình, Fado SSO + RBAC theo SPEC, Supabase + Prisma 7, Dockerfile tự migrate; external dừng chờ TS |
 | 4, 5.1 | `publish-to-git` | Có sẵn | Lưu mốc ở Phase 4; tag release ở 5.1 |
 | 5.1 | `pre-release-check` | Đề xuất (VC-K01) | Gộp security check, P-10, go-live checklist |
@@ -341,7 +341,7 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 
 ## 6. Open Issues
 
-- [ ] **Bottleneck Phase 3:** hiện chỉ TS (Thuan) khởi tạo. Khi số project tăng cần `init-workspace` để Supporter khác làm được.
+- [x] ~~**Bottleneck Phase 3:** hiện chỉ TS (Thuan) khởi tạo~~ → `brd-to-docs` + `init-project` cho phép Supporter khác (hoặc user) tự làm Phase 3. Còn mở: chạy eval `brd-to-docs` trên 2–3 BRD thật trước khi phân phối rộng.
 - [x] ~~Design style chuẩn vibecode~~ → `docs/STYLE.md` (VC-T07) do `init-project` chốt theo preset loại hình. Còn mở: [điền: màu thương hiệu Fado nếu muốn mọi sản phẩm nội bộ dùng chung].
 - [ ] **Secret Fado SSO test client** cho `init-project` (`references/fado-sso.md` §2): điền trước khi phân phối skill qua kênh nội bộ.
 - [ ] **Nơi lưu `docs/`:** repo GitLab private riêng hay thư mục đồng bộ — [điền].
@@ -354,3 +354,4 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 |---|---|---|---|
 | 0.1 | 2026-11-06 | Thuan | Bản nháp đầu tiên: 6 phase theo 3 vai trò, RACI, phân loại thay đổi, cơ chế AS-BUILT + RTM chống lệch BRD, skill map |
 | 0.2 | 2026-11-06 | Thuan | Gộp `docs/` vào thư mục dự án (một repo); Phase 3 dùng `init-project` thay `init-web`; thêm `STYLE.md` |
+| 0.3 | 2026-11-06 | Thuan | Phase 3.3.2 dùng skill `brd-to-docs` (thay `init-workspace` cần xây) |

@@ -3,9 +3,9 @@ title: Vibecoding Documentation Set — Document Map
 doc_id: VC-00
 audience: All (User vibecode, Technical Supporter, AI agent)
 author: Thuan
-version: 1.3
+version: 1.4
 created: 2026-11-05
-updated: 2026-11-06
+updated: 2026-11-09
 status: Released
 language: vi
 ---
@@ -18,7 +18,7 @@ Bộ tài liệu giúp business user tự xây dựng công cụ phần mềm b�
 
 | Folder | Audience | Share with User? | Content |
 |---|---|---|---|
-| [01-user-guide](01-user-guide/) | User vibecode | **Có** | User guide, prompt library, glossary |
+| [01-user-guide](01-user-guide/) | User vibecode | **Có** | User guide, environment setup, project init, integration guide, prompt library, glossary |
 | [02-technical-support](02-technical-support/) | Technical Supporter | Không | Requirements elicitation, documentation standard, authentication & data, build & deployment |
 | [03-project-docs-template](03-project-docs-template/) | AI agent, User, Supporter | **Có** (copy vào từng project) | Template thư mục `docs/` cho mỗi project |
 | [04-skills](04-skills/) | User, Supporter | **Có** | Skill catalog dùng trong workflow |
@@ -32,7 +32,10 @@ vibecode/
 ├── 01-user-guide/
 │   ├── HUONG-DAN-VIBECODING.md               VC-U01 User guide (tài liệu chính cho User)
 │   ├── PROMPT-LIBRARY.md                     VC-U02 Prompt library P-00 → P-16
-│   └── GLOSSARY.md                           VC-U03 Glossary
+│   ├── GLOSSARY.md                           VC-U03 Glossary
+│   ├── SETUP-ENVIRONMENT.md                  VC-U04 Project folder, cài đặt môi trường, tài khoản
+│   ├── PROJECT-INIT.md                       VC-U05 Khởi tạo Next.js, shadcn/ui, Prisma, Supabase
+│   └── INTEGRATION-GUIDE.md                  VC-U06 Tích hợp Fado SSO, RustFS, third-party
 ├── 02-technical-support/
 │   ├── REQUIREMENTS-ELICITATION.md           VC-S01 Elicitation, product classification, feasibility assessment
 │   ├── DOCUMENTATION-STANDARD.md             VC-S02 Project documentation standard, document groups A–G
@@ -61,7 +64,7 @@ vibecode/
 
 ## 3. Reading Path
 
-**User vibecode:** `HUONG-DAN-VIBECODING.md` → dùng `PROMPT-LIBRARY.md` khi làm → tra `GLOSSARY.md` khi gặp thuật ngữ lạ.
+**User vibecode:** `SETUP-ENVIRONMENT.md` (làm một lần) → `HUONG-DAN-VIBECODING.md` → `PROJECT-INIT.md` khi dựng mã nguồn → `INTEGRATION-GUIDE.md` khi cần đăng nhập, lưu tệp, kết nối hệ thống khác → dùng `PROMPT-LIBRARY.md` khi làm → tra `GLOSSARY.md` khi gặp thuật ngữ lạ.
 
 **Technical Supporter (onboarding project mới):**
 0. `DELIVERY-WORKFLOW.md`: bức tranh toàn cảnh 6 phase, ai làm gì, gate giữa các phase (bản Draft).
@@ -93,6 +96,8 @@ vibecode/
 - [ ] Xác nhận Fado SSO trả về verified email và stable user ID (`AUTH-AND-DATA.md` §6).
 - [ ] Free tier limits hiện hành của Clerk, Neon, Vercel (`AUTH-AND-DATA.md` §6).
 - [ ] File `core.md` mà BA assistant tham chiếu (`05-ba-assistant/README.md` §2).
+- [ ] Địa chỉ GitLab công ty, cách cấp tài khoản Claude (`SETUP-ENVIRONMENT.md` §2.4, §2.5).
+- [ ] Bucket RustFS dùng thử cho Local (`INTEGRATION-GUIDE.md` §2.2).
 
 ## 6. Changelog
 
@@ -102,3 +107,4 @@ vibecode/
 | 1.1 | 2026-11-05 | Thuan | Đổi tên folder, file và heading sang thuật ngữ tiếng Anh chuyên ngành; chuẩn hoá thuật ngữ kỹ thuật trong tài liệu Supporter và template (trừ `HUONG-DAN-VIBECODING.md`) |
 | 1.2 | 2026-11-06 | Thuan | Thêm VC-S05 Delivery Workflow (Draft) vào document map và reading path; thêm skill `brd-analyst` (source + bản đóng gói) |
 | 1.3 | 2026-11-06 | Thuan | Thêm skill `init-project` (thay `init-web`) và template `STYLE.md` (VC-T07) |
+| 1.4 | 2026-11-09 | Thuan | Thêm VC-U04 Setup Environment, VC-U05 Project Init, VC-U06 Integration Guide vào `01-user-guide` |

@@ -11,13 +11,13 @@ Quy trình đầy đủ (VC-S05 Delivery Workflow):
 | Review BRD | Technical Supporter + user + AI review | Bảng feedback gộp từ ba nguồn |
 | Chỉnh sửa | AI (gọi lại skill này để cập nhật) | BRD v0.2, v0.3… |
 | Duyệt | User (nghiệp vụ) + Technical Supporter (kỹ thuật) | **BRD v1.0 — Baseline**, chỉ đọc từ đây |
-| Sinh tài liệu dự án | AI | `SPEC.md`, `DESIGN.md`, `BACKLOG.md` từ BRD |
+| Sinh tài liệu dự án | AI, dùng skill `brd-to-docs` | `SPEC.md`, `DESIGN.md`, `BACKLOG.md`… từ BRD v1.0 |
 
 Khi được gọi lại để chỉnh BRD theo feedback: đọc file hiện có, áp từng góp ý, ghi vào bảng Lịch sử phiên bản, tăng version Draft. Góp ý mâu thuẫn nhau giữa user và Supporter thì nêu ra để hai bên chốt, đừng tự chọn.
 
 ## 2. Mapping BRD → SPEC.md
 
-Dùng khi AI khác chuyển BRD v1.0 thành `SPEC.md` (template `03-project-docs-template`). Giữ nguyên các ID `F-xx`, `BR-xx`, `UC-xx`, `Q-xx`.
+Bảng tóm tắt để người đọc BRD biết mỗi mục sẽ đi về đâu. Việc chuyển đổi thật do skill `brd-to-docs` làm (mapping đầy đủ cho cả DESIGN, BACKLOG, DECISIONS nằm trong skill đó). Giữ nguyên các ID `F-xx`, `BR-xx`, `UC-xx`, `Q-xx`.
 
 | BRD | `SPEC.md` |
 |---|---|
