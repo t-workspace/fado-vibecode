@@ -23,7 +23,7 @@ Tiền dự án là tập hợp có hệ thống các việc cần làm để kh
      §6 của charter là bản tóm tắt BPP.
 
 Đầu vào: BRD (BRD.md) và Feasibility Summary (FDVC-S01 §V.6).
-Ví dụ đã điền đầy đủ: PROJECT_CHARTER_EXAMPLE.md (FDVC-S02-EX).
+Ví dụ đã điền đầy đủ: examples/PROJECT_CHARTER_EXAMPLE.md (FDVC-S02-EX).
 
 Quy tắc điền:
 - Copy file này vào docs/ của dự án, đổi tên dự án ở tiêu đề, xoá khối hướng dẫn này.

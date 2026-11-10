@@ -11,7 +11,7 @@ language: vi
 related: [FDVC-S02 Project Charter, FDVC-S01 Requirements Engineering]
 ---
 
-> **Đây là tài liệu ví dụ.** Dự án, tên người, số liệu và chi phí đều là **giả lập** để minh hoạ cách điền mẫu [PROJECT_CHARTER.md](PROJECT_CHARTER.md) (FDVC-S02). Không dùng số liệu này cho dự án thật.
+> **Đây là tài liệu ví dụ.** Dự án, tên người, số liệu và chi phí đều là **giả lập** để minh hoạ cách điền mẫu [PROJECT_CHARTER.md](../PROJECT_CHARTER.md) (FDVC-S02). Không dùng số liệu này cho dự án thật.
 
 # PROJECT CHARTER: Ứng dụng quản lý nghỉ phép nội bộ (Nghỉ Phép)
 

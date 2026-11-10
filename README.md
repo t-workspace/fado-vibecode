@@ -66,7 +66,8 @@ fado-vibecode/
 │   └── 01-plan/
 │       ├── REQUIREMENT_ENGINEERING.md    FDVC-S01 Requirements Engineering: CMMI RM/RD + Agile/DevOps/AI
 │       ├── PROJECT_CHARTER.md            FDVC-S02 Mẫu Project Charter (giai đoạn tiền dự án)
-│       └── PROJECT_CHARTER_EXAMPLE.md    FDVC-S02-EX Ví dụ Project Charter đã điền
+│       └── examples/
+│           └── PROJECT_CHARTER_EXAMPLE.md  FDVC-S02-EX Ví dụ Project Charter đã điền
 └── templates/
     ├── README.md                         FDVC-T00 Cách dùng template
     ├── BUSINESS-REQUIREMENT-FORM.md      FDVC-T08 Phiếu đề xuất nhu cầu nghiệp vụ (phòng ban điền)
