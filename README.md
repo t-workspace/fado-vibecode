@@ -3,9 +3,9 @@ title: Fado Vibecode Playbook — Document Map
 doc_id: FDVC-00
 audience: All (User vibecode, Technical Supporter, AI agent)
 author: Thuan
-version: 2.2
+version: 2.3
 created: 2026-11-05
-updated: 2026-11-09
+updated: 2026-11-10
 status: Released
 language: vi
 ---
@@ -26,9 +26,10 @@ Bộ hướng dẫn, quy trình, skill và mẫu tài liệu giúp **nhân viên
 | [documents/](documents/) | Quy trình và tiêu chuẩn nội bộ: workflow, khai thác yêu cầu, tài liệu dự án, đăng nhập & dữ liệu, triển khai | Technical Supporter | Không |
 | [references/](references/) | Tra cứu: thư viện prompt, thuật ngữ, prompt của AI Business Analyst | User, Supporter, AI system | Có (trừ `ba-assistant/`) |
 | [skills/](skills/) | Mã nguồn skill, bản đóng gói `dist/`, danh mục và cách cài | User, Supporter | **Có** |
+| [sdlc/](sdlc/) | Khung tư duy theo vòng đời phát triển phần mềm (SDLC): requirements engineering… | PM, BA, Tech Lead, QA, Supporter | Không |
 | [templates/](templates/) | Mẫu để copy: bộ hồ sơ `docs/` cho từng dự án, phiếu đề xuất nhu cầu, mẫu cấu trúc thư mục tham khảo | User, Supporter, AI agent | **Có** |
 
-**Quy tắc đặt tài liệu mới:** hướng dẫn "làm thế nào" cho User → `guide/`; quy trình, tiêu chuẩn, quyết định kỹ thuật cho Supporter → `documents/`; nội dung để tra khi cần → `references/`; mẫu để copy và điền → `templates/`; skill → `skills/<tên-skill>/`. Không trộn nội dung của hai nhóm người đọc trong một file; dẫn chiếu thay vì chép lại.
+**Quy tắc đặt tài liệu mới:** hướng dẫn "làm thế nào" cho User → `guide/`; quy trình, tiêu chuẩn, quyết định kỹ thuật cho Supporter → `documents/`; nội dung để tra khi cần → `references/`; khung tư duy, phương pháp theo từng giai đoạn SDLC → `sdlc/`; mẫu để copy và điền → `templates/`; skill → `skills/<tên-skill>/`. Không trộn nội dung của hai nhóm người đọc trong một file; dẫn chiếu thay vì chép lại.
 
 ## 2. Repository Map
 
@@ -61,6 +62,8 @@ fado-vibecode/
 │   ├── pre-release-check/                Source: review code + check bảo mật trước khi phát hành
 │   ├── deploy-coolify/                   Source: deploy lên Coolify (Production), triển khai lại, rollback
 │   └── dist/                             Bản đóng gói .skill / .zip (không gồm evals/)
+├── sdlc/
+│   └── REQUIREMENT_ENGINEERING.md        FDVC-S01 Requirements Engineering: CMMI RM/RD + Agile/DevOps/AI
 └── templates/
     ├── README.md                         FDVC-T00 Cách dùng template
     ├── BUSINESS-REQUIREMENT-FORM.md      FDVC-T08 Phiếu đề xuất nhu cầu nghiệp vụ (phòng ban điền)
@@ -102,7 +105,7 @@ fado-vibecode/
 |---|---|
 | Frontmatter metadata | `doc_id`, `author`, `version`, `created`, `updated`, `status`. Mọi tài liệu đều có |
 | Versioning `X.Y` | Tăng `Y` khi bổ sung, chỉnh sửa; tăng `X` khi đổi cấu trúc hoặc workflow |
-| Document ID `FDVC-<nhóm><số>` | `G` guide · `D` documents · `R` references · `K` skills · `T` templates · `00` README. Số tăng theo thứ tự nên đọc. Dùng khi cross-reference |
+| Document ID `FDVC-<nhóm><số>` | `G` guide · `D` documents · `R` references · `K` skills · `S` sdlc · `T` templates · `00` README. Số tăng theo thứ tự nên đọc. Dùng khi cross-reference |
 | Tên file | `UPPER-KEBAB-CASE.md`, thuật ngữ tiếng Anh; riêng `HUONG-DAN-VIBECODING.md` giữ tên tiếng Việt cho User |
 | Tên folder | chữ thường, tiếng Anh, không đánh số |
 | `[điền: ...]` | Placeholder cần điền |
@@ -136,3 +139,4 @@ fado-vibecode/
 | 2.0 | 2026-11-09 | Thuan | Đổi tên thành **Fado Vibecode Playbook** (`fado-vibecode`), chỉ phục vụ nội bộ Fado. Cấu trúc mới không đánh số: `guide/`, `documents/`, `references/`, `skills/`, `templates/`; mã tài liệu `FDVC-*`. Đưa `business-discovery/` vào `documents/` (FDVC-D03) và `templates/` (FDVC-T08); bỏ strategy cá nhân và multi-tenant; `init-project` 1.1.0 dựng ngay trong thư mục dự án |
 | 2.1 | 2026-11-09 | Thuan | Thêm skill `pre-release-check` vào repository map |
 | 2.2 | 2026-11-09 | Thuan | Thêm skill `deploy-coolify` vào repository map |
+| 2.3 | 2026-11-10 | Thuan | Thêm folder `sdlc/` và FDVC-S01 Requirements Engineering; thêm nhóm mã `S` |
