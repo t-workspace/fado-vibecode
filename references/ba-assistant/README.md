@@ -3,9 +3,9 @@ title: AI Business Analyst Assistant — Runbook
 doc_id: FDVC-R03
 audience: Technical Supporter, system integrator (internal, không gửi cho user)
 author: Thuan
-version: 2.2
+version: 2.3
 created: 2026-11-05
-updated: 2026-11-09
+updated: 2026-11-10
 status: Released
 language: vi
 related: [FDVC-R04 BRD-PROMPT, FDVC-D02 §2.3, FDVC-T03 SPEC]
@@ -49,6 +49,7 @@ related: [FDVC-R04 BRD-PROMPT, FDVC-D02 §2.3, FDVC-T03 SPEC]
 | 4.5 Data I/O | §8 Data Requirements |
 | 4.6 Notifications | §6 Functional Requirements; §10 Non-functional Requirements |
 | 5. Non-functional Requirements | §10 Non-functional Requirements; `DESIGN.md` §8, 10 |
+| 6.0 Đánh giá khả thi (pháp lý, MOV, SWOT, thu hồi vốn) | MOV vào §11 Success Metrics; mức hữu dụng, thu hồi vốn ghi `DECISIONS.md` khi ảnh hưởng ưu tiên phase |
 | 6.1–6.2 Estimate, khả năng làm được (%), Risks | Milestones trong `BACKLOG.md`; % ghi `AGENT.md` Feasibility level; risk lớn ghi `DECISIONS.md` |
 | 6.3 Assumptions, 7. Open Questions | §12 Open Questions & Assumptions |
 
@@ -63,3 +64,4 @@ related: [FDVC-R04 BRD-PROMPT, FDVC-D02 §2.3, FDVC-T03 SPEC]
 | 2.0 | 2026-11-05 | Thuan | Tách khỏi user guide vào folder riêng; giữ nguyên prompt v2; bổ sung runbook và BRD → SPEC mapping |
 | 2.1 | 2026-11-05 | Thuan | Đổi tên folder, heading tiếng Anh, chuẩn hoá thuật ngữ; cập nhật mapping theo heading mới của SPEC |
 | 2.2 | 2026-11-09 | Thuan | `BRD-PROMPT.md`: §0.5 phạm vi lớn vẫn phân tích toàn bộ (phần lớn vào Phase sau, không đẩy ra Out-of-scope); thêm §0.6 chấm % khả năng làm được (mức A–E), bảng estimate thêm cột Mức và %. **Cần regression test `[[BRD_READY]]` trước khi cập nhật ứng dụng** |
+| 2.3 | 2026-11-10 | Thuan | `BRD-PROMPT.md` theo FDVC-S01 §V: §0.6 Gate pháp lý là lý do duy nhất để ngưng (vi phạm pháp luật, quân sự, bí mật nhà nước…; khi ngưng không trả `[[BRD_READY]]`); §0.7 MOV, SWOT, thu hồi vốn; §0.6 cũ thành §0.8; schema thêm mục 6.0. **Cần regression test `[[BRD_READY]]` và một case yêu cầu vi phạm pháp luật trước khi cập nhật ứng dụng** |

@@ -3,9 +3,9 @@ title: Hướng dẫn Vibecoding
 doc_id: FDVC-G01
 audience: User vibecode — người làm nghiệp vụ, không cần biết lập trình
 author: Thuan
-version: 1.4
+version: 1.5
 created: 2026-11-05
-updated: 2026-11-09
+updated: 2026-11-10
 status: Ban hành
 language: vi
 related: [FDVC-R01 PROMPT-LIBRARY, FDVC-R02 GLOSSARY, FDVC-K01 Skill Catalog, FDVC-T00 Project Docs Template]
@@ -75,7 +75,9 @@ Nhiều quy trình trong doanh nghiệp đang chạy bằng Excel, email, nhóm 
 
 ## 3. Tự đánh giá: tự làm được bao nhiêu phần?
 
-Không có dự án nào "không làm được". Câu hỏi đúng là: **bạn cùng AI tự làm được bao nhiêu phần trăm**, phần còn lại ai làm cùng. Dự án lớn đến đâu cũng được phân tích đầy đủ (lập BRD) trước, rồi mới chia giai đoạn và chia người làm.
+Chỉ có một trường hợp phải dừng: **công cụ dùng vào việc trái pháp luật**, ví dụ liên quan quân sự, bí mật nhà nước, lừa đảo, hoặc thu thập thông tin cá nhân của người khác khi họ không biết. AI sẽ dừng ngay từ đầu và mời bạn trao đổi với Technical Supporter.
+
+Ngoài trường hợp đó, không có dự án nào "không làm được". Câu hỏi đúng là: **bạn cùng AI tự làm được bao nhiêu phần trăm**, phần còn lại ai làm cùng. Dự án lớn đến đâu cũng được phân tích đầy đủ (lập BRD) trước, rồi mới chia giai đoạn và chia người làm. Bạn nên chuẩn bị sẵn vài con số để AI tính được công cụ đáng giá thế nào: hiện mất bao nhiêu giờ mỗi tuần, của mấy người, hay sai ở đâu, và muốn cải thiện tới mức nào.
 
 **Ước nhanh trước khi bắt đầu:** đối chiếu với bảng dưới. Yếu tố nào rơi vào cột nặng hơn thì phần đó tự làm được ít hơn.
 
@@ -415,3 +417,4 @@ Mức độ ảnh hưởng: [một người / nhiều người / ngưng hoạt �
 | 1.2 | 2026-11-09 | Thuan | Bước 6: tự kiểm tra bằng skill `pre-release-check` |
 | 1.3 | 2026-11-09 | Thuan | Bước 6: phát hành bằng `deploy-coolify` 1.0.0 — điều kiện trước, những thứ cần chuẩn bị, cách cập nhật bản thật |
 | 1.4 | 2026-11-09 | Thuan | Mục 3: đánh giá theo % phần tự làm được thay cho "nên / không nên làm", bỏ mức "Không thực hiện"; dự án lớn hoặc có người ngoài công ty vẫn lập BRD đầy đủ |
+| 1.5 | 2026-11-10 | Thuan | Mục 3: trường hợp dừng duy nhất là việc trái pháp luật; gợi ý chuẩn bị số liệu (giờ công, sai sót, mục tiêu) để AI đánh giá giá trị công cụ |

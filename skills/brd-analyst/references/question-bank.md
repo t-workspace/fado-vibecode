@@ -27,10 +27,10 @@ Quyết định cách đăng nhập, mức tài liệu và cách phát hành. �
 ## Nhóm 1 — Tổng quan
 
 - **[S]** Bạn gọi sản phẩm này là gì (tên ngắn)?
-- **[S]** Nó giúp giải quyết việc gì? Nếu không có nó thì hiện tại khó khăn ở đâu?
+- **[S]** Nó giúp giải quyết việc gì? Nếu không có nó thì hiện tại khó khăn ở đâu? *(Câu trả lời cũng dùng cho Gate pháp lý ở feasibility.md §0: mục đích chưa rõ thì hỏi thêm dùng cho ai, xử lý dữ liệu gì.)*
 - **[S]** Ai sẽ dùng, khoảng bao nhiêu người?
 - **[S]** Làm xong thì thế nào là thành công? Nếu user chưa có chỉ số, đề xuất 1–2 cái để chọn: *"giảm thời gian tổng hợp từ 2 ngày xuống 2 giờ"*, *"không còn nhập trùng"*.
-- **[M]** Ai là người duyệt yêu cầu này? Có mốc thời gian mong muốn không?
+- **[M]** Ai là người duyệt yêu cầu này? Có mốc thời gian mong muốn không? Cần bàn giao phần nào trước để thấy hiệu quả (chuyển giao & deadline cho MOV)?
 
 ## Nhóm 2 — Quy trình hiện tại & vấn đề
 
@@ -38,7 +38,7 @@ Xin user **kể bằng lời** cách đang làm, đừng để họ liệt kê t
 
 - **[S]** Hiện mọi người đang làm việc này thế nào? Dùng gì (Excel, Zalo, giấy, phần mềm khác), ai làm bước nào?
 - **[S]** Bất tiện lớn nhất là gì?
-- **[M]** Mỗi tuần mất khoảng bao nhiêu thời gian? Sai sót hay xảy ra ở bước nào?
+- **[M]** Mỗi tuần mất khoảng bao nhiêu thời gian, của mấy người? Sai sót hay xảy ra ở bước nào, mỗi lần sai thiệt hại khoảng bao nhiêu? *(Đầu vào tính thu hồi vốn, feasibility.md §1.3.)*
 - **[M]** Có dữ liệu cũ (Excel, hệ thống cũ) cần chuyển sang không? Khoảng bao nhiêu dòng?
 - **[L]** Có số liệu cụ thể về thiệt hại hoặc chi phí hiện tại không (để làm chỉ số thành công)?
 

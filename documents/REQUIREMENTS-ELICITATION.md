@@ -3,12 +3,12 @@ title: Requirements Elicitation Process
 doc_id: FDVC-D02
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 1.3
+version: 1.4
 created: 2026-11-05
-updated: 2026-11-09
+updated: 2026-11-10
 status: Released
 language: vi
-related: [FDVC-G01 §3, FDVC-D04, FDVC-D05, FDVC-R03 BA Assistant, FDVC-T03 SPEC]
+related: [FDVC-G01 §3, FDVC-D04, FDVC-D05, FDVC-R03 BA Assistant, FDVC-T03 SPEC, FDVC-S01 §V]
 ---
 
 # REQUIREMENTS ELICITATION PROCESS
@@ -156,7 +156,24 @@ User thường mô tả bằng danh sách feature, trong khi thực chất đó 
 
 ## 5. Feasibility Assessment — Khả năng làm được (%)
 
-**Nguyên tắc:** FDVC không có kết luận "không làm được". Mọi yêu cầu đều được phân tích thành BRD và chấm **% khả năng làm được bằng vibecode**: bao nhiêu phần công sức user cùng AI làm được, phần còn lại ai làm. Scope lớn không phải lý do bỏ phân tích BRD — scope càng lớn càng cần BRD đầy đủ để chia phase và chia người làm. Phương pháp chi tiết (dùng chung với skill `brd-analyst`): `skills/brd-analyst/references/feasibility.md`.
+**Nguyên tắc:** feasibility đánh giá theo căn cứ, không theo cảm tính (quy tắc gốc: FDVC-S01 §V). Lý do **duy nhất** để ngưng là không qua Legal Gate (§5.0). Mọi dự án còn lại, từ nhỏ đến lớn, đều triển khai được tuỳ nhu cầu và giới hạn cho phép: được phân tích thành BRD, đánh giá giá trị (MOV, SWOT, payback) và chấm **% khả năng làm được bằng vibecode**: bao nhiêu phần công sức user cùng AI làm được, phần còn lại ai làm. Scope lớn, % thấp hay payback chậm không phải lý do bỏ phân tích BRD — scope càng lớn càng cần BRD đầy đủ để chia phase và chia người làm. Phương pháp chi tiết (dùng chung với skill `brd-analyst`): `skills/brd-analyst/references/feasibility.md`.
+
+### 5.0 Legal Gate và giá trị dự án
+
+**Legal Gate (bắt buộc ngưng).** Kiểm tra ngay khi biết mục đích dự án. Mục đích hoặc core function thuộc nhóm: quân sự, quốc phòng, vũ khí; bí mật nhà nước, an ninh quốc gia; lừa đảo, gian lận; hàng hoá, dịch vụ bị cấm (cờ bạc, rửa tiền, đa cấp bất chính…); thu thập, mua bán dữ liệu cá nhân trái phép hoặc giám sát lén; tấn công hệ thống; xâm phạm sở hữu trí tuệ; hoặc vi phạm pháp luật khác → **ngưng**: không lập BRD, không chấm %, không build prototype; ghi nhận và báo người phụ trách. Danh sách và ví dụ đầy đủ: FDVC-S01 §V.1.
+
+- Xét theo mục đích, không theo từ khoá. Dự án hợp pháp có một chức năng sai luật → không ngưng, chấm chức năng đó mức E (§5.1).
+- Chưa rõ mục đích → hỏi lại; vẫn chưa rõ → Supporter quyết định (cùng pháp chế nếu cần). AI không tự cho qua.
+
+**Giá trị dự án** (ghi BRD mục 7.0, chi tiết FDVC-S01 §V.2–V.4):
+
+| Thành phần | Nội dung | Kết quả |
+|---|---|---|
+| Vai trò & MOV | Vấn đề, cải tiến, chỉ số MOV (hiện tại → mục tiêu, đo khi nào), deliverables & deadlines | MOV đo được hoặc `[Chưa xác nhận]` |
+| SWOT — S, W | Đặc tính nổi bật và hạn chế của giải pháp, mỗi ý có căn cứ | Mức hữu dụng: Cao / Trung bình / Thấp |
+| SWOT — O, T | Lợi ích quy đổi được; chi phí, thời gian, độ phức tạp, rủi ro | Payback (tháng): Nhanh ≤ 6 · Trung bình ≤ 12 · Chậm > 12 |
+
+Supporter cung cấp đơn giá giờ công, đơn giá man-day và chi phí vận hành để tính payback; AI không tự đặt. Mức hữu dụng Thấp hoặc payback Chậm không làm ngưng dự án mà đưa vào prioritization: chọn Phase 1 có MOV rõ và lợi ích lớn nhất.
 
 ### 5.1 Chấm từng hạng mục
 
@@ -168,7 +185,7 @@ Liệt kê toàn bộ hạng mục trong scope (mọi feature `F-xx` ở mọi p
 | **B — Làm được, Supporter review** | Data-scope RBAC, công thức tiền / tồn kho / hoa hồng, approval nhiều cấp có rẽ nhánh, import legacy data, dữ liệu nhạy cảm, dashboard nhiều nguồn | 70–85% (75%) |
 | **C — Supporter co-build** | Integration có API, two-way sync, real-time, trên 500 concurrent users, file lớn, scheduled job phức tạp | 40–60% (50%) |
 | **D — Dev team làm chính** | Online payment, native app, user ngoài công ty (§1 User scope), hệ thống cũ không API, AI/ML riêng, nghiệp vụ chuẩn mực chuyên ngành (kế toán, y tế) | 10–30% (20%) |
-| **E — Cần điều chỉnh yêu cầu** | Dạng hiện tại vi phạm pháp luật hoặc security policy | 0% ở dạng hiện tại; đề xuất cách điều chỉnh rồi chấm lại theo A–D |
+| **E — Cần điều chỉnh yêu cầu** | Dự án đã qua Legal Gate, nhưng dạng hiện tại của hạng mục vi phạm pháp luật hoặc security policy | 0% ở dạng hiện tại; đề xuất cách điều chỉnh rồi chấm lại theo A–D |
 
 ### 5.2 Tính và quy đổi
 
@@ -189,6 +206,7 @@ Mọi đánh giá kèm 1–3 cách **nâng %** (Excel import/export thay integra
 Chỉ chuyển sang Bước 3 của user (project docs setup, build prototype) khi đủ:
 
 - [ ] `SPEC.md` đã được user approve.
+- [ ] Legal Gate Đạt; đã ghi MOV, SWOT, mức hữu dụng, payback (§5.0).
 - [ ] Đã ghi % khả năng làm được, level và rationale (§5).
 - [ ] Đã chốt authentication strategy và có dùng file storage hay không.
 - [ ] Đã chọn documentation level theo project scale (FDVC-D04 §3).
@@ -202,3 +220,4 @@ Chỉ chuyển sang Bước 3 của user (project docs setup, build prototype) k
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ chuyên ngành; bổ sung mapping questionnaire sang SPEC |
 | 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: User scope thay Deployment scope, Strategy 1/1A |
 | 1.3 | 2026-11-09 | Thuan | §5 chấm khả năng làm được theo % (mức A–E từng hạng mục, có trọng số công sức), bỏ level "Not feasible"; scope lớn hoặc có user ngoài công ty vẫn lập BRD đầy đủ; thêm checklist % vào §2.3, §6 |
+| 1.4 | 2026-11-10 | Thuan | Thêm §5.0 Legal Gate (lý do duy nhất để ngưng) và đánh giá giá trị dự án (MOV, SWOT, payback) theo FDVC-S01 §V; mức E chỉ áp dụng cho dự án đã qua Legal Gate; thêm dòng checklist §6 |

@@ -147,6 +147,28 @@ updated: [YYYY-MM-DD]
 
 ## 7. Ước lượng, rủi ro, giả định
 
+### 7.0 Đánh giá khả thi: pháp lý & giá trị dự án [S]
+> Theo references/feasibility.md §0–1. S: mỗi dòng SWOT 1 ý, thu hồi vốn một dòng. M, L: đủ bảng.
+
+- **Gate pháp lý:** Đạt — [một câu: mục đích hợp pháp, dữ liệu xử lý có căn cứ] (BRD chỉ được ghi khi Đạt)
+- **Vai trò & MOV:**
+
+| Vấn đề | Cải tiến | Chỉ số MOV | Hiện tại → Mục tiêu | Đo khi nào | Chuyển giao & deadline |
+|---|---|---|---|---|---|
+| [từ 3.2] | [từ 3.3] | [từ 2.2] | [2 ngày → 2 giờ] | [sau 1 tháng chạy thật] | [Phase 1 — ngày] hoặc [Chưa xác nhận] |
+
+- **SWOT** (mỗi ý kèm căn cứ trong ngoặc):
+
+| | Nội dung |
+|---|---|
+| S — Điểm mạnh | [...] ([căn cứ]) |
+| W — Điểm yếu | [...] ([căn cứ]) |
+| O — Cơ hội, lợi ích quy đổi | [giờ tiết kiệm / tháng, sai sót giảm…] |
+| T — Chi phí, thời gian, độ phức tạp, rủi ro | [công sức từ 7.1, rủi ro từ 7.2] |
+
+- **Mức hữu dụng:** [Cao / Trung bình / Thấp] — [lý do theo quy tắc]
+- **Thu hồi vốn:** [N tháng — Nhanh / Trung bình / Chậm] hoặc [Chưa xác nhận — cần đơn giá từ Supporter]; ghi phép tính nếu có số
+
 ### 7.1 Ước lượng sơ bộ & khả năng làm được [S]
 [Theo references/estimation.md và references/feasibility.md. Bảng breakdown có cột Mức (A–E) và % vibecode làm được; dòng tổng Phase 1 và Toàn bộ phạm vi; mức tự tin; câu nhắc ước tính.]
 
@@ -184,7 +206,8 @@ updated: [YYYY-MM-DD]
 
 ## Ghi chú điền từng mục
 
-- **Frontmatter `scale` và `feasibility`:** `feasibility` ghi % khả năng làm được của Phase 1 kèm màu, ví dụ `85% · Xanh`. Màu quy đổi từ % theo references/feasibility.md §3 (Xanh từ 70%, Vàng 50–69%, Đỏ dưới 50%), không suy từ quy mô; quy mô S vẫn có thể là Vàng nếu có hạng mục nặng (ví dụ dữ liệu lương). Không bao giờ ghi "không khả thi": phần khó nhất cũng có % và người làm.
+- **Frontmatter `scale` và `feasibility`:** `feasibility` ghi % khả năng làm được của Phase 1 kèm màu, ví dụ `85% · Xanh`. Màu quy đổi từ % theo references/feasibility.md §4 (Xanh từ 70%, Vàng 50–69%, Đỏ dưới 50%), không suy từ quy mô; quy mô S vẫn có thể là Vàng nếu có hạng mục nặng (ví dụ dữ liệu lương). Không bao giờ ghi "không khả thi": phần khó nhất cũng có % và người làm. Dự án không qua Gate pháp lý (feasibility.md §0) thì không có BRD.
+- **Mục 7.0:** không bịa số liệu MOV hay đơn giá; mục hữu dụng Thấp hoặc thu hồi Chậm vẫn ghi BRD đầy đủ.
 - **ID:** không đánh lại số khi xoá hoặc sắp xếp lại. Chức năng bị bỏ thì để nguyên ID, ghi "Bỏ — [lý do]" ở cột mô tả.
 - **Acceptance criteria:** viết được kiểm tra bằng tay, ví dụ *"Khi nhân viên gửi đơn nghỉ, quản lý trực tiếp nhận thông báo trong ứng dụng"*. Tránh câu mơ hồ kiểu *"hệ thống chạy nhanh"*.
 - **Mục 4.3:** ghi tên role đúng như user gọi (VD "Trưởng ca", không tự đổi thành "Manager").

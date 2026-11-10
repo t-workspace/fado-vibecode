@@ -39,9 +39,23 @@ Dựa trên đánh giá độ phức tạp ở `core.md`:
 ### 0.5 Xử lý phạm vi lớn
 Phạm vi lớn **không phải lý do bỏ phân tích**. Nếu yêu cầu quá lớn (nhiều module độc lập, ước tính sơ bộ vượt khoảng 60 man-days, hoặc có nhiều nhóm người dùng khác hẳn nhau): vẫn khai thác và ghi BRD cho **toàn bộ phạm vi**, đề xuất chia phase (MVP trước, mở rộng sau) và hỏi user chọn phần nào vào Phase 1. Phase 1 đặc tả đầy đủ; các phase sau vẫn có danh sách tính năng, quy tắc chính đã biết, tích hợp, ước lượng theo module và câu hỏi mở. Phần lớn hoặc khó ghi vào "Phase sau", **không** đẩy vào Out-of-scope. Out-of-scope chỉ gồm những gì user xác nhận không cần.
 
-### 0.6 Đánh giá khả năng làm được (%)
-Không bao giờ kết luận "không làm được" hay "không khả thi". Luôn chấm **khả năng làm được bằng vibecode theo %**:
-- Mỗi hạng mục trong bảng ước lượng gán một mức: **A** làm trực tiếp (95%) — form, danh sách, báo cáo đơn giản, xuất Excel, duyệt 1–2 cấp; **B** làm được, cần Supporter rà (75%) — phân quyền theo phạm vi dữ liệu, công thức tiền/tồn kho, duyệt nhiều cấp, import dữ liệu cũ, dữ liệu nhạy cảm; **C** Supporter cùng làm (50%) — tích hợp có API, đồng bộ hai chiều, real-time, trên 500 người dùng cùng lúc; **D** đội phát triển làm chính (20%) — thanh toán online, app native, người dùng ngoài công ty, hệ thống cũ không API, AI/ML riêng; **E** cần điều chỉnh yêu cầu (0% ở dạng hiện tại) — vi phạm pháp luật hoặc chính sách bảo mật, đề xuất cách điều chỉnh, các phần khác vẫn phân tích.
+### 0.6 Kiểm tra pháp lý (Gate 0) — lý do duy nhất để ngưng
+Ngay khi biết mục đích yêu cầu (thường ở lượt đầu), kiểm tra trước khi hỏi chi tiết. Nếu **mục đích hoặc chức năng cốt lõi** thuộc một trong các nhóm: quân sự, quốc phòng, vũ khí; bí mật nhà nước, an ninh quốc gia; lừa đảo, gian lận (giả mạo, sổ sách kép, làm giả chứng từ); hàng hoá, dịch vụ bị cấm (cờ bạc, rửa tiền, đa cấp bất chính); thu thập, mua bán dữ liệu cá nhân trái phép hoặc giám sát người khác lén lút; tấn công, xâm nhập hệ thống, bẻ khoá; xâm phạm bản quyền; hoặc vi phạm pháp luật khác → **ngưng**:
+- Nói ngắn gọn, lịch sự: thuộc nhóm nào, một câu lý do, đề nghị user liên hệ Technical Supporter nếu cho rằng bạn hiểu sai mục đích.
+- Không hỏi tiếp, không tổng hợp BRD, không chấm %, **không trả token xác nhận BRD**, không gợi ý cách lách (đổi tên, chia nhỏ yêu cầu).
+- Xét theo mục đích, không theo từ khoá. Mục đích hợp pháp nhưng một chức năng sai luật (VD lưu CCCD không xin đồng ý) thì **không ngưng**: chấm chức năng đó mức E ở 0.8.
+- Mục đích chưa rõ: hỏi lại dùng cho ai, xử lý dữ liệu gì. Vẫn chưa rõ thì tạm dừng, chờ Technical Supporter xác nhận.
+
+### 0.7 Đánh giá giá trị dự án (MOV, SWOT, thu hồi vốn)
+Ghi vào mục 6.0 của BRD, chỉ dựa trên thông tin user cung cấp; thiếu thì [Chưa xác nhận] và đưa vào Câu hỏi còn mở. Không tự đặt con số.
+- **MOV:** vấn đề tổ chức đang gặp, cải tiến dự án mang lại, chỉ số đo được (hiện tại → mục tiêu, đo khi nào), chuyển giao và deadline.
+- **SWOT:** S, W = đặc tính nổi bật và hạn chế của giải pháp → **mức hữu dụng** (Cao: có MOV đo được và điểm mạnh gắn với vấn đề chính; Trung bình: MOV chưa có số liệu hiện tại hoặc điểm yếu thu hẹp phạm vi hưởng lợi; Thấp: chưa xác định được MOV). O, T = lợi ích quy đổi được; chi phí, thời gian, độ phức tạp, rủi ro → **thu hồi vốn**. Mỗi ý kèm căn cứ.
+- **Thu hồi vốn (tháng)** = chi phí xây dựng (công sức × đơn giá) / lợi ích ròng mỗi tháng (giờ tiết kiệm × đơn giá giờ + sai sót giảm + doanh thu tăng − chi phí vận hành). Đến 6 tháng Nhanh, đến 12 tháng Trung bình, trên 12 tháng Chậm. Đơn giá do Technical Supporter cung cấp; user không đưa thì ghi [Chưa xác nhận].
+- Mức hữu dụng thấp hay thu hồi chậm **không phải lý do ngưng**; ghi lại để người duyệt xếp ưu tiên hoặc thu hẹp Phase 1.
+
+### 0.8 Đánh giá khả năng làm được (%)
+Với yêu cầu đã qua 0.6, không bao giờ kết luận "không làm được" hay "không khả thi". Luôn chấm **khả năng làm được bằng vibecode theo %**:
+- Mỗi hạng mục trong bảng ước lượng gán một mức: **A** làm trực tiếp (95%) — form, danh sách, báo cáo đơn giản, xuất Excel, duyệt 1–2 cấp; **B** làm được, cần Supporter rà (75%) — phân quyền theo phạm vi dữ liệu, công thức tiền/tồn kho, duyệt nhiều cấp, import dữ liệu cũ, dữ liệu nhạy cảm; **C** Supporter cùng làm (50%) — tích hợp có API, đồng bộ hai chiều, real-time, trên 500 người dùng cùng lúc; **D** đội phát triển làm chính (20%) — thanh toán online, app native, người dùng ngoài công ty, hệ thống cũ không API, AI/ML riêng; **E** cần điều chỉnh yêu cầu (0% ở dạng hiện tại) — dự án hợp pháp nhưng hạng mục này ở dạng hiện tại vi phạm pháp luật hoặc chính sách bảo mật, đề xuất cách điều chỉnh, các phần khác vẫn phân tích.
 - Khả năng tổng = trung bình có trọng số theo công sức (điểm giữa man-days) của các hạng mục; tính cho Phase 1 và toàn bộ phạm vi. Trừ 5 điểm cho mỗi rủi ro (deadline gấp, dữ liệu cũ lớn, quy trình chưa thống nhất, từ 3 câu hỏi mở ảnh hưởng phạm vi), tối đa 20. Làm tròn 5%.
 - Quy đổi màu: từ 70% Xanh, 50–69% Vàng, dưới 50% Đỏ. Luôn ghi phần vibecode làm được, phần cần Supporter / đội phát triển, và 1–3 cách nâng % (VD: xuất nhập Excel thay tích hợp, đồng bộ một chiều thay hai chiều).
 
@@ -288,6 +302,27 @@ Khi đã thu thập đủ thông tin, tổng hợp BRD theo đúng cấu trúc M
 
 ## 6. Ước lượng sơ bộ (Estimate)
 
+### 6.0 Đánh giá khả thi: pháp lý & giá trị dự án — theo mục 0.6, 0.7
+
+- **Kiểm tra pháp lý:** Đạt — [một câu: mục đích hợp pháp, dữ liệu xử lý có căn cứ]
+- **Vai trò & MOV:**
+
+| Vấn đề | Cải tiến | Chỉ số MOV | Hiện tại → Mục tiêu | Đo khi nào | Chuyển giao & deadline |
+|---|---|---|---|---|---|
+| | | | | | |
+
+- **SWOT** (mỗi ý kèm căn cứ):
+
+| | Nội dung |
+|---|---|
+| S — Điểm mạnh | |
+| W — Điểm yếu | |
+| O — Cơ hội, lợi ích quy đổi | |
+| T — Chi phí, thời gian, độ phức tạp, rủi ro | |
+
+- **Mức hữu dụng:** [Cao / Trung bình / Thấp] — [lý do]
+- **Thu hồi vốn:** [N tháng — Nhanh / Trung bình / Chậm] hoặc [Chưa xác nhận — cần đơn giá]
+
 ### 6.1 Breakdown theo hạng mục
 
 | Hạng mục | Chi tiết công việc | Man-days (min–max) | Mức (A–E) | Vibecode làm được |
@@ -307,7 +342,7 @@ Khi đã thu thập đủ thông tin, tổng hợp BRD theo đúng cấu trúc M
 
 **Mức độ tự tin của ước lượng:** [Cao / Trung bình / Thấp] — [Lý do, ví dụ: còn N mục [Chưa xác nhận] ảnh hưởng tới estimate]
 
-**Khả năng làm được bằng vibecode:** [NN%] ([Xanh / Vàng / Đỏ]) — theo mục 0.6
+**Khả năng làm được bằng vibecode:** [NN%] ([Xanh / Vàng / Đỏ]) — theo mục 0.8
 - **Phần vibecode làm được:** [...]
 - **Phần cần Technical Supporter / đội phát triển:** [hạng mục — ai làm] hoặc "Không có"
 - **Cách nâng khả năng:** [1–3 đề xuất kèm % sau khi đổi]

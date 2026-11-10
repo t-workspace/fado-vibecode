@@ -3,7 +3,7 @@ title: Fado Vibecode Playbook — Document Map
 doc_id: FDVC-00
 audience: All (User vibecode, Technical Supporter, AI agent)
 author: Thuan
-version: 2.3
+version: 2.4
 created: 2026-11-05
 updated: 2026-11-10
 status: Released
@@ -16,7 +16,7 @@ Bộ hướng dẫn, quy trình, skill và mẫu tài liệu giúp **nhân viên
 
 > **Phạm vi:** chỉ sản phẩm nội bộ — mọi người dùng là nhân viên Fado, đăng nhập bằng Fado SSO, chạy trên Coolify của công ty. Sản phẩm có người dùng ngoài công ty (khách hàng, đối tác) không tự phát hành bằng vibecode: vẫn lập BRD đầy đủ, chấm % phần tự làm được, phần cho người ngoài chuyển đội phát triển (FDVC-D05 §5).
 >
-> **Đánh giá dự án:** không có kết luận "không làm được". Mọi yêu cầu, dù scope lớn, đều được phân tích BRD và chấm **% khả năng làm được bằng vibecode**, kèm phần nào cần Supporter hoặc đội phát triển (FDVC-D02 §5).
+> **Đánh giá dự án:** lý do duy nhất để ngưng là **vi phạm pháp luật** (quân sự, bí mật nhà nước, lừa đảo, dữ liệu cá nhân trái phép…), kiểm tra ngay từ đầu. Mọi yêu cầu còn lại, dù scope lớn, đều được phân tích BRD, đánh giá giá trị (MOV, SWOT, thu hồi vốn) và chấm **% khả năng làm được bằng vibecode**, kèm phần nào cần Supporter hoặc đội phát triển (FDVC-S01 §V, FDVC-D02 §5).
 
 ## 1. Folder Structure
 
@@ -140,3 +140,4 @@ fado-vibecode/
 | 2.1 | 2026-11-09 | Thuan | Thêm skill `pre-release-check` vào repository map |
 | 2.2 | 2026-11-09 | Thuan | Thêm skill `deploy-coolify` vào repository map |
 | 2.3 | 2026-11-10 | Thuan | Thêm folder `sdlc/` và FDVC-S01 Requirements Engineering; thêm nhóm mã `S` |
+| 2.4 | 2026-11-10 | Thuan | Quy tắc khả thi mới (FDVC-S01 §V): chỉ ngưng khi vi phạm pháp luật; thêm MOV, SWOT, thu hồi vốn; `brd-analyst` 1.2.0 |

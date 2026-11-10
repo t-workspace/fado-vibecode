@@ -34,6 +34,7 @@ Bảng tóm tắt để người đọc BRD biết mỗi mục sẽ đi về đ�
 | 5. Ba quyết định nền tảng | `DESIGN.md` (authentication, data, file storage) |
 | 6. Phi chức năng | §10 Non-functional Requirements; `DESIGN.md` |
 | 1. Khả năng làm được (%) | `AGENT.md` Feasibility level |
+| 7.0 Đánh giá khả thi (MOV, SWOT, thu hồi vốn) | MOV vào §11 Success Metrics; mức hữu dụng, thu hồi vốn ghi `DECISIONS.md` khi ảnh hưởng ưu tiên phase |
 | 7.1–7.2 Ước lượng, khả năng làm được, rủi ro | `BACKLOG.md` milestones (hạng mục mức C, D ghi người làm); rủi ro lớn ghi `DECISIONS.md` |
 | 7.3 Giả định; 8. Câu hỏi còn mở | §12 Open Questions & Assumptions |
 | 9. Lộ trình phase | `BACKLOG.md` milestones |

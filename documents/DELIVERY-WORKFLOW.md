@@ -3,9 +3,9 @@ title: Vibecode Delivery Workflow
 doc_id: FDVC-D01
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 0.7
+version: 0.8
 created: 2026-11-06
-updated: 2026-11-09
+updated: 2026-11-10
 status: Draft — chờ review
 language: vi
 related: [FDVC-D02, FDVC-D04, FDVC-D06, FDVC-R03 BA Assistant, FDVC-K01 Skill Catalog, FDVC-T00 Project Docs Template]
@@ -45,7 +45,7 @@ flowchart TD
   classDef doc fill:#FAEEDA,stroke:#854F0B,color:#633806
 
   subgraph P1["1 · Elicitation"]
-    S0["TS: B0 profiling, ước nhanh % khả năng"]:::ts
+    S0["TS: B0 profiling, Legal Gate, ước nhanh % khả năng"]:::ts
     S1["TS: cài skill brd-analyst vào AI của VC"]:::ts
     A1["AI: hỏi theo nhóm, sinh BRD, chấm % khả năng làm được"]:::ai
     V1["VC: trả lời bằng ngôn ngữ nghiệp vụ"]:::vc
@@ -148,11 +148,11 @@ R = làm chính · A = quyết định, ký duyệt · C = tư vấn, review · 
 | | |
 |---|---|
 | **Input** | Nhu cầu ban đầu của VC; tài liệu, biểu mẫu, 3–5 dòng dữ liệu mẫu đã ẩn thông tin nhạy cảm |
-| **Steps** | 1. TS làm B0 profiling và ước nhanh % khả năng làm được (FDVC-D02 §1, §5). **Không có nhánh dừng:** mọi yêu cầu, kể cả scope lớn, có user ngoài công ty hay có phần cần điều chỉnh vì pháp lý / bảo mật, đều đi tiếp tới BRD. 2. TS cài skill `brd-analyst` vào AI của VC. 3. AI hỏi theo nhóm (2–4 câu mỗi lượt), VC trả lời; TS có thể ngồi cùng hoặc đọc transcript. 4. AI sinh `BRD.md` phủ toàn bộ scope (Phase 1 chi tiết, phase sau ở mức chức năng), chấm % khả năng làm được cho Phase 1 và toàn bộ scope, ghi phần nào cần TS / dev team |
+| **Steps** | 1. TS làm B0 profiling, kiểm tra **Legal Gate** và ước nhanh % khả năng làm được (FDVC-D02 §1, §5.0, §5). **Nhánh dừng duy nhất:** mục đích dự án vi phạm pháp luật (quân sự, bí mật nhà nước, lừa đảo, dữ liệu cá nhân trái phép…, FDVC-S01 §V.1) → ngưng, không lập BRD. Mọi yêu cầu còn lại, kể cả scope lớn, có user ngoài công ty hay có một phần cần điều chỉnh vì pháp lý / bảo mật, đều đi tiếp tới BRD. 2. TS cài skill `brd-analyst` vào AI của VC. 3. AI hỏi theo nhóm (2–4 câu mỗi lượt), VC trả lời; TS có thể ngồi cùng hoặc đọc transcript. 4. AI sinh `BRD.md` phủ toàn bộ scope (Phase 1 chi tiết, phase sau ở mức chức năng), ghi MOV, SWOT, thu hồi vốn (mục 7.0), chấm % khả năng làm được cho Phase 1 và toàn bộ scope, ghi phần nào cần TS / dev team |
 | **Mode** | Khả năng từ 70% (Xanh): **BRD Lite** (Overview, Features, Business Rules, Feasibility %, Open Questions). Dưới 70% (Vàng/Đỏ): **BRD Full** |
 | **Output** | `BRD.md` v0.x, status `Draft`, có % khả năng làm được |
 | **Gate** | BRD có đủ mục bắt buộc; mọi phần VC nêu có mặt trong BRD (Phase 1 hoặc Phase sau); có % và mức A–E từng hạng mục; mọi suy diễn của AI gắn `[Giả định]`, thông tin thiếu gắn `[Chưa xác nhận]` |
-| **Skill** | `brd-analyst` 1.1.0 (`skills/dist/brd-analyst.skill`) |
+| **Skill** | `brd-analyst` 1.2.0 (`skills/dist/brd-analyst.skill`) |
 
 ### 3.2 Phase 2 — Review & Baseline
 
@@ -161,7 +161,7 @@ Ba nguồn review độc lập rồi **đối chiếu**:
 | Nguồn | Tập trung vào |
 |---|---|
 | VC | Đúng nghiệp vụ chưa, có thiếu luồng hay quy tắc nào, ưu tiên đúng chưa |
-| TS | % khả năng làm được và mức A–E từng hạng mục (chốt người làm cho hạng mục C, D), phạm vi Phase 1 (tối đa 5 feature P0), auth, dữ liệu nhạy cảm, tích hợp |
+| TS | Legal Gate, MOV và thu hồi vốn (cung cấp đơn giá nếu AI ghi `[Chưa xác nhận]`), % khả năng làm được và mức A–E từng hạng mục (chốt người làm cho hạng mục C, D), phạm vi Phase 1 (tối đa 5 feature P0), auth, dữ liệu nhạy cảm, tích hợp |
 | AI (`review-docs`) | Tính nhất quán nội bộ, mục còn trống, `[Giả định]` chưa được xác nhận, feature thiếu acceptance criteria, mâu thuẫn giữa các mục |
 
 **Quy tắc tổng hợp:**
@@ -326,7 +326,7 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 
 | Phase | Skill | Status | Ghi chú |
 |---|---|---|---|
-| 1 | `brd-analyst` | **Có (1.1.0)** — `skills/dist/` | Ba quy mô S / M / L; chấm % khả năng làm được (mức A–E từng hạng mục, không có kết luận "không làm được"); B0 profiling, 3 foundation decisions, P0/P1/P2, acceptance criteria, ID truy vết |
+| 1 | `brd-analyst` | **Có (1.2.0)** — `skills/dist/` | Ba quy mô S / M / L; Legal Gate (chỉ ngưng khi vi phạm pháp luật); MOV, SWOT, thu hồi vốn; chấm % khả năng làm được (mức A–E từng hạng mục, dự án hợp pháp không có kết luận "không làm được"); B0 profiling, 3 foundation decisions, P0/P1/P2, acceptance criteria, ID truy vết |
 | 2 | `review-docs` | **Cần xây** | Checklist FDVC-D02 §2.3 + kiểm tra nhất quán, xuất bảng feedback |
 | 3 | `brd-to-docs` | **Có (1.0.2)** — `skills/dist/` | Thay đề xuất `init-workspace` / `init-docs`: sinh SPEC, DESIGN, BACKLOG, DECISIONS, GUIDE, AGENT từ BRD v1.0, giữ ID, Appendix BRD Coverage, cập nhật khi BRD re-baseline. `CLAUDE.md` và `STYLE.md` do `init-project` lo |
 | 3 | `init-project` | **Có (1.1.0)** — `skills/dist/` | Thay `init-web`: `create-next-app .` + shadcn/ui ngay trong thư mục dự án, `STYLE.md` theo loại hình, Fado SSO + RBAC theo SPEC, Supabase + Prisma 7, Dockerfile tự migrate; sản phẩm có user ngoài công ty thì dừng, chuyển TS |
@@ -355,3 +355,4 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 | 0.5 | 2026-11-09 | Thuan | Phase 5.1 dùng skill `pre-release-check` 1.0.0 |
 | 0.6 | 2026-11-09 | Thuan | Phase 5.2 dùng skill `deploy-coolify` 1.0.0 của bộ tài liệu |
 | 0.7 | 2026-11-09 | Thuan | Phase 1 bỏ nhánh "Không khả thi → dừng": mọi yêu cầu đều lập BRD phủ toàn bộ scope và chấm % khả năng làm được (FDVC-D02 §5); `brd-analyst` 1.1.0 |
+| 0.8 | 2026-11-10 | Thuan | Phase 1 thêm Legal Gate là nhánh dừng duy nhất (FDVC-S01 §V.1); BRD ghi MOV, SWOT, thu hồi vốn; `brd-analyst` 1.2.0 |
