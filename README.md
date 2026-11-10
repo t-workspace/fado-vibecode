@@ -3,7 +3,7 @@ title: Fado Vibecode Playbook — Document Map
 doc_id: FDVC-00
 audience: All (User vibecode, Technical Supporter, AI agent)
 author: Thuan
-version: 2.4
+version: 2.5
 created: 2026-11-05
 updated: 2026-11-10
 status: Released
@@ -63,7 +63,10 @@ fado-vibecode/
 │   ├── deploy-coolify/                   Source: deploy lên Coolify (Production), triển khai lại, rollback
 │   └── dist/                             Bản đóng gói .skill / .zip (không gồm evals/)
 ├── sdlc/
-│   └── REQUIREMENT_ENGINEERING.md        FDVC-S01 Requirements Engineering: CMMI RM/RD + Agile/DevOps/AI
+│   └── 01-plan/
+│       ├── REQUIREMENT_ENGINEERING.md    FDVC-S01 Requirements Engineering: CMMI RM/RD + Agile/DevOps/AI
+│       ├── PROJECT_CHARTER.md            FDVC-S02 Mẫu Project Charter (giai đoạn tiền dự án)
+│       └── PROJECT_CHARTER_EXAMPLE.md    FDVC-S02-EX Ví dụ Project Charter đã điền
 └── templates/
     ├── README.md                         FDVC-T00 Cách dùng template
     ├── BUSINESS-REQUIREMENT-FORM.md      FDVC-T08 Phiếu đề xuất nhu cầu nghiệp vụ (phòng ban điền)
@@ -141,3 +144,4 @@ fado-vibecode/
 | 2.2 | 2026-11-09 | Thuan | Thêm skill `deploy-coolify` vào repository map |
 | 2.3 | 2026-11-10 | Thuan | Thêm folder `sdlc/` và FDVC-S01 Requirements Engineering; thêm nhóm mã `S` |
 | 2.4 | 2026-11-10 | Thuan | Quy tắc khả thi mới (FDVC-S01 §V): chỉ ngưng khi vi phạm pháp luật; thêm MOV, SWOT, thu hồi vốn; `brd-analyst` 1.2.0 |
+| 2.5 | 2026-11-10 | Thuan | Cập nhật đường dẫn `sdlc/01-plan/`; thêm FDVC-S02 mẫu Project Charter (đổi tiêu đề từ SPEC) và FDVC-S02-EX ví dụ đã điền |
