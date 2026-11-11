@@ -3,7 +3,7 @@ title: Skill Catalog
 doc_id: FDVC-K01
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 2.1
+version: 2.2
 created: 2026-11-05
 updated: 2026-11-11
 status: Released — cột "How to Get" chờ điền
@@ -38,6 +38,56 @@ requirements     (CHARTER, BRD, (SPEC,       vibecode theo UC    publish-to-git
 (PROPOSAL)       TRACEABILITY)  BACKLOG)     publish-to-git      deploy-coolify
                                              minio-storage-integration (nếu có tệp)
 ```
+
+### 1.1 Skill Interaction — đầu vào, đầu ra
+
+Các skill nối với nhau qua **file trong `docs/` của dự án**: đầu ra của skill trước là đầu vào của skill sau, và mỗi chỗ chuyển có một gate do người chốt. Skill nào cũng dừng và hỏi lại nếu đầu vào chưa qua gate (ví dụ `generate-docs` gặp PROPOSAL còn Draft).
+
+```mermaid
+flowchart LR
+  classDef skill fill:#F1EFE8,stroke:#5F5E5A,color:#444441
+  classDef doc fill:#FAEEDA,stroke:#854F0B,color:#633806
+  classDef gate fill:#E1F5EE,stroke:#0F6E56,color:#085041
+  classDef input fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+
+  RAW["Yêu cầu thô / phỏng vấn<br/>phiếu FDVC-T08, Excel, biểu mẫu"]:::input
+  HR["handle-requirements"]:::skill
+  PRO[/"PROPOSAL.md"/]:::doc
+  G1{"TS thẩm định<br/>→ Verified"}:::gate
+  GD["generate-docs"]:::skill
+  AGR[/"PROJECT_CHARTER.md<br/>BRD.md<br/>TRACEABILITY.md"/]:::doc
+  G2{"Phê duyệt<br/>→ Approved, Baseline"}:::gate
+  DD["design-docs"]:::skill
+  DES[/"SPEC · DESIGN · BACKLOG<br/>DECISIONS · GUIDE · AGENT<br/>+ RTM: Design, Task"/]:::doc
+  G3{"TS rà kỹ thuật"}:::gate
+  IP["init-project"]:::skill
+  APP[/"Nền tảng code<br/>STYLE.md · CLAUDE.md"/]:::doc
+  VC["vibecode theo UC<br/>(AGENT.md §7.1)"]:::skill
+  UPD[/"Code · BACKLOG · CHANGELOG<br/>+ RTM: Code, Test, Status"/]:::doc
+  PG["publish-to-git"]:::skill
+  PRC["pre-release-check"]:::skill
+  DC["deploy-coolify"]:::skill
+  REL[/"releases/ · Production<br/>AS-BUILT"/]:::doc
+
+  RAW --> HR --> PRO --> G1 --> GD --> AGR --> G2 --> DD --> DES --> G3 --> IP --> APP --> VC --> UPD
+  UPD --> PG
+  UPD --> PRC --> DC --> REL
+  VC -. "thay đổi lớn: REQ mới, PROPOSAL v1.x" .-> HR
+  GD -. "chế độ cập nhật: BRD v1.x" .-> DD
+```
+
+| Skill | Ai chạy | Cần có trước (input) | Sinh ra / cập nhật (output) | Gate trước bước sau | Câu gọi mẫu |
+|---|---|---|---|---|---|
+| `handle-requirements` | User (Supporter cài) hoặc Supporter | Ý tưởng, yêu cầu thô (tin nhắn, email, ghi chú họp), phiếu FDVC-T08, file đang dùng | `docs/PROPOSAL.md` Draft; chế độ bổ sung: PROPOSAL v1.x | Supporter thẩm định → Verified | *"Dùng skill handle-requirements, phân tích giúp mình yêu cầu này: …"* |
+| `generate-docs` | Supporter | `PROPOSAL.md` Verified (bổ sung: PROPOSAL mới + Charter, BRD, TRACEABILITY hiện có) | `PROJECT_CHARTER.md`, `BRD.md`, `TRACEABILITY.md`; danh sách cần duyệt | Sponsor, user, Supporter phê duyệt → Approved, Baseline | *"Proposal đã thẩm định, dùng skill generate-docs lập Charter và BRD."* |
+| `design-docs` | Supporter | `BRD.md` Baseline, `PROJECT_CHARTER.md`, `TRACEABILITY.md` | SPEC, DESIGN, BACKLOG theo use case, DECISIONS (M, L), GUIDE, AGENT; cột Design, Task của RTM | Supporter rà kỹ thuật, user xác nhận SPEC | *"BRD duyệt rồi, dùng skill design-docs sinh tài liệu thiết kế."* |
+| `init-project` | User hoặc Supporter | SPEC, DESIGN, BACKLOG | Nền tảng code, `STYLE.md`, `CLAUDE.md`; task M0 trong BACKLOG `done` | `pnpm build` đạt, đăng nhập được từng role | *"Dùng skill init-project dựng nền tảng dự án theo docs/."* |
+| Vibecode (theo `AGENT.md`) | User | BACKLOG, SPEC (UC, FR, AC) | Code, test theo AC; BACKLOG, CHANGELOG, cột Code, Test, Status của RTM | Mọi AC của FR P0 trong release đạt | *"Làm UC-001"*, *"Tới đâu rồi?"*, *"Tiếp tục"* |
+| `publish-to-git` | User | Thay đổi đã thử đạt | Commit, push; tag `vX.Y` khi phát hành | — | *"Lưu mốc chức năng gửi đơn."* |
+| `pre-release-check` | User hoặc Supporter | Repo, tag dự kiến | `docs/releases/PRE-RELEASE-*.md` | Không còn lỗi mức Cao; UAT đạt | *"Dùng skill pre-release-check kiểm tra trước khi phát hành."* |
+| `deploy-coolify` | User nội bộ, Supporter | Báo cáo pre-release đạt, tag `vX.Y` | Production, `docs/releases/DEPLOYMENT.md` | Supporter rà Production | *"Dùng skill deploy-coolify đưa bản v1.0 lên Production."* |
+
+**Khi user muốn thêm yêu cầu giữa chừng:** thay đổi Nhỏ, Vừa làm thẳng trong phiên vibecode. Thay đổi Lớn đi lại vòng nét đứt: `handle-requirements` (chế độ bổ sung, REQ mới, phân tích tác động trên `TRACEABILITY.md`) → Supporter thẩm định → `generate-docs` (chế độ cập nhật, BRD v1.x) → `design-docs` (cập nhật SPEC, BACKLOG) → vibecode tiếp.
 
 > Tổ chức cũng có một skill tên `deploy-coolify` (hiện trong Claude là `anthropic-skills:deploy-coolify`), viết cho dự án `init-web` (Drizzle, `npm run db:migrate`) và không kiểm tra cổng `pre-release-check`. Dự án vibecode dùng bản trong bộ tài liệu này; khi cài cả hai, gọi rõ *"skill deploy-coolify của Fado Vibecode"* hoặc gỡ bản tổ chức khỏi máy user.
 >
@@ -93,3 +143,4 @@ Skill cũng tự kích hoạt khi user mô tả đúng nhu cầu. **`init-projec
 | 1.9 | 2026-11-10 | Thuan | `brd-analyst` 1.2.0 theo FDVC-S01 §V: Gate pháp lý là lý do duy nhất để ngưng; BRD mục 7.0 ghi MOV, SWOT, mức hữu dụng, thu hồi vốn (không tự đặt đơn giá); thêm eval `illegal-purpose-hard-stop`, `lawful-project-noncompliant-feature`; đóng gói lại `dist/` |
 | 2.0 | 2026-11-11 | Thuan | `brd-analyst` 1.3.0: BRD theo chuẩn 7 phần FDVC-S03 (AS-IS, TO-BE, Gap Analysis; Use Case có luồng thay thế và ngoại lệ kèm trạng thái dữ liệu; Business Rules có Condition / Expected Behavior / Exception; NFR 7 nhóm; Acceptance Criteria Given – When – Then; ma trận truy vết), ID `FR-xxx`, `UC-xxx`, `BR-xxx`, `AC-xxx`; thêm grader cho eval `small-leave-request`. `brd-to-docs` 1.1.0: mapping theo số mục mới, giữ ID `AC-xxx` sang SPEC §6 và DESIGN §12, vẫn nhận BRD bản cũ (mapping §5); template dự án đổi ví dụ ID. `init-project` 1.1.1 trỏ số mục BRD mới; đóng gói lại `dist/` |
 | 2.1 | 2026-11-11 | Thuan | `handle-requirements` 2.0.0 (thay `brd-analyst`, sinh PROPOSAL), `generate-docs` 1.0.0 (mới: Charter, BRD, TRACEABILITY), `design-docs` 2.0.0 (thay `brd-to-docs`, BACKLOG theo use case), `init-project` 1.2.0 (chỉ dựng nền); sơ đồ workflow 5 chặng; đóng gói lại `dist/`, bỏ gói `brd-analyst`, `brd-to-docs` |
+| 2.2 | 2026-11-11 | Thuan | Thêm §1.1 Skill Interaction: sơ đồ Mermaid các skill nối nhau qua file trong `docs/`, bảng đầu vào, đầu ra, gate, câu gọi mẫu; vòng bổ sung yêu cầu |

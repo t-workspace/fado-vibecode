@@ -3,7 +3,7 @@ title: Hướng dẫn Vibecoding
 doc_id: FDVC-G01
 audience: User vibecode — người làm nghiệp vụ, không cần biết lập trình
 author: Thuan
-version: 1.6
+version: 1.7
 created: 2026-11-05
 updated: 2026-11-11
 status: Ban hành
@@ -120,6 +120,67 @@ Ngoài trường hợp đó, không có dự án nào "không làm được". C�
 | 4 | Chọn màu, xem khung trang đầu tiên | AI (skill `init-project`) | Khung trang chạy trên máy, đăng nhập được | 30–60 phút |
 | 5 | Giao từng chức năng, thử, phản hồi | AI | Các chức năng đạt nghiệm thu | Vài giờ đến vài ngày |
 | 6 | Kiểm tra, phát hành, theo dõi | AI, hỗ trợ kỹ thuật | Sản phẩm chạy trên tên miền thật | Dưới 1 giờ |
+
+### Sơ đồ hoạt động
+
+```mermaid
+flowchart TD
+  classDef you fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+  classDef ts fill:#E1F5EE,stroke:#0F6E56,color:#085041
+  classDef ai fill:#F1EFE8,stroke:#5F5E5A,color:#444441
+  classDef doc fill:#FAEEDA,stroke:#854F0B,color:#633806
+
+  IN["Bạn có: một ý tưởng<br/>hoặc yêu cầu thô (tin nhắn, email,<br/>phiếu đề xuất, file Excel đang dùng)"]:::you
+  S1["① handle-requirements<br/>AI hỏi 2–4 câu mỗi lượt,<br/>hoặc đọc yêu cầu thô rồi hỏi phần thiếu"]:::ai
+  P[/"docs/PROPOSAL.md<br/>bản đề xuất"/]:::doc
+  G1{"Hỗ trợ kỹ thuật<br/>thẩm định"}:::ts
+  S2["② generate-docs<br/>hỗ trợ kỹ thuật chạy"]:::ai
+  D2[/"PROJECT_CHARTER.md · BRD.md<br/>TRACEABILITY.md"/]:::doc
+  G2{"Bạn đọc, các bên ký"}:::you
+  S3["③ design-docs<br/>hỗ trợ kỹ thuật chạy, rà phần kỹ thuật"]:::ai
+  D3[/"SPEC · DESIGN · BACKLOG<br/>chia theo từng chức năng"/]:::doc
+  S4["④ init-project<br/>khung trang, đăng nhập, menu"]:::ai
+  S5["⑤ Làm từng chức năng<br/>'Làm chức năng gửi đơn' · 'Tới đâu rồi?' · 'Tiếp tục'"]:::you
+  CH{"Muốn thêm<br/>yêu cầu?"}:::you
+  S6["⑥ pre-release-check → deploy-coolify<br/>chạy trên tên miền thật"]:::ai
+
+  IN --> S1 --> P --> G1
+  G1 -- "Cần sửa" --> S1
+  G1 -- "Đạt" --> S2 --> D2 --> G2
+  G2 -- "Chưa đúng" --> S2
+  G2 -- "Đã ký" --> S3 --> D3 --> S4 --> S5
+  S5 --> CH
+  CH -- "Nhỏ / vừa: làm luôn" --> S5
+  CH -- "Lớn: bổ sung đề xuất" --> S1
+  S5 -- "Đủ chức năng" --> S6
+  S6 -- "Góp ý từ người dùng" --> CH
+```
+
+Màu tím là việc của bạn, xanh là việc của hỗ trợ kỹ thuật, xám là AI làm bằng skill, vàng là tài liệu sinh ra trong thư mục `docs/` của dự án.
+
+### Bắt đầu từ đâu: bạn đưa gì cho AI
+
+Bước đầu tiên luôn là **skill `handle-requirements`**, mở trong thư mục dự án (FDVC-G02). Không cần chuẩn bị tài liệu đẹp: đưa những gì đang có.
+
+| Bạn đang có | Đưa cho AI thế nào | Câu mở đầu mẫu |
+|---|---|---|
+| Chỉ một ý tưởng | Không cần gì thêm, AI sẽ hỏi | *"Dùng skill handle-requirements. Mình muốn làm một trang để nhân viên đăng ký nghỉ phép."* |
+| Yêu cầu thô: tin nhắn Zalo, email, ghi chú họp | Dán nguyên văn, không cần sửa câu chữ | *"Dùng skill handle-requirements, phân tích giúp mình yêu cầu này: …"* |
+| Phiếu đề xuất nhu cầu (FDVC-T08) đã điền | Đính kèm file | *"Dùng skill handle-requirements, lập đề xuất từ phiếu này."* |
+| File đang dùng: Excel, biểu mẫu, ảnh chụp màn hình | Đính kèm, **che** số điện thoại, CCCD, lương, tên khách | Kèm một trong các câu trên |
+
+**Ví dụ một yêu cầu thô** (trưởng phòng dán nguyên tin nhắn đã gửi trong nhóm):
+
+> Phòng mình 12 người, giờ ai nghỉ thì nhắn Zalo cho mình, mình ok rồi ghi vô Excel, cuối tháng gửi HR. Tháng nào cũng sót vài đơn, có đứa hỏi còn mấy ngày phép mình phải dò lại file. Muốn có trang để tụi nó tự gửi đơn, mình bấm duyệt, ai cũng tự xem được còn bao nhiêu ngày. Đăng nhập bằng tài khoản công ty là được.
+
+AI sẽ không lập tài liệu ngay mà tóm lại những gì đã hiểu và hỏi phần còn thiếu, ví dụ:
+
+> Mình hiểu có **2 vấn đề**: đơn qua Zalo bị sót khi tổng hợp cho HR (PP-01), và số ngày phép còn lại phải dò tay (PP-02); cùng **4 yêu cầu**: nhân viên gửi đơn (REQ-01), trưởng phòng duyệt (REQ-02), mỗi người xem ngày phép còn lại (REQ-03), đăng nhập bằng tài khoản công ty (REQ-04). Cho mình hỏi thêm:
+> 1. Mỗi tháng bạn mất khoảng bao nhiêu giờ để đối chiếu, và sai mấy lần? (để đo hiệu quả sau này)
+> 2. Mỗi người có bao nhiêu ngày phép một năm? Có loại nghỉ nào khác ngoài phép năm không, ví dụ nghỉ không lương?
+> 3. Từ chối đơn có cần ghi lý do không? Mình đề xuất là có, để nhân viên biết vì sao.
+
+Trả lời xong, AI ghi `docs/PROPOSAL.md` và nhắc bạn gửi hỗ trợ kỹ thuật thẩm định. Từ bước 2 trở đi, mỗi bước bắt đầu từ tài liệu của bước trước, nên bạn không phải kể lại từ đầu.
 
 ### Bước 1. Nêu nhu cầu và nhận bản đề xuất
 
@@ -438,3 +499,4 @@ Mức độ ảnh hưởng: [một người / nhiều người / ngưng hoạt �
 | 1.4 | 2026-11-09 | Thuan | Mục 3: đánh giá theo % phần tự làm được thay cho "nên / không nên làm", bỏ mức "Không thực hiện"; dự án lớn hoặc có người ngoài công ty vẫn lập BRD đầy đủ |
 | 1.5 | 2026-11-10 | Thuan | Mục 3: trường hợp dừng duy nhất là việc trái pháp luật; gợi ý chuẩn bị số liệu (giờ công, sai sót, mục tiêu) để AI đánh giá giá trị công cụ |
 | 1.6 | 2026-11-11 | Thuan | Mục 4 theo quy trình mới: nêu nhu cầu bằng lời hoặc gửi yêu cầu có sẵn → bản đề xuất (`handle-requirements`, hỗ trợ kỹ thuật thẩm định) → ký Charter và BRD (`generate-docs`) → thiết kế (`design-docs`, hỗ trợ kỹ thuật đọc phần kỹ thuật) → dựng nền (`init-project`) → làm từng chức năng bằng câu nói tự nhiên → phát hành |
+| 1.7 | 2026-11-11 | Thuan | Mục 4 thêm sơ đồ hoạt động (Mermaid) của sáu bước và vòng bổ sung yêu cầu; bảng "Bắt đầu từ đâu" theo loại đầu vào (ý tưởng, yêu cầu thô, phiếu FDVC-T08, file đang dùng); ví dụ một yêu cầu thô và cách AI phản hồi |
