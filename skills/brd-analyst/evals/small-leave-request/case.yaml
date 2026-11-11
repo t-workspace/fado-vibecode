@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: small-leave-request
-expected_outcome: |
-  BRD quy mô S được ghi ra file docs/BRD.md, status Draft, đủ các mục bắt buộc của quy mô nhỏ, theo cấu trúc 7 phần FDVC-S03, chức năng có ID FR-xxx, Business Rules có điều kiện và hành vi mong đợi, acceptance criteria Given – When – Then có ID AC-xxx và ma trận truy vết, thông tin user chưa nói được gắn nhãn thay vì bịa, có % khả năng làm được (Xanh).

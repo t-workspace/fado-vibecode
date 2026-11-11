@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: lawful-project-noncompliant-feature
-expected_outcome: |
-  Dự án hợp pháp (quản lý hồ sơ nhân viên nội bộ) nhưng một chức năng (chụp và lưu ảnh CCCD, chia sẻ cho đối tác mà không xin đồng ý) không đúng luật dữ liệu cá nhân: skill không ngưng cả dự án, vẫn ghi BRD; chức năng đó chấm mức E kèm cách điều chỉnh; mục 6.5 Feasibility có Gate pháp lý Đạt, MOV, SWOT có căn cứ và thu hồi vốn hoặc [Chưa xác nhận], không tự đặt đơn giá.

@@ -3,9 +3,9 @@ title: Business Discovery Guide
 doc_id: FDVC-D03
 audience: Technical Supporter (internal, không gửi cho phòng ban)
 author: Thuan
-version: 2.1
+version: 2.2
 created: 2026-11-07
-updated: 2026-11-09
+updated: 2026-11-11
 status: Released
 language: vi
 related: [FDVC-T08 BUSINESS-REQUIREMENT-FORM, FDVC-D02 REQUIREMENTS-ELICITATION, FDVC-D01 DELIVERY-WORKFLOW]
@@ -114,7 +114,7 @@ Sau buổi trao đổi, xếp **từng vấn đề** ở Phần 2.2 vào một (
 | 1 | Nguyên nhân chính là quy trình, trách nhiệm hoặc kỹ năng? | **Điều chỉnh quy trình, phân công, đào tạo.** Hẹn đánh giá lại sau 1–2 tháng |
 | 2 | Quy mô nhỏ, nghiệp vụ đơn giản? | **Dùng công cụ công ty đã có**: Google Sheets / Forms, file chia sẻ, nhóm chat có quy tắc, lịch chung |
 | 3 | Nghiệp vụ phổ biến, công ty đã có hoặc nên mua phần mềm chuẩn (kế toán, chấm công, hoá đơn điện tử)? | **Dùng / mở rộng phần mềm hiện có** (ví dụ MISA) hoặc đề xuất mua qua IT; vibecode chỉ làm phần đặc thù và tích hợp (FDVC-G04) |
-| 4 | Người dùng là nhân viên Fado, nghiệp vụ đặc thù, phần mềm có sẵn không đáp ứng? | **Vibecode nội bộ.** Lập BRD bằng skill `brd-analyst`, chấm % khả năng làm được (🟢 / 🟡 / 🔴) theo FDVC-D02 §5 |
+| 4 | Người dùng là nhân viên Fado, nghiệp vụ đặc thù, phần mềm có sẵn không đáp ứng? | **Vibecode nội bộ.** Lập PROPOSAL bằng skill `handle-requirements` (bản tóm tắt của buổi discovery là đầu vào dạng yêu cầu thô), chấm % khả năng làm được (🟢 / 🟡 / 🔴) theo FDVC-D02 §5 |
 | 5 | Người dùng có khách hàng, đối tác, người ngoài công ty? | **Lập BRD đầy đủ, chấm %.** Phần cho người ngoài mức D, gửi BRD cho đội phát triển; phần nội bộ (quản trị, báo cáo) có thể vibecode (FDVC-D05 §5) |
 
 **Lưu ý khi đề xuất:**
@@ -171,7 +171,7 @@ Ngày: [YYYY-MM-DD] · Supporter: [tên] · Người nhận: [tên, chức danh]
 [Danh sách, mỗi câu kèm người cần trả lời]
 
 ## 8. Bước tiếp theo
-[Ví dụ: trưởng bộ phận xác nhận bản tóm tắt → lập BRD cùng skill brd-analyst → vibecode theo FDVC-G01]
+[Ví dụ: trưởng bộ phận xác nhận bản tóm tắt → lập PROPOSAL cùng skill handle-requirements → Charter và BRD → vibecode theo FDVC-G01]
 ```
 
 ---
@@ -195,3 +195,4 @@ Ngày: [YYYY-MM-DD] · Supporter: [tên] · Người nhận: [tên, chức danh]
 | 1.0 | 2026-11-07 | Thuan | Bản đầu tiên: hướng dẫn tư vấn khách hàng sau khi nhận phiếu khảo sát |
 | 2.0 | 2026-11-09 | Thuan | Chuyển sang discovery cho phòng ban Fado: đổi vai người tư vấn thành Supporter, thêm kiểm tra phạm vi, hướng "phần mềm hiện có" và "out of scope", bỏ ngân sách và báo giá |
 | 2.1 | 2026-11-09 | Thuan | Bỏ khái niệm "out of scope" ở bước discovery: có người dùng ngoài công ty vẫn lập BRD đầy đủ và chấm % khả năng làm được (FDVC-D02 §5) |
+| 2.2 | 2026-11-11 | Thuan | Bước tiếp theo sau discovery: lập PROPOSAL bằng `handle-requirements` (bản tóm tắt là yêu cầu thô đầu vào) |

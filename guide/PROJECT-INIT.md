@@ -3,9 +3,9 @@ title: Project Initialization — Next.js, shadcn/ui, Prisma, Supabase
 doc_id: FDVC-G03
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.0
+version: 1.1
 created: 2026-11-09
-updated: 2026-11-09
+updated: 2026-11-11
 status: Draft
 language: vi
 verified-with: "create-next-app 16.4.5, shadcn latest (style base-nova), prisma 7.10.1, pnpm 10.22, Node 24 — 2026-11-09"
@@ -316,7 +316,7 @@ Tạo `CLAUDE.md` ở gốc dự án:
 - Mọi thay đổi cấu trúc dữ liệu đi qua Prisma migration.
 ```
 
-Dòng `@AGENTS.md` giúp AI đọc luôn quy tắc Next.js tự sinh. Chưa có bộ hồ sơ `docs/` đầy đủ: dùng skill `brd-to-docs` để sinh từ BRD.
+Dòng `@AGENTS.md` giúp AI đọc luôn quy tắc Next.js tự sinh. Chưa có bộ hồ sơ `docs/` đầy đủ: nhờ hỗ trợ kỹ thuật dùng skill `design-docs` để sinh từ BRD đã ký.
 
 ---
 
@@ -382,3 +382,4 @@ git commit -m "chore: init nextjs, shadcn, prisma"
 | Phiên bản | Ngày | Tác giả | Thay đổi |
 |---|---|---|---|
 | 1.0 | 2026-11-09 | Thuan | Bản đầu tiên, các lệnh đã chạy thử với create-next-app 16.4.5, prisma 7.10.1 |
+| 1.1 | 2026-11-11 | Thuan | Trỏ sang skill `design-docs` (thay `brd-to-docs`) |

@@ -3,9 +3,9 @@ title: Prompt Library
 doc_id: FDVC-R01
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.5
+version: 1.6
 created: 2026-11-05
-updated: 2026-11-09
+updated: 2026-11-11
 status: Released
 language: vi
 related: [FDVC-G01 HUONG-DAN-VIBECODING]
@@ -240,7 +240,7 @@ Không cần trang duyệt người dùng. Ở môi trường làm thử, email 
 
 ```markdown
 Sản phẩm này có người dùng ngoài công ty: [khách hàng / đối tác / ứng viên…].
-Chưa viết code. Dùng skill brd-analyst lập BRD đầy đủ cho toàn bộ nhu cầu để tôi gửi Technical Supporter:
+Chưa viết code. Dùng skill handle-requirements lập đề xuất (PROPOSAL) đầy đủ cho toàn bộ nhu cầu để tôi gửi Technical Supporter:
 ai dùng, làm gì, dữ liệu nào được thu thập. Chấm % khả năng làm được bằng vibecode cho từng phần,
 tách phần nội bộ tôi tự làm được và phần đội phát triển cần làm chính, đề xuất cách nâng % nếu có,
 và ghi các câu hỏi cần đội phát triển quyết định (đăng nhập cho người ngoài, tách dữ liệu giữa các tổ chức,
@@ -265,3 +265,4 @@ Ai được xem, ai được xoá file: [mô tả].
 | 1.3 | 2026-11-09 | Thuan | P-10: ưu tiên skill `pre-release-check` |
 | 1.4 | 2026-11-09 | Thuan | P-11: thêm mẫu triển khai lại bản đã chạy (`deploy-coolify` 1.0.0) |
 | 1.5 | 2026-11-09 | Thuan | P-15: lập BRD đầy đủ bằng `brd-analyst`, chấm % khả năng làm được từng phần thay cho tóm tắt một trang |
+| 1.6 | 2026-11-11 | Thuan | P-15 dùng `handle-requirements` lập PROPOSAL |

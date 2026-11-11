@@ -1,162 +1,156 @@
 ---
 title: Project Charter — Tôn chỉ dự án (mẫu)
-doc_id: FDVC-S02
-audience: Product Manager, Business Analyst, Tech Lead, Sponsor, Technical Supporter
+doc_id: FDVC-S03
+audience: Sponsor, Trưởng dự án, Product Owner, Technical Supporter, Business Analyst
 author: Thuan
-version: 1.0
+version: 2.0
 created: 2026-11-10
-updated: 2026-11-10
+updated: 2026-11-11
 status: Released
 language: vi
-related: [FDVC-S01 Requirements Engineering, FDVC-S03 BRD, FDVC-S02-EX Project Charter Example, FDVC-D01 Delivery Workflow, FDVC-D02 Requirements Elicitation]
+related: [FDVC-S01 Requirements Engineering, FDVC-S02 Proposal, FDVC-S04 BRD, FDVC-S05 Traceability, FDVC-S03-EX Project Charter Example, FDVC-D01 Delivery Workflow]
 ---
 
 <!--
 CÁCH DÙNG MẪU NÀY
 
-Vị trí: giai đoạn tiền dự án (pre-project), bước 3 Commitment của FDVC-S01 §IV.
-Tiền dự án là tập hợp có hệ thống các việc cần làm để khẳng định những yêu cầu sẽ
-được cam kết thực hiện giữa các bên. Ba đầu ra của giai đoạn này:
-  1. Project Charter (file này): dự án tồn tại để làm gì, phạm vi, ai có quyền quyết định.
-  2. Contract (CONTRACT.md): vai trò, trách nhiệm và tiêu chí nghiệm thu có giá trị ràng buộc.
-  3. Baseline Project Plan (BPP): kế hoạch nền về công việc, người làm, thời gian, chi phí;
-     §6 của charter là bản tóm tắt BPP.
+Project Charter (tôn chỉ dự án) xác định một cách cơ bản trách nhiệm và quyền hạn của dự án và các
+bên liên quan. Charter do các key-person cùng lập, làm tiên đề cho mọi hành động phối hợp: mọi vấn
+đề và giải pháp cụ thể về sau đều bắt nguồn từ đây. Charter thể hiện mối quan hệ giữa vấn đề → mục
+tiêu → giải pháp → lợi ích → nguồn lực của dự án.
 
-Đầu vào: BRD (BRD.md, FDVC-S03: mục tiêu ở §1.3, phạm vi ở §1.5, FR ở §2.3.1, NFR ở Phần 4,
-Acceptance Criteria ở Phần 5) và Feasibility Summary (FDVC-S01 §V.6, BRD §6.5).
-Ví dụ đã điền đầy đủ: examples/PROJECT_CHARTER_EXAMPLE.md (FDVC-S02-EX).
+Vị trí: chặng 2 Agreement (FDVC-S01 §IV.1), sinh cùng BRD bằng skill generate-docs từ PROPOSAL.md
+đã Verified (FDVC-S02). Charter giữ mức tổng quát; chi tiết yêu cầu nằm ở BRD, chi tiết kế hoạch
+nằm ở BACKLOG. Charter tóm tắt kế hoạch cơ sở (Baseline Project Plan, BPP) ở §6 và §8.
 
 Quy tắc điền:
-- Copy file này vào docs/ của dự án, đổi tên dự án ở tiêu đề, xoá khối hướng dẫn này.
-- Thay mọi [điền: ...]. Thông tin tự suy ra gắn [Giả định]; còn thiếu ghi [Chưa xác nhận].
-- Con số (MOV, ngân sách, lợi ích) phải đến từ stakeholder hoặc dữ liệu thật, không tự đặt.
-- Charter chỉ có hiệu lực khi §11 có đủ chữ ký của Sponsor và Trưởng dự án.
+- Copy vào docs/PROJECT_CHARTER.md của dự án, xoá khối hướng dẫn này.
+- Thay mọi [điền: ...]. Tự suy ra gắn [Giả định]; còn thiếu ghi [Chưa xác nhận].
+- Dùng lại đúng ID của PROPOSAL: PP-xx (vấn đề), BO-xx (mục tiêu), REQ-xx (yêu cầu).
+- Con số (MOV, chi phí, lợi ích) phải đến từ stakeholder hoặc dữ liệu thật, không tự đặt.
+- Dự án nhỏ: mỗi mục 1–3 dòng, cả charter khoảng 1–2 trang. Dự án lớn: đủ bảng, theo từng phase.
+- Charter có hiệu lực khi phần Phê duyệt có đủ chữ ký Sponsor và Trưởng dự án. Thay đổi về sau đi
+  qua cách thay đổi yêu cầu ở PROPOSAL §3.3 và tăng phiên bản charter.
 -->
 
 # PROJECT CHARTER: [điền: Tên dự án]
 
-> Phiên bản: 1.0 | Ngày: DD/MM/YYYY | Tác giả: [điền] | Trạng thái: Draft / Đã duyệt
+> Phiên bản: 1.0 | Ngày: DD/MM/YYYY | Trưởng dự án: [điền] | Trạng thái: Draft / Approved | Nguồn: PROPOSAL v[điền], BRD v[điền]
 
-## 1. Bối cảnh và hiện trạng
+## 1. Vấn đề, hậu quả và cơ hội khắc phục của tổ chức thụ hưởng
 
-- **1.1 Tổng quan tổ chức / hệ thống hiện tại:** [điền: bộ phận nào, quy trình đang chạy ra sao, công cụ đang dùng]
-- **1.2 Các vấn đề đang gặp phải:** [điền: vấn đề cụ thể, kèm số liệu nếu có]
-- **1.3 Hậu quả nếu không giải quyết:** [điền: tốn giờ công, sai sót, mất doanh thu, rủi ro tuân thủ…]
-- **1.4 Cơ hội cải tiến:** [điền: thay đổi nào sẽ giải quyết vấn đề]
+- **Tổ chức thụ hưởng:** [điền: bộ phận, số người, quy trình và công cụ hiện tại — một câu]
+
+| ID | Vấn đề | Hậu quả (định lượng) | Cơ hội khắc phục |
+|---|---|---|---|
+| PP-01 | [điền] | [điền: 24 giờ công mỗi tháng; 8 lỗi mỗi tháng] | [điền: số hoá quy trình, tự tổng hợp] |
 
 ## 2. Mục tiêu của dự án
 
-- **2.1 Mục tiêu tổng quát:** [điền: một câu nêu giá trị dự án mang lại cho tổ chức]
-- **2.2 Mục tiêu cụ thể (SMART, có chỉ số đo lường — MOV, xem FDVC-S01 §V.2):**
+<!-- Hướng dẫn: mỗi mục tiêu SMART, đo bằng MOV (Measurable Organizational Value) và chỉ ra vấn đề nó
+giải quyết. Đây cũng là tiêu chí thành công của dự án. -->
 
-| # | Chỉ số (MOV) | Hiện tại | Mục tiêu | Thời điểm đo | Nguồn số liệu |
+| ID | Mục tiêu | MOV: hiện tại → mục tiêu | Thời điểm đo | Nguồn số liệu | Giải quyết |
 |---|---|---|---|---|---|
-| M1 | [điền] | [điền] | [điền] | [điền] | [điền] |
+| BO-01 | [điền] | [điền] | [điền] | [điền] | PP-01 |
 
-- **2.3 Phạm vi:**
+## 3. Yêu cầu đối với sản phẩm của dự án
 
 | Trong phạm vi (in scope) | Ngoài phạm vi (out of scope) |
 |---|---|
-| [điền] | [điền] |
+| [điền: REQ-01, REQ-02 — mô tả ngắn] | [điền] |
 
-## 3. Yêu cầu đối với dự án
+- **Yêu cầu chức năng chính:** [điền: các nhóm chức năng, mỗi nhóm một dòng kèm REQ-xx; chi tiết ở BRD §2.3]
+- **Yêu cầu chất lượng:** [điền: thiết bị, số người dùng đồng thời, dữ liệu nhạy cảm, thời gian phản hồi — viết đo được; chi tiết ở BRD Phần 4]
+- **Ràng buộc:** [điền: công nghệ và hạ tầng chuẩn công ty, pháp lý, thời hạn, ngân sách]
 
-Charter chỉ nêu yêu cầu ở mức tổng quát; chi tiết nằm trong BRD và SPEC.
+## 4. Phương pháp giải quyết yêu cầu
 
-- **3.1 Yêu cầu chức năng (FR):** [điền: các nhóm chức năng chính, mỗi nhóm một dòng]
-- **3.2 Yêu cầu phi chức năng (NFR):** [điền: hiệu năng, bảo mật, khả dụng, thiết bị sử dụng… viết đo được]
-- **3.3 Ràng buộc:** [điền: công nghệ, pháp lý, thời gian, ngân sách]
+- **Giải pháp:** [điền: sản phẩm là gì, ai dùng ở đâu, tích hợp với gì — 2–3 câu]
+- **Công nghệ:** theo chuẩn công ty (Next.js, PostgreSQL, Fado SSO, Coolify) [điền: điểm khác nếu có]
+- **Phương án đã cân nhắc:**
 
-## 4. Giải pháp của dự án
-
-- **4.1 Tổng quan giải pháp:** [điền]
-- **4.2 Kiến trúc / công nghệ đề xuất:** [điền]
-- **4.3 Các phương án đã cân nhắc và lý do chọn:**
-
-| Phương án | Ưu điểm | Nhược điểm | Kết luận |
-|---|---|---|---|
-| [điền] | [điền] | [điền] | Chọn / Loại |
-
-- **4.4 Phương pháp triển khai:** [điền: Agile / Waterfall / Iterative, độ dài vòng lặp, % làm được bằng vibecode nếu có]
-
-## 5. Giả định và phụ thuộc
-
-- **5.1 Giả định (assumptions):** [điền: điều được coi là đúng khi lập kế hoạch; sai thì kế hoạch phải xem lại]
-- **5.2 Phụ thuộc (dependencies):** [điền: hệ thống, người, quyết định hay dữ liệu bên ngoài mà dự án cần]
-
-## 6. Chuyển giao và mốc thời gian
-
-Tóm tắt Baseline Project Plan (BPP); BPP đầy đủ đính kèm hoặc dẫn link.
-
-- **6.1 Danh sách sản phẩm bàn giao (deliverables):**
-
-| # | Deliverable | Mô tả | Người nhận |
-|---|---|---|---|
-| D1 | [điền] | [điền] | [điền] |
-
-- **6.2 Các mốc quan trọng (milestones):**
-
-| Mốc | Nội dung | Ngày dự kiến | Gate / điều kiện qua mốc |
-|---|---|---|---|
-| [điền] | [điền] | DD/MM/YYYY | [điền] |
-
-- **6.3 Tiêu chí nghiệm thu (acceptance criteria):** [điền: điều kiện đo được để Sponsor ký nghiệm thu từng deliverable]
-
-## 7. Lợi ích và kinh phí
-
-- **7.1 Lợi ích:**
-  - Định lượng: [điền: giờ công, chi phí sai sót, doanh thu…]
-  - Định tính: [điền]
-- **7.2 Dự toán kinh phí:**
-
-| Hạng mục | Diễn giải | Chi phí (VNĐ) |
+| Yêu cầu | Phương án | Lý do chọn / loại |
 |---|---|---|
-| Nhân sự | [điền] | [điền] |
-| Hạ tầng | [điền] | [điền] |
-| Bản quyền / dịch vụ | [điền] | [điền] |
-| Dự phòng (10–20%) | [điền] | [điền] |
-| **Tổng** | | [điền] |
+| [REQ-03] | [A — xuất Excel định kỳ] | [Chọn: đủ cho Phase 1, không phụ thuộc API bên ngoài] |
+| [REQ-03] | [B — tích hợp tự động] | [Dời Phase 2: chờ tài liệu API] |
 
-- **7.3 Phân tích chi phí - lợi ích (ROI, thời gian thu hồi vốn — FDVC-S01 §V.4):** [điền: chi phí xây dựng, lợi ích ròng mỗi tháng, số tháng hoàn vốn, ROI năm đầu]
+- **Phương pháp triển khai:** [điền: phát triển lặp theo phase; mỗi chức năng làm theo use case và nghiệm thu theo acceptance criteria; NN% làm được bằng vibecode, phần còn lại do …]
+- **Đánh giá khả thi** (FDVC-S01 §V, chi tiết ở PROPOSAL §1.4):
 
-## 8. Nguồn cấp nguồn lực
-
-- **8.1 Đơn vị / người tài trợ (sponsor):** [điền]
-- **8.2 Ngân sách được duyệt:** [điền: số tiền, nguồn ngân sách, người duyệt]
-- **8.3 Nhân sự, hạ tầng, công cụ được cấp:** [điền]
-
-## 9. Vai trò và trách nhiệm của key-person
-
-| Vai trò | Họ tên | Trách nhiệm | Quyền hạn |
+| Khía cạnh | Phía tổ chức thụ hưởng | Phía dự án | Đánh giá |
 |---|---|---|---|
-| Sponsor | [điền] | [điền] | [điền] |
-| Trưởng dự án | [điền] | [điền] | [điền] |
-| Product Owner | [điền] | [điền] | [điền] |
-| Tech Lead | [điền] | [điền] | [điền] |
+| Kinh tế | [điền] | [điền] | [Đạt / Có điều kiện / Chưa đạt] |
+| Vận hành | [điền] | [điền] | |
+| Kỹ thuật | [điền] | [điền: NN% vibecode] | |
+| Kế hoạch | [điền] | [điền] | |
+| Chính trị – xã hội (gồm pháp lý) | [điền] | [điền] | |
+| **Kết luận** | | | **Triển khai được** — điều kiện: [điền] |
 
-## 10. Rủi ro và tiêu chí thành công
+## 5. Giả định và phụ thuộc của phương pháp
 
-- **10.1 Rủi ro chính:**
+<!-- Hướng dẫn: điều được coi là đúng khi chọn phương pháp, và điều dự án cần từ bên ngoài. Mỗi dòng
+ghi rủi ro nếu giả định sai hoặc phụ thuộc không đến đúng hạn, kèm biện pháp. Đây là danh mục rủi
+ro chính của dự án. -->
 
-| # | Rủi ro | Khả năng (C/TB/T) | Tác động (C/TB/T) | Biện pháp giảm thiểu | Người theo dõi |
+| ID | Giả định / phụ thuộc | Loại | Rủi ro nếu sai hoặc trễ | Biện pháp | Người theo dõi |
 |---|---|---|---|---|---|
-| R1 | [điền] | [điền] | [điền] | [điền] | [điền] |
+| A-01 | [điền] | Giả định | [điền] | [điền] | [điền] |
+| DP-01 | [điền: cấp SSO client bản thật trước ngày …] | Phụ thuộc | [điền] | [điền] | [điền] |
 
-- **10.2 Tiêu chí thành công:** [điền: dự án được coi là thành công khi nào, gắn với MOV ở §2.2]
+## 6. Các chuyển giao và mốc chuyển giao
 
-## 11. Phê duyệt
+| ID | Chuyển giao (deliverable) | Mô tả | Người nhận | Tiêu chí nghiệm thu |
+|---|---|---|---|---|
+| DL-01 | Bộ tài liệu thống nhất | PROJECT_CHARTER, BRD đã phê duyệt | Sponsor, Product Owner | Hai bên ký phê duyệt |
+| DL-02 | [điền: Phase 1 — các chức năng …] | [điền: FR-001…FR-005] | [điền] | [điền: mọi AC của FR P0 đạt; UAT đạt với từng vai trò] |
 
-| Họ tên | Chức vụ | Chữ ký | Ngày |
+| Mốc (milestone) | Chuyển giao | Ngày dự kiến | Điều kiện qua mốc |
+|---|---|---|---|
+| M1 Thống nhất | DL-01 | DD/MM/YYYY | Charter và BRD Approved |
+| M2 Thiết kế | SPEC, DESIGN, BACKLOG | DD/MM/YYYY | Technical Supporter xác nhận |
+| M3 Phát hành Phase 1 | DL-02 | DD/MM/YYYY | UAT đạt, không còn lỗi mức Cao |
+| M4 Đo kết quả | Báo cáo MOV | DD/MM/YYYY | Có số liệu BO-xx |
+
+## 7. Lợi ích từ các chuyển giao
+
+| Chuyển giao | Lợi ích | Định lượng | Mục tiêu | Ghi nhận khi |
+|---|---|---|---|---|
+| DL-02 | [điền: HR không còn nhập tay] | [điền: tiết kiệm 22 giờ công/tháng] | BO-01 | [điền: 2 tháng sau go-live] |
+
+- **Chi phí – lợi ích:** chi phí xây dựng [điền]; lợi ích ròng [điền]/tháng; thu hồi vốn [N tháng — Nhanh / Trung bình / Chậm] hoặc [Chưa xác nhận — thiếu đơn giá] (FDVC-S01 §V.5).
+
+## 8. Nguồn lực và nơi cấp nguồn lực
+
+| Nguồn lực | Chi tiết | Khối lượng / chi phí | Nơi cấp | Người duyệt |
+|---|---|---|---|---|
+| Nhân sự | [điền: Product Owner, người thử mỗi vai trò, Technical Supporter] | [điền: giờ/tuần] | [điền: bộ phận] | [điền] |
+| Hạ tầng | Coolify, PostgreSQL, RustFS, Fado SSO | [điền] | Hạ tầng công ty | [điền] |
+| Công cụ, dịch vụ | [điền: AI tool, bản quyền] | [điền] | [điền] | [điền] |
+| Ngân sách | [điền: gồm dự phòng 10–20%] | [điền] | [điền: nguồn ngân sách] | [điền] |
+
+## 9. Vai trò và trách nhiệm của stakeholders
+
+| Vai trò | Họ tên | Nhiệm vụ | Quyền hạn |
+|---|---|---|---|
+| Sponsor | [điền] | Cấp nguồn lực, gỡ vướng liên bộ phận | Phê duyệt charter, phạm vi, ngân sách; nghiệm thu cuối |
+| Trưởng dự án | [điền] | Xem bên dưới | Xem bên dưới |
+| Product Owner (người yêu cầu) | [điền] | Cung cấp nghiệp vụ, ưu tiên backlog, thử và nghiệm thu từng chức năng | Quyết định nghiệp vụ: làm gì, cho ai, quy tắc nào |
+| Technical Supporter | [điền] | Thẩm định PROPOSAL, rà thiết kế và bảo mật, hỗ trợ hạng mục khó | Quyết định kỹ thuật, bảo mật, dữ liệu thật, phát hành |
+| Người dùng chính | [điền: đại diện mỗi vai trò] | Tham gia thử, UAT, phản hồi | Xác nhận chức năng đúng nghiệp vụ |
+
+**Trưởng dự án — [điền: họ tên]:**
+- **Nhiệm vụ:** lập và giữ kế hoạch theo §6; điều phối các bên; theo dõi tiến độ, rủi ro (§5) và chất lượng; kiểm soát thay đổi yêu cầu theo PROPOSAL §3.3; báo cáo Sponsor tại mỗi mốc.
+- **Quyền hạn:** phân công công việc trong dự án; duyệt thay đổi loại Nhỏ và Vừa; đề xuất thay đổi phạm vi, mốc, nguồn lực lên Sponsor; tạm dừng một chuyển giao khi chưa đạt tiêu chí nghiệm thu.
+
+## Phê duyệt
+
+| Họ tên | Vai trò | Chữ ký | Ngày |
 |---|---|---|---|
 | [điền] | Sponsor | | |
 | [điền] | Trưởng dự án | | |
-
-## Phụ lục
-
-- **A. Thuật ngữ:** [điền]
-- **B. Tài liệu tham khảo:** [điền: BRD, Feasibility Summary, biên bản họp…]
-- **C. Lịch sử thay đổi:**
+| [điền] | Technical Supporter | | |
 
 | Phiên bản | Ngày | Người sửa | Nội dung |
 |---|---|---|---|
-| 1.0 | DD/MM/YYYY | [điền] | Bản đầu tiên |
+| 1.0 | DD/MM/YYYY | [điền] | Bản đầu tiên, sinh từ PROPOSAL v1.0 |

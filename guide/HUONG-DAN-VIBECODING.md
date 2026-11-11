@@ -3,9 +3,9 @@ title: Hướng dẫn Vibecoding
 doc_id: FDVC-G01
 audience: User vibecode — người làm nghiệp vụ, không cần biết lập trình
 author: Thuan
-version: 1.5
+version: 1.6
 created: 2026-11-05
-updated: 2026-11-10
+updated: 2026-11-11
 status: Ban hành
 language: vi
 related: [FDVC-R01 PROMPT-LIBRARY, FDVC-R02 GLOSSARY, FDVC-K01 Skill Catalog, FDVC-T00 Project Docs Template]
@@ -77,7 +77,7 @@ Nhiều quy trình trong doanh nghiệp đang chạy bằng Excel, email, nhóm 
 
 Chỉ có một trường hợp phải dừng: **công cụ dùng vào việc trái pháp luật**, ví dụ liên quan quân sự, bí mật nhà nước, lừa đảo, hoặc thu thập thông tin cá nhân của người khác khi họ không biết. AI sẽ dừng ngay từ đầu và mời bạn trao đổi với Technical Supporter.
 
-Ngoài trường hợp đó, không có dự án nào "không làm được". Câu hỏi đúng là: **bạn cùng AI tự làm được bao nhiêu phần trăm**, phần còn lại ai làm cùng. Dự án lớn đến đâu cũng được phân tích đầy đủ (lập BRD) trước, rồi mới chia giai đoạn và chia người làm. Bạn nên chuẩn bị sẵn vài con số để AI tính được công cụ đáng giá thế nào: hiện mất bao nhiêu giờ mỗi tuần, của mấy người, hay sai ở đâu, và muốn cải thiện tới mức nào.
+Ngoài trường hợp đó, không có dự án nào "không làm được". Câu hỏi đúng là: **bạn cùng AI tự làm được bao nhiêu phần trăm**, phần còn lại ai làm cùng. Dự án lớn đến đâu cũng được phân tích đầy đủ (lập bản đề xuất) trước, rồi mới chia giai đoạn và chia người làm. Bạn nên chuẩn bị sẵn vài con số để AI tính được công cụ đáng giá thế nào: hiện mất bao nhiêu giờ mỗi tuần, của mấy người, hay sai ở đâu, và muốn cải thiện tới mức nào.
 
 **Ước nhanh trước khi bắt đầu:** đối chiếu với bảng dưới. Yếu tố nào rơi vào cột nặng hơn thì phần đó tự làm được ít hơn.
 
@@ -90,7 +90,7 @@ Ngoài trường hợp đó, không có dự án nào "không làm được". C�
 | Tiền và độ chính xác | Không liên quan | Đối soát đơn giản | Thanh toán, kế toán, y tế |
 | Người dùng cùng lúc | Dưới 50 | 50 đến 500 | Trên 500 |
 
-**Con số chính thức** do AI (skill `brd-analyst`) hoặc hỗ trợ kỹ thuật tính khi lập BRD: chấm từng chức năng, cộng lại theo công sức, ra một con số % cho giai đoạn 1 và cho toàn bộ dự án.
+**Con số chính thức** do AI (skill `handle-requirements`) hoặc hỗ trợ kỹ thuật tính khi lập bản đề xuất: chấm từng chức năng, cộng lại theo công sức, ra một con số % cho giai đoạn 1 và cho toàn bộ dự án.
 
 | Khả năng tự làm | Màu | Cách làm |
 |---|---|---|
@@ -108,82 +108,101 @@ Ngoài trường hợp đó, không có dự án nào "không làm được". C�
 ## 4. Sáu bước từ ý tưởng đến sản phẩm
 
 ```
-① Định hình ý tưởng → ② Chốt yêu cầu → ③ Lập hồ sơ dự án → ④ Bản chạy thử → ⑤ Hoàn thiện → ⑥ Phát hành
+① Nêu nhu cầu → ② Thống nhất → ③ Thiết kế → ④ Dựng nền → ⑤ Làm từng chức năng → ⑥ Phát hành
+   (đề xuất)      (ký tài liệu)   (hỗ trợ kỹ thuật rà)   (khung trang)   (nói chuyện với AI)
 ```
 
-| Bước | Bạn làm | Kết quả đầu ra | Thời gian tham khảo |
-|---|---|---|---|
-| 1 | Viết mục tiêu, người dùng, quy trình hiện tại | Bản mô tả một trang | 15–30 phút |
-| 2 | Cùng AI hoặc hỗ trợ kỹ thuật chốt chức năng và phạm vi | `SPEC.md` đã duyệt | 30–60 phút |
-| 3 | Duyệt hồ sơ AI lập | Thư mục `docs/` | 15–30 phút |
-| 4 | Xem thử bản đầu tiên | Bản chạy thử trên máy (Local) | 15–30 phút |
-| 5 | Thử, phản hồi, chỉnh từng việc | Sản phẩm đạt nghiệm thu | Vài giờ đến vài ngày |
-| 6 | Kiểm tra, phát hành, theo dõi | Sản phẩm chạy trên tên miền thật | Dưới 1 giờ |
+| Bước | Bạn làm | Ai làm cùng | Kết quả | Thời gian tham khảo |
+|---|---|---|---|---|
+| 1 | Kể vấn đề đang gặp, trả lời câu hỏi của AI | AI (skill `handle-requirements`) | Bản đề xuất `PROPOSAL.md`, hỗ trợ kỹ thuật thẩm định | 30–90 phút |
+| 2 | Đọc và đồng ý tài liệu thống nhất | Hỗ trợ kỹ thuật lập bằng AI (skill `generate-docs`) | `PROJECT_CHARTER.md`, `BRD.md` đã ký | 30–60 phút |
+| 3 | Xác nhận đặc tả đúng nghiệp vụ | Hỗ trợ kỹ thuật (skill `design-docs`) đọc phần kỹ thuật | Bộ hồ sơ thiết kế trong `docs/` | 15–30 phút |
+| 4 | Chọn màu, xem khung trang đầu tiên | AI (skill `init-project`) | Khung trang chạy trên máy, đăng nhập được | 30–60 phút |
+| 5 | Giao từng chức năng, thử, phản hồi | AI | Các chức năng đạt nghiệm thu | Vài giờ đến vài ngày |
+| 6 | Kiểm tra, phát hành, theo dõi | AI, hỗ trợ kỹ thuật | Sản phẩm chạy trên tên miền thật | Dưới 1 giờ |
 
-### Bước 1. Định hình ý tưởng
+### Bước 1. Nêu nhu cầu và nhận bản đề xuất
 
-*Mục tiêu: hiểu rõ mình cần gì trước khi nói với AI.*
+*Mục tiêu: nói rõ **vấn đề** đang gặp, để AI đề xuất cách giải quyết có cân nhắc, thay vì làm ngay theo danh sách tính năng.*
 
-1. **Viết mục tiêu bằng một câu.** Ví dụ: "Trang để nhân viên đăng ký nghỉ phép và quản lý duyệt."
-2. **Liệt kê người dùng và việc của họ:** ai mở trang, họ làm gì, làm xong thì thấy gì.
-3. **Kể quy trình hiện tại bằng lời, đừng liệt kê tính năng.** Ví dụ: "Nhân viên gửi đề nghị qua email, quản lý trả lời qua Zalo, kế toán nhập lại vào Excel."
-4. **Chuẩn bị tư liệu:** 3–5 dòng dữ liệu thật đã xoá thông tin nhạy cảm, biểu mẫu đang dùng, ảnh chụp màn hình trang web bạn thích.
+Có hai cách bắt đầu, chọn cách nào tiện:
 
-→ Gửi cho AI bằng mẫu **P-01**.
+- **Kể cho AI nghe:** *"Dùng skill handle-requirements. Mình muốn làm một trang để nhân viên đăng ký nghỉ phép."* AI sẽ hỏi mỗi lượt 2–4 câu.
+- **Gửi yêu cầu có sẵn:** dán tin nhắn, email, phiếu đề xuất (mẫu FDVC-T08) hoặc file Excel đang dùng. AI tóm lại những gì đã hiểu và chỉ hỏi phần còn thiếu.
 
-### Bước 2. Chốt yêu cầu và phạm vi
+Để AI đề xuất đúng, hãy chuẩn bị:
 
-*Mục tiêu: thống nhất làm gì ở giai đoạn đầu và, quan trọng không kém, **không làm gì**.*
+1. **Vấn đề và cái giá của nó:** mất bao nhiêu giờ mỗi tuần, của mấy người, sai bao nhiêu lần, mỗi lần thiệt hại gì. Ví dụ: "Mỗi tháng mình mất khoảng 3 giờ đối chiếu, 2–3 lần ghi sai số ngày phép."
+2. **Quy trình hiện tại kể bằng lời:** "Nhân viên nhắn Zalo, mình trả lời, rồi ghi vào Excel."
+3. **Ai dùng, khoảng bao nhiêu người, dùng trên máy tính hay điện thoại.**
+4. **3–5 dòng dữ liệu mẫu** đã xoá thông tin nhạy cảm, biểu mẫu đang dùng.
 
-AI làm đúng những gì bạn nói: phần bạn quên sẽ bị bỏ sót. Ngược lại, AI cũng hay gợi ý thêm nhiều thứ chưa cần. Bước này xử lý cả hai.
+AI sẽ lập **bản đề xuất** gồm: danh sách yêu cầu có mã (REQ-01, REQ-02…), cách làm cho từng yêu cầu, đánh giá làm được hay cần điều kiện gì, bạn cùng AI tự làm được khoảng bao nhiêu phần trăm, và cách hai bên phối hợp (trao đổi qua đâu, muốn đổi yêu cầu thì làm sao, thử và nghiệm thu thế nào). Đọc kỹ phần **"Ngoài phạm vi"**: đó là những gì sẽ không làm ở giai đoạn này.
 
-1. **Nhờ AI nhận diện loại hệ thống** (quản lý nội dung, quản lý khách hàng, quy trình phê duyệt…) và các chức năng thường đi kèm mà bạn chưa nhắc tới → mẫu **P-02**.
-2. **Gạch bỏ chức năng không cần,** chọn 3–5 chức năng cốt lõi cho giai đoạn 1. Phần còn lại đưa vào "Giai đoạn sau".
-3. **Chốt ba quyết định nền tảng** (xem mục 6): có lưu dữ liệu không, ai đăng nhập, có lưu hình ảnh và tệp không.
-4. **Ghi rõ "Ngoài phạm vi"** để AI không tự làm thêm → mẫu **P-03**.
-5. **Duyệt `SPEC.md`** do AI viết: đọc kỹ, sửa cho đúng nghiệp vụ. Bạn là người kiểm tra quan trọng nhất của file này.
+Hỗ trợ kỹ thuật **thẩm định** bản đề xuất (có thể hỏi lại bạn vài câu). Thẩm định xong mới sang bước 2.
 
-> Với dự án mức 🟡 hoặc 🔴, hỗ trợ kỹ thuật có thể phỏng vấn trực tiếp, gửi phiếu câu hỏi hoặc dùng trợ lý AI phân tích nghiệp vụ. Bạn chỉ cần trả lời bằng ngôn ngữ công việc hằng ngày.
+### Bước 2. Thống nhất và ký tài liệu
 
-### Bước 3. Lập hồ sơ dự án
+*Mục tiêu: hai bên cùng ký vào một bộ tài liệu, để sau này AI làm đúng cái đã thống nhất.*
 
-*Mục tiêu: cho AI một "trí nhớ" ổn định. AI đọc hồ sơ ở đầu mỗi phiên làm việc nên không phải hỏi lại từ đầu và ít làm sai hướng.*
+Hỗ trợ kỹ thuật dùng AI lập hai tài liệu từ bản đề xuất:
 
-Hồ sơ nằm trong thư mục `docs/` của dự án:
+| Tài liệu | Nói gì | Bạn đọc phần nào |
+|---|---|---|
+| `PROJECT_CHARTER.md` (tôn chỉ dự án) | Vấn đề, mục tiêu, những gì sẽ bàn giao và khi nào, ai chịu trách nhiệm gì | Mục 1–3 và mục 6 |
+| `BRD.md` (yêu cầu nghiệp vụ) | Từng tình huống sử dụng, từng chức năng, quy tắc phải tuân thủ, và **tiêu chí nghiệm thu**: thế nào thì coi là đúng | Phần 2 (chức năng) và Phần 5 (tiêu chí nghiệm thu) |
+
+Kèm theo là `TRACEABILITY.md`: bảng nối mỗi yêu cầu của bạn với chức năng và tiêu chí kiểm tra. Bạn không cần sửa file này; nó giúp biết một yêu cầu mới sẽ ảnh hưởng tới đâu.
+
+Đọc tiêu chí nghiệm thu thật kỹ: đây là thứ AI dùng để tự kiểm tra, và bạn dùng để nghiệm thu. Chỗ nào sai nghiệp vụ, nói với hỗ trợ kỹ thuật để sửa trước khi ký.
+
+### Bước 3. Thiết kế
+
+*Mục tiêu: chuẩn bị "trí nhớ" cho AI. AI đọc hồ sơ ở đầu mỗi phiên làm việc nên không phải hỏi lại từ đầu và ít làm sai hướng.*
+
+Hỗ trợ kỹ thuật dùng skill `design-docs` sinh hồ sơ thiết kế trong `docs/` và **đọc hộ bạn phần kỹ thuật** (dữ liệu, phân quyền, bảo mật):
 
 | File | Nội dung | Việc của bạn |
 |---|---|---|
-| `SPEC.md` | Nghiệp vụ: mục tiêu, người dùng, chức năng, quy tắc | **Duyệt kỹ** |
-| `DESIGN.md` | Thiết kế kỹ thuật và giao diện | Xem phần giao diện; phần kỹ thuật do hỗ trợ rà soát khi cần |
-| `BACKLOG.md` | Tiến độ: đã làm, đang làm, sẽ làm, việc chờ bạn | Đọc đầu mỗi phiên, xử lý mục "Chờ chủ dự án" |
-| `DECISIONS.md` | Nhật ký quyết định (dự án vừa trở lên) | Trả lời các mục "Đề xuất" và "Cần chủ dự án xác nhận" |
+| `SPEC.md` | Nghiệp vụ: người dùng, tình huống sử dụng, chức năng, quy tắc | **Xác nhận** đúng nghiệp vụ |
+| `BACKLOG.md` | Danh sách việc theo từng tình huống sử dụng: đã làm, đang làm, sẽ làm, việc chờ bạn | Đọc đầu mỗi phiên |
+| `DESIGN.md`, `DECISIONS.md` | Thiết kế kỹ thuật, nhật ký quyết định | Hỗ trợ kỹ thuật rà; bạn trả lời các mục "Cần chủ dự án xác nhận" |
 | `AGENT.md`, `GUIDE.md` | Quy tắc làm việc và thứ tự đọc dành cho AI | Không cần sửa |
-
-**Cách làm:** chép bộ mẫu `docs/` (thư mục `templates/project-docs`) vào dự án, rồi dùng mẫu **P-04** để AI điền theo quy mô. Dự án nhỏ chỉ cần bản ngắn: đừng tạo tài liệu không ai đọc.
 
 > Quyết định liên quan đến chi phí, bảo mật hoặc dữ liệu thật: hỏi hỗ trợ kỹ thuật trước khi đồng ý.
 
-### Bước 4. Làm bản chạy thử đầu tiên
+### Bước 4. Dựng nền tảng
 
-1. Yêu cầu AI **dùng skill `init-project`** để dựng trang web. Skill hỏi bạn bằng ngôn ngữ nghiệp vụ, tự chọn giải pháp kỹ thuật, và đề xuất phong cách giao diện theo loại sản phẩm (phần mềm quản lý, trang giới thiệu…) để bạn chọn màu. Phong cách đã chốt được ghi vào `docs/STYLE.md` để mọi lần sửa sau giữ đúng giao diện.
-2. **Chỉ làm chức năng quan trọng nhất trước.** Chạy ổn rồi mới thêm phần khác.
-3. **Mở bản chạy thử trên máy** (địa chỉ dạng `http://localhost:3000`), bấm từng nút, nhập thử dữ liệu, ghi lại điều đúng và chưa đúng.
+1. Yêu cầu AI **dùng skill `init-project`**. Skill chỉ dựng phần nền: khung trang, phong cách giao diện, đăng nhập bằng tài khoản công ty, menu đủ các mục (mục chưa làm hiện "sắp có"). Bạn chọn màu chủ đạo; phong cách được ghi vào `docs/STYLE.md` để mọi lần sửa sau giữ đúng giao diện.
+2. **Mở bản chạy thử trên máy** (địa chỉ dạng `http://localhost:3000`), đăng nhập thử bằng từng vai trò.
 
-### Bước 5. Hoàn thiện theo vòng lặp
+Bước này cố ý không làm chức năng nghiệp vụ: dựng tất cả một lúc sẽ rất lâu, dễ hỏng và khó nghiệm thu. Chức năng làm ở bước 5, từng cái một.
+
+### Bước 5. Làm từng chức năng bằng cách nói chuyện với AI
 
 Lặp lại cho từng chức năng:
 
 ```
-Giao một việc → Xem thử → Phản hồi cụ thể → Lưu mốc → Việc tiếp theo
+Giao một việc → AI làm và tự kiểm tra theo tiêu chí nghiệm thu → Bạn thử → Phản hồi → Lưu mốc → Việc tiếp theo
 ```
 
-- **Mỗi lượt một việc:** thêm tính năng (P-05), sửa lỗi (P-06), chỉnh giao diện (P-08).
+Bạn **nói tự nhiên**, không cần nhớ tên file hay mã số:
+
+| Bạn muốn | Cứ nói |
+|---|---|
+| Biết tiến độ | *"Đang làm tới đâu rồi?"* |
+| Làm tiếp theo kế hoạch | *"Tiếp tục việc tiếp theo."* |
+| Làm một chức năng cụ thể | *"Làm chức năng gửi đơn nghỉ."* hoặc *"Làm UC-002."* |
+| Xem thử | *"Cho mình xem thử chức năng vừa làm."* |
+| Báo chỗ chưa đúng | *"Chỗ này sai: từ chối đơn mà không bắt nhập lý do."* |
+| Thêm yêu cầu | *"Thêm cho mình xin nghỉ nửa ngày."* — AI sẽ cho biết đây là thay đổi nhỏ (làm luôn) hay lớn (cần bổ sung bản đề xuất, hỗ trợ kỹ thuật thẩm định) |
+| Kết thúc buổi | *"Lưu lại, hôm nay dừng ở đây."* |
+
 - **Lưu mốc ngay** khi một chức năng chạy ổn (skill `publish-to-git`), để quay về được nếu lần sửa sau làm hỏng.
 - **Thử với dữ liệu "khó":** ô bỏ trống, tên rất dài, tiếng Việt có dấu, số rất lớn, bấm "Lưu" hai lần liền.
 - **Thử trên điện thoại** và với từng vai trò người dùng.
-- **Cuối mỗi phiên,** nhờ AI tổng kết và cập nhật `BACKLOG.md` (P-09).
 
-**Một chức năng được coi là xong khi:** chạy đúng nghiệp vụ trong `SPEC.md`; hiển thị tốt trên điện thoại; có thông báo rõ ràng khi đang tải, khi chưa có dữ liệu và khi lỗi; đã thử với dữ liệu khó; đã ghi vào `BACKLOG.md`.
+**Một chức năng được coi là xong khi:** đạt mọi tiêu chí nghiệm thu trong BRD; hiển thị tốt trên điện thoại; có thông báo rõ ràng khi đang tải, khi chưa có dữ liệu và khi lỗi; đã thử với dữ liệu khó; đã ghi vào `BACKLOG.md`.
 
 ### Bước 6. Phát hành và vận hành
 
@@ -287,7 +306,7 @@ Cần đăng nhập khi mỗi người chỉ được xem phần của mình, kh
 |---|---|---|
 | Nhân viên công ty | Đăng nhập bằng tài khoản công ty (Fado SSO); quản trị viên duyệt người mới | Mẫu **P-13** |
 | Chỉ mình bạn | Vẫn đăng nhập bằng Fado SSO, chỉ cho phép đúng email của bạn | Mẫu **P-14** |
-| Người ngoài công ty | Đội phát triển làm phần đăng nhập cho người ngoài | Mẫu **P-15**: vẫn lập BRD đầy đủ, AI chấm phần bạn tự làm được, gửi hỗ trợ kỹ thuật |
+| Người ngoài công ty | Đội phát triển làm phần đăng nhập cho người ngoài | Mẫu **P-15**: vẫn lập bản đề xuất đầy đủ, AI chấm phần bạn tự làm được, gửi hỗ trợ kỹ thuật |
 
 Chi tiết cách tích hợp: [Tích hợp hệ thống](INTEGRATION-GUIDE.md) mục 1.
 
@@ -418,3 +437,4 @@ Mức độ ảnh hưởng: [một người / nhiều người / ngưng hoạt �
 | 1.3 | 2026-11-09 | Thuan | Bước 6: phát hành bằng `deploy-coolify` 1.0.0 — điều kiện trước, những thứ cần chuẩn bị, cách cập nhật bản thật |
 | 1.4 | 2026-11-09 | Thuan | Mục 3: đánh giá theo % phần tự làm được thay cho "nên / không nên làm", bỏ mức "Không thực hiện"; dự án lớn hoặc có người ngoài công ty vẫn lập BRD đầy đủ |
 | 1.5 | 2026-11-10 | Thuan | Mục 3: trường hợp dừng duy nhất là việc trái pháp luật; gợi ý chuẩn bị số liệu (giờ công, sai sót, mục tiêu) để AI đánh giá giá trị công cụ |
+| 1.6 | 2026-11-11 | Thuan | Mục 4 theo quy trình mới: nêu nhu cầu bằng lời hoặc gửi yêu cầu có sẵn → bản đề xuất (`handle-requirements`, hỗ trợ kỹ thuật thẩm định) → ký Charter và BRD (`generate-docs`) → thiết kế (`design-docs`, hỗ trợ kỹ thuật đọc phần kỹ thuật) → dựng nền (`init-project`) → làm từng chức năng bằng câu nói tự nhiên → phát hành |

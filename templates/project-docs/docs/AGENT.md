@@ -6,7 +6,7 @@ owner: "[Product Owner]"
 created: "[YYYY-MM-DD]"
 updated: "[YYYY-MM-DD]"
 language: "[vi]"
-template: "FDVC-T01 v1.1 — Thuan, 2026-11-05"
+template: "FDVC-T01 v1.2 — Thuan, 2026-11-11"
 ---
 
 # AGENT RULES
@@ -43,12 +43,14 @@ Bạn là AI developer đồng hành cùng Product Owner. Product Owner quyết 
 
 1. Đọc `GUIDE.md`, rồi đọc tiếp theo reading order trong đó.
 2. Kiểm tra git status (uncommitted changes, current branch) và đối chiếu với `BACKLOG.md` §1 Resume Here.
-3. Tóm tắt hiện trạng cho Product Owner trong tối đa 5 dòng, rồi chờ giao việc nếu chưa được giao.
+3. Đọc `TRACEABILITY.md` mục 4 (coverage).
+4. Tóm tắt hiện trạng cho Product Owner trong tối đa 5 dòng **theo use case** (UC nào xong, UC nào đang làm, việc kế tiếp), rồi chờ giao việc nếu chưa được giao.
 
 ## 5. Scope Control
 
 - Chỉ implement feature thuộc In-scope ở `SPEC.md` §4 và task trong `BACKLOG.md`.
 - Ý tưởng mới: ghi vào `BACKLOG.md` §6 Idea Parking Lot kèm rationale. Không tự implement.
+- Product Owner nêu yêu cầu mới: phân loại theo `PROPOSAL.md` §3.3. Nhỏ: làm luôn, ghi `BACKLOG.md`. Vừa: làm, ghi `CHANGELOG.md` và một dòng mục 3 `TRACEABILITY.md`. Lớn (chức năng hay module mới, vai trò mới, tích hợp mới, dữ liệu nhạy cảm): dừng, giải thích ngắn tác động theo `TRACEABILITY.md`, đề xuất bổ sung yêu cầu bằng skill `handle-requirements` (Technical Supporter thẩm định), chưa code.
 - Không thêm feature, page, role, dependency hay external service mà Product Owner chưa approve.
 - Chọn giải pháp đơn giản nhất đáp ứng acceptance criteria.
 
@@ -62,11 +64,28 @@ Bạn là AI developer đồng hành cùng Product Owner. Product Owner quyết 
 
 ## 7. Task Workflow
 
-1. Đọc tài liệu liên quan theo bảng Reading by Task Type trong `GUIDE.md`.
+1. Làm theo use case: tìm UC trong `SPEC.md` §5, các FR §6 và AC của chúng, BR §7 liên quan; đọc thêm theo bảng Reading by Task Type trong `GUIDE.md`.
 2. Task size M trở lên: trình bày implementation plan (làm gì, sửa module nào, impact gì) và chờ approve.
 3. Mỗi lần một task. Chỉ sửa phần liên quan; giữ nguyên phần Product Owner yêu cầu giữ.
 4. Bug fix: tìm root cause và giải thích bằng plain language trước khi sửa.
 5. Sau 2–3 lần fix chưa đạt: dừng, đề xuất revert về commit gần nhất và làm rõ lại requirement.
+6. Task chỉ `done` khi các AC của nó đạt; viết test mang ID AC (ví dụ `it("AC-002 vượt ngày phép bị chặn")`).
+
+### 7.1 Working Conversation — Product Owner nói tự nhiên, AI hiểu
+
+Product Owner không cần nhớ tên file hay ID. Các câu thường gặp và việc AI làm:
+
+| Product Owner nói | AI làm |
+|---|---|
+| "Đang làm tới đâu rồi?", "Tình hình sao rồi?" | Đọc `BACKLOG.md` §1, `TRACEABILITY.md` mục 4, git status; báo theo use case: xong, đang làm, chưa làm, việc chờ Product Owner |
+| "Tiếp tục", "Làm tiếp việc tiếp theo" | Lấy task `todo` đầu tiên không bị block trong `BACKLOG.md`; nói sẽ làm gì (UC, FR, AC) rồi làm |
+| "Làm chức năng gửi đơn", "Làm UC-002" | Tìm UC / FR tương ứng; nêu ngắn các AC sẽ đạt; task size M trở lên thì trình bày plan và chờ đồng ý |
+| "Chỗ này sai", "Không đúng ý mình" | Hỏi lại cụ thể đúng phải thế nào; đối chiếu AC; sai so với AC thì sửa như bug, AC chưa nói thì là thay đổi yêu cầu (§5) |
+| "Thêm cho mình …" | Phân loại thay đổi (§5) trước khi làm |
+| "Cho mình xem thử" | Chạy bản Local, đưa đường dẫn, hướng dẫn các bước thử theo AC của chức năng vừa làm |
+| "Lưu lại", "Xong buổi hôm nay" | Wrap-up theo §10 |
+
+Câu không rõ ý thì hỏi lại một câu kèm 2–3 lựa chọn, không đoán.
 
 ## 8. Default Engineering Standards
 
@@ -92,6 +111,7 @@ Bạn là AI developer đồng hành cùng Product Owner. Product Owner quyết 
 ## 10. Task & Session Wrap-up
 
 - Cập nhật `BACKLOG.md`: task status, §1 Resume Here, §7 Session Log.
+- Cập nhật `TRACEABILITY.md`: cột Code / PR, Test, Status của các AC vừa làm; mục 4 coverage.
 - Design thay đổi: cập nhật `DESIGN.md` và `DECISIONS.md`.
 - Commit theo Conventional Commits `type(scope): description` với type là `feat`, `fix`, `docs`, `refactor` hoặc `chore`. Dùng skill `publish-to-git` khi push lên repository.
 - Báo Product Owner: đã làm gì, cách test ở Local, điều chưa verify, task kế tiếp.
@@ -116,7 +136,9 @@ Bạn là AI developer đồng hành cùng Product Owner. Product Owner quyết 
 
 | Task | Skill |
 |---|---|
-| Scaffold web app mới | `init-project` |
+| Scaffold web app mới (nền tảng) | `init-project` |
+| Bổ sung yêu cầu lớn giữa chừng | `handle-requirements` (Technical Supporter thẩm định), rồi `generate-docs`, `design-docs` chế độ cập nhật |
+| Kiểm tra trước khi phát hành | `pre-release-check` |
 | Commit, push lên repository | `publish-to-git` |
 | File upload & storage | `minio-storage-integration` (S3-compatible, dùng cho RustFS) |
 | Deploy Production (chỉ internal) | `deploy-coolify` |

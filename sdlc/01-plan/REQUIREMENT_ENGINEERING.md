@@ -3,12 +3,12 @@ title: Requirements Engineering — Ứng xử với yêu cầu
 doc_id: FDVC-S01
 audience: Product Manager, Business Analyst, Tech Lead, QA
 author: Thuan
-version: 1.1
+version: 1.2
 created: 2026-11-10
-updated: 2026-11-10
+updated: 2026-11-11
 status: Released
 language: vi
-related: [FDVC-D01 Delivery Workflow, FDVC-D02 Requirements Elicitation, FDVC-D04 Documentation Standard, FDVC-T03 SPEC]
+related: [FDVC-S02 Proposal, FDVC-S03 Project Charter, FDVC-S04 BRD, FDVC-S05 Traceability, FDVC-D01 Delivery Workflow, FDVC-D02 Requirements Elicitation, FDVC-T03 SPEC]
 ---
 
 # REQUIREMENTS ENGINEERING — ỨNG XỬ VỚI YÊU CẦU
@@ -57,30 +57,52 @@ Bảy bước dưới đây tạo thành một vòng lặp liên tục; mỗi b�
 | Bước | Kế thừa (CMMI RM/RD) | Cải tiến (Agile/DevOps) | Công cụ AI hỗ trợ PM |
 |---|---|---|---|
 | **1. Elicitation & Understanding** | Tìm gốc ở problem domain; hiểu môi trường business, operation, development | Thêm product analytics và voice of customer | Tổng hợp phỏng vấn, ticket, review thành theme có trích dẫn gốc; gợi ý câu hỏi còn thiếu |
-| **2. Feasibility Analysis** | Năm chiều: economic, operational, technical, schedule, socio-political; quy tắc quyết định ở §V | Kiểm chứng bằng spike, PoC, experiment nhỏ | Dựng risk register, so sánh giải pháp tương tự, mô hình chi phí sơ bộ |
+| **2. Feasibility Analysis** | Năm khía cạnh: economic, operational, technical, schedule, socio-political, xét từ hai phía; quy tắc quyết định ở §V | Kiểm chứng bằng spike, PoC, experiment nhỏ | Dựng risk register, so sánh giải pháp tương tự, mô hình chi phí sơ bộ |
 | **3. Commitment & Prioritization** | Negotiation win-win, MOV so với chi phí, BPP | Progressive commitment, roadmap theo outcome | So sánh phương án theo RICE, WSJF; soạn tài liệu đàm phán |
 | **4. Specification & Decomposition** | User, System, Component requirements; FR + NFR; SMART | User story, acceptance criteria (Gherkin), NFR đo được | Sinh user story, acceptance criteria, NFR checklist; rà ambiguity, conflict, missing |
 | **5. Validation & Verification** | Peer review, inspection, prototype | BDD, canary release, A/B test | Dựng prototype chạy được; sinh test case từ acceptance criteria |
 | **6. Tracking & Change Control** | Tracking & oversight, Configuration Management | Backlog refinement, feature flag, automated traceability | Impact analysis; phát hiện lệch spec, code, test; kiểm tra coverage |
 | **7. Operation & Evolution** | Ngoài phạm vi (dừng ở acceptance) | Feedback loop, đo MOV sau phát hành | Giám sát metric, tóm tắt phản hồi, đề xuất yêu cầu mới |
 
+### IV.1 Áp dụng vào chương trình vibecode
+
+Bảy bước RE được hiện thực bằng năm chặng làm việc, mỗi chặng có một skill và một bộ tài liệu đầu ra (chi tiết vai trò và gate ở FDVC-D01):
+
+| Chặng | Bước RE | Skill | Đầu ra trong `docs/` của dự án | Người chốt |
+|---|---|---|---|---|
+| 1. Requirements & Proposal | 1 Elicitation, 2 Feasibility | `handle-requirements` | `PROPOSAL.md` (FDVC-S02) | Technical Supporter thẩm định |
+| 2. Agreement | 3 Commitment | `generate-docs` | `PROJECT_CHARTER.md` (FDVC-S03), `BRD.md` (FDVC-S04), `TRACEABILITY.md` (FDVC-S05) | Người yêu cầu + Technical Supporter phê duyệt |
+| 3. Design | 4 Specification | `design-docs` | `SPEC.md`, `DESIGN.md`, `BACKLOG.md`, `DECISIONS.md`, `GUIDE.md`, `AGENT.md` | Technical Supporter rà kỹ thuật, người yêu cầu xác nhận |
+| 4. Implementation | 4 Specification (mức component), 5 Validation | `init-project`, rồi vibecode theo `BACKLOG.md` | Mã nguồn, `STYLE.md`; cập nhật `BACKLOG.md`, `TRACEABILITY.md` | Người yêu cầu nghiệm thu từng chức năng |
+| 5. Release & Evolution | 5 Validation, 6 Change Control, 7 Operation | `pre-release-check`, `deploy-coolify` | `releases/`, AS-BUILT; yêu cầu mới quay về chặng 1 dưới dạng phiên bản mới của `PROPOSAL.md` | Người yêu cầu + Technical Supporter |
+
+Ba nguyên tắc của giai đoạn tiền dự án (chặng 1–2) lấy từ cách lập hồ sơ dự thầu (proposal):
+
+1. Mọi yêu cầu đều có phương án khả thi, và phương án được xem xét từ hai phía: tổ chức thụ hưởng và dự án.
+2. Mọi yêu cầu được nêu rõ và lập tài liệu theo từng phiên bản, để thay đổi được mà không mất dấu.
+3. Quan hệ hợp tác giữa hai bên được thiết lập trước khi làm: kênh liên lạc, cách nêu và thay đổi yêu cầu, cách chuyển giao và tiêu chí đánh giá, cách kiểm thử và báo lỗi, cách nghiệm thu từng giai đoạn.
+
+Dự án nội bộ không lập hợp đồng (contract): `PROPOSAL.md` đã thẩm định và `PROJECT_CHARTER.md` đã phê duyệt đóng vai trò cam kết giữa các bên. Phần việc thuê ngoài (nếu có) mới cần hợp đồng hoặc hợp đồng phụ (sub-contract) riêng.
+
 ## V. Feasibility Decision Rules
 
-Quy tắc này thay cho đánh giá khả thi theo cảm tính, áp dụng cho bước 2 (Feasibility) và là đầu vào của bước 3 (Commitment). Kết luận khả thi chỉ có hai trạng thái:
+Quy tắc này thay cho đánh giá khả thi theo cảm tính, áp dụng cho bước 2 (Feasibility) và là đầu vào của bước 3 (Commitment). Đánh giá **theo từng yêu cầu**, không chỉ cho cả dự án, vì một dự án khả thi vẫn có thể chứa yêu cầu cần đổi phương án.
+
+```
+V.1 Gate 0 pháp lý → V.2 Năm khía cạnh × hai phía → V.3 Phương án & đàm phán win-win → V.4 Kết luận & cam kết
+   (ngưng / đạt)       (từng yêu cầu, có căn cứ)        (giá trị so với chi phí)          (phase, người làm, BPP)
+```
+
+Kết luận cấp dự án chỉ có hai trạng thái:
 
 - **Ngưng:** chỉ khi dự án không qua Gate 0 (§V.1).
 - **Triển khai được:** mọi dự án còn lại, từ nhỏ, vừa đến lớn, kèm điều kiện về phạm vi, phase, người làm, ngân sách và thời gian.
 
 Không có kết luận "không khả thi" vì quy mô lớn, độ khó cao hay giá trị thấp. Những yếu tố đó quyết định **làm thế nào**, không quyết định **có làm hay không**.
 
-```
-Gate 0 Pháp lý → R1 Vai trò & MOV → R2 SWOT → R3 Thu hồi vốn → R4 Cách triển khai
-   (ngưng/đạt)     (giá trị gì)      (hữu dụng?)   (bao lâu hoàn vốn)  (%, phase, ai làm)
-```
-
 ### V.1 Gate 0 — Kiểm tra pháp lý (bắt buộc ngưng)
 
-Chạy **đầu tiên**, trước khi khai thác chi tiết. Dự án có **mục đích hoặc chức năng cốt lõi** thuộc một trong các nhóm dưới đây thì **ngưng**: không lập BRD, không chấm khả năng làm được, không dựng prototype.
+Chạy **đầu tiên**, trước khi khai thác chi tiết. Dự án có **mục đích hoặc chức năng cốt lõi** thuộc một trong các nhóm dưới đây thì **ngưng**: không lập PROPOSAL, không chấm khả năng làm được, không dựng prototype.
 
 | Nhóm | Ví dụ |
 |---|---|
@@ -96,41 +118,50 @@ Chạy **đầu tiên**, trước khi khai thác chi tiết. Dự án có **mụ
 **Quy tắc áp dụng:**
 
 1. **Xét mục đích, không xét từ khoá.** Chấm công có thông báo và được nhân viên đồng ý là hợp pháp; đọc lén tin nhắn của nhân viên là vi phạm.
-2. **Ngưng cả dự án hay chỉ điều chỉnh một phần.** Mục đích chính vi phạm thì ngưng cả dự án. Mục đích hợp pháp nhưng một chức năng làm sai luật (ví dụ lưu ảnh CCCD mà không xin đồng ý, gửi dữ liệu khách hàng ra ngoài) thì không ngưng: chức năng đó chấm mức E (0% ở dạng hiện tại), đề xuất cách làm đúng luật rồi chấm lại.
+2. **Ngưng cả dự án hay chỉ điều chỉnh một yêu cầu.** Mục đích chính vi phạm thì ngưng cả dự án. Mục đích hợp pháp nhưng một yêu cầu làm sai luật (ví dụ lưu ảnh CCCD mà không xin đồng ý, gửi dữ liệu khách hàng ra ngoài) thì không ngưng: yêu cầu đó có kết luận **Cần điều chỉnh** (mức E, 0% ở dạng hiện tại), kèm phương án làm đúng luật.
 3. **Chưa rõ thì hỏi, không đoán.** Hỏi lại mục đích sử dụng, dữ liệu xử lý và người dùng cuối. Vẫn chưa rõ thì tạm dừng và chuyển Technical Supporter (cùng bộ phận pháp chế nếu cần) quyết định. AI không tự kết luận cho qua.
-4. **Khi ngưng:** nêu nhóm vi phạm và một câu lý do. Không gợi ý cách lách, đổi tên hay chia nhỏ yêu cầu để đi tiếp. Ghi nhận lại cho Technical Supporter.
+4. **Khi ngưng:** nêu nhóm vi phạm và một câu lý do. Không gợi ý cách lách, đổi tên hay chia nhỏ yêu cầu để đi tiếp.
 5. **Ngoài Gate 0, không có lý do nào khác để ngưng.**
 
-### V.2 R1 — Vai trò của dự án đối với tổ chức (MOV)
+### V.2 Năm khía cạnh khả thi, xét từ hai phía
 
-Xác định dự án mang lại gì cho tổ chức thụ hưởng, xuất phát từ problem domain chứ không từ giải pháp.
+Mỗi khía cạnh được xem xét từ **phía tổ chức thụ hưởng** (người yêu cầu, người dùng: giá trị nhận được, khả năng tiếp nhận) và **phía dự án** (đội thực hiện: năng lực, công sức, trợ giúp cần thêm từ bên ngoài).
 
-| Thành phần | Câu hỏi | Ví dụ |
+| Khía cạnh | Câu hỏi | Phía tổ chức thụ hưởng | Phía dự án |
+|---|---|---|---|
+| **Kinh tế** (economic) | Phần mềm giúp ích được gì cho người dùng, cho tổ chức? Lợi ích có xứng với chi phí? | MOV: vấn đề nào giảm, đo bằng chỉ số nào, hiện tại → mục tiêu | Chi phí xây dựng, vận hành; thời gian thu hồi vốn (§V.5) |
+| **Vận hành** (operational) | Phần mềm có kết hợp được với thiết bị, hệ thống, quy trình hiện tại để vận hành tốt không? | Người dùng, thiết bị, mức thay đổi quy trình, mức sẵn sàng thay đổi, người vận hành sau go-live | Hạ tầng chuẩn công ty (Fado SSO, Coolify, RustFS), hỗ trợ sau phát hành |
+| **Kỹ thuật** (technical) | Có hiện thực được với công nghệ, năng lực, phương pháp hiện có trong giới hạn chi phí và thời gian? | Dữ liệu đầu vào, hệ thống cần kết nối và tài liệu của chúng | Mức A–E và % làm được bằng vibecode (§V.6); phần cần Technical Supporter hay đội phát triển |
+| **Kế hoạch** (schedule) | Có kế hoạch khả thi giải quyết mọi yêu cầu về kỹ thuật, vận hành, thời gian, chi phí? | Mốc mong muốn, thời gian người dùng tham gia thử và nghiệm thu | Ước lượng công sức, chia phase, người làm |
+| **Chính trị – xã hội** (socio-political) | Có gây hại hay hiệu ứng lề nào không? | Ảnh hưởng tới nhân viên, khách hàng, quy định nội bộ, vai trò bị thay đổi | Pháp lý, dữ liệu cá nhân, bảo mật (Gate 0; yêu cầu sai luật → Cần điều chỉnh) |
+
+**Đánh giá mỗi ô:** `Đạt` / `Có điều kiện` (ghi rõ điều kiện) / `Chưa đạt` (ghi lý do và cách khắc phục). Mỗi đánh giá có **căn cứ**: lời stakeholder, số liệu hoặc tài liệu; tự suy ra thì gắn `[Giả định]`, thiếu số liệu thì `[Chưa xác nhận]`. Không ghi ý chung chung kiểu "giúp tăng hiệu quả".
+
+**Kết luận theo từng yêu cầu:**
+
+| Kết luận | Khi nào | Ghi kèm |
 |---|---|---|
-| Vấn đề | Tổ chức đang gặp vấn đề gì, ảnh hưởng ra sao? | Tổng hợp đơn hàng thủ công mất 2 ngày mỗi tuần, hay sai số liệu |
-| Cải tiến | Dự án thay đổi điều gì để giải quyết vấn đề? | Đơn hàng nhập một lần, báo cáo tự tổng hợp |
-| MOV | Chỉ số nào đo được giá trị, hiện tại bao nhiêu, mục tiêu bao nhiêu, đo khi nào? | Thời gian tổng hợp: 2 ngày → 2 giờ, đo sau 1 tháng chạy thật |
-| Chuyển giao & deadline | Bàn giao gì, khi nào, để chứng minh MOV? | Phase 1 (nhập đơn, báo cáo tuần) trước ngày 15/12 |
+| **Khả thi** | Năm khía cạnh đều Đạt từ cả hai phía | Phương án, phase |
+| **Khả thi có điều kiện** | Có khía cạnh Có điều kiện: cần trợ giúp bên ngoài (Technical Supporter, đội phát triển), dời phase, chờ số liệu, đổi phương án | Điều kiện cụ thể, ai đáp ứng, khi nào |
+| **Cần điều chỉnh** | Có khía cạnh Chưa đạt ở dạng yêu cầu hiện tại (sai luật, mâu thuẫn quy trình, không có dữ liệu) | Phương án thay thế; chấm lại sau khi điều chỉnh |
 
-- Mọi con số MOV phải đến từ stakeholder hoặc dữ liệu thật; chưa có thì ghi `[Chưa xác nhận]`, không tự đặt số.
-- Thiếu MOV không làm ngưng dự án, nhưng là câu hỏi mở bắt buộc phải trả lời trước khi cam kết (bước 3).
+### V.3 Phương án và đàm phán win-win
 
-### V.3 R2 — Phân tích SWOT
+Đàm phán là chuỗi công việc hai bên cùng hợp tác để xây dựng yêu cầu cho sản phẩm, trên quan điểm đôi bên cùng có lợi:
 
-| Nhóm | Nội dung cần xác định | Dùng để đánh giá |
-|---|---|---|
-| **S — Strengths** | Đặc tính nổi bật mang lại giá trị: giải đúng vấn đề lớn, nhiều người hưởng lợi, dùng lại dữ liệu và hạ tầng có sẵn, quy trình đã rõ | Mức hữu dụng đối với tổ chức |
-| **W — Weaknesses** | Hạn chế của giải pháp: phạm vi hưởng lợi hẹp, phụ thuộc một người, dữ liệu đầu vào kém, quy trình chưa thống nhất giữa các bộ phận | Mức hữu dụng đối với tổ chức |
-| **O — Opportunities** | Lợi ích quy đổi được: giờ công tiết kiệm, sai sót giảm, doanh thu tăng, khả năng mở rộng cho bộ phận khác | Khả năng thu hồi vốn |
-| **T — Threats** | Chi phí, thời gian, độ phức tạp và rủi ro của dự án | Khả năng thu hồi vốn |
+1. **Mỗi yêu cầu có ít nhất một phương án khả thi.** Yêu cầu lớn hoặc khó (mức C, D, E) có từ hai phương án, gồm cả phương án không cần phần mềm (đổi quy trình, dùng công cụ có sẵn) khi phù hợp.
+2. **Cân nhắc giá trị so với chi phí:** lợi ích thực tiễn (MOV) đặt cạnh chi phí thực hiện (công sức, thời gian, người làm, rủi ro). Phương án được chọn là phương án hai phía cùng chấp nhận, không phải phương án rẻ nhất hay đầy đủ nhất.
+3. **Mọi thay đổi yêu cầu về sau cũng đi qua cùng phép cân nhắc này** và làm tăng phiên bản tài liệu yêu cầu.
+4. **Chưa thống nhất được:** ghi câu hỏi mở kèm người quyết định và hạn trả lời. Xung đột nghiệp vụ do người yêu cầu quyết; xung đột kỹ thuật, bảo mật, chi phí hạ tầng do Technical Supporter quyết.
 
-- Mỗi dòng SWOT phải có **căn cứ**: lời stakeholder, số liệu hoặc tài liệu. Không có căn cứ thì gắn `[Giả định]`. Không ghi ý chung chung kiểu "giúp tăng hiệu quả".
-- **Mức hữu dụng** (từ S và W):
-  - **Cao:** có MOV đo được, ít nhất một điểm S gắn trực tiếp với vấn đề chính, và không điểm W nào làm mất MOV.
-  - **Trung bình:** có MOV nhưng chưa có số liệu hiện tại, hoặc điểm W thu hẹp phạm vi hưởng lợi.
-  - **Thấp:** chưa xác định được MOV.
+### V.4 Kết luận và cam kết
 
-### V.4 R3 — Khả năng thu hồi vốn
+Cam kết thực hiện các yêu cầu khả thi bằng **kế hoạch cơ sở** (Baseline Project Plan, BPP): phạm vi theo phase, chuyển giao, mốc thời gian, người làm, nguồn lực. Trong chương trình vibecode, BPP được tóm tắt ở `PROJECT_CHARTER.md` §6 (chuyển giao và mốc) và §8 (nguồn lực), chi tiết hoá thành `BACKLOG.md`.
+
+- **Chia phase:** Phase 1 gom các yêu cầu Khả thi có MOV rõ và lợi ích lớn nhất; yêu cầu Khả thi có điều kiện vào Phase 1 khi điều kiện đã được đáp ứng, ngược lại sang phase sau.
+- **Gặp giới hạn** thì thu hẹp phạm vi, dời phase hoặc đổi phương án (ví dụ xuất nhập Excel thay cho tích hợp tự động), không ngưng dự án.
+
+### V.5 Thu hồi vốn (khía cạnh kinh tế, phía dự án)
 
 ```
 Chi phí xây dựng     = công sức (man-days hoặc phiên vibecode) × đơn giá
@@ -145,28 +176,24 @@ Thời gian thu hồi    = Chi phí xây dựng / Lợi ích ròng mỗi tháng 
 | Trên 12 tháng | Chậm |
 | Thiếu số liệu | `[Chưa xác nhận]`, ghi rõ còn thiếu số nào |
 
-- Đây là mốc tham khảo; PM hiệu chỉnh theo thực tế tổ chức. Đơn giá giờ, đơn giá man-day và chi phí vận hành do PM hoặc Technical Supporter cung cấp; AI không tự đặt.
-- Thu hồi chậm **không phải lý do ngưng**. Kết quả này đưa vào bước 3 để PM và stakeholder xếp ưu tiên, hoặc thu hẹp Phase 1 vào phần có lợi ích lớn nhất.
+Đơn giá giờ, đơn giá man-day và chi phí vận hành do PM hoặc Technical Supporter cung cấp; AI không tự đặt. Thu hồi chậm **không phải lý do ngưng**: kết quả này dùng để xếp ưu tiên hoặc thu hẹp Phase 1.
 
-### V.5 R4 — Cách triển khai
+### V.6 Khả năng làm được bằng vibecode (khía cạnh kỹ thuật, phía dự án)
 
-Mọi dự án qua Gate 0 đều triển khai được, tuỳ theo nhu cầu và giới hạn cho phép (ngân sách, thời gian, nhân lực, chính sách công ty). Kết quả của bước này là **cách làm**, không phải "có làm hay không":
+Chấm từng hạng mục theo mức A–E (FDVC-D02 §5), tính % có trọng số công sức cho Phase 1 và cho toàn bộ phạm vi. Con số % cho biết **ai làm phần nào** (người dùng cùng AI, Technical Supporter cùng làm, đội phát triển làm chính), không dùng để quyết định có làm hay không.
 
-- **% khả năng làm được bằng vibecode**, chấm theo mức A–E cho từng hạng mục (FDVC-D02 §5).
-- **Chia phase:** Phase 1 gom phần có MOV rõ và lợi ích lớn nhất.
-- **Người làm:** User cùng AI, Technical Supporter cùng làm, hoặc đội phát triển làm chính.
-- **Gặp giới hạn** thì thu hẹp phạm vi, dời phase hoặc đổi cách làm (ví dụ xuất nhập Excel thay cho tích hợp tự động), không ngưng dự án.
+### V.7 Feasibility Summary — mẫu ghi kết luận
 
-### V.6 Feasibility Summary — mẫu ghi kết luận
-
-| Mục | Kết quả |
-|---|---|
-| Gate 0 — Pháp lý | Đạt / Ngưng (nhóm vi phạm, lý do) / Chờ xác nhận (câu hỏi còn mở) |
-| R1 — Vai trò & MOV | Vấn đề, chỉ số MOV (hiện tại → mục tiêu, thời hạn đo), chuyển giao chính |
-| R2 — Mức hữu dụng (S, W) | Cao / Trung bình / Thấp, kèm căn cứ |
-| R3 — Thu hồi vốn (O, T) | N tháng (Nhanh / Trung bình / Chậm) hoặc `[Chưa xác nhận]` |
-| R4 — Cách triển khai | NN% vibecode; Phase 1 gồm …; phần cần Supporter / đội phát triển |
-| Người chốt | PM hoặc Technical Supporter. AI chỉ chạy Gate 0 và soạn R1–R4 có căn cứ |
+| Khía cạnh | Phía tổ chức thụ hưởng | Phía dự án | Đánh giá |
+|---|---|---|---|
+| Gate 0 — Pháp lý | Mục đích, dữ liệu xử lý | — | Đạt / Ngưng / Chờ xác nhận |
+| Kinh tế | BO-xx: hiện tại → mục tiêu | Chi phí, thu hồi vốn N tháng hoặc `[Chưa xác nhận]` | Đạt / Có điều kiện / Chưa đạt |
+| Vận hành | Người dùng, thiết bị, quy trình | Hạ tầng, hỗ trợ sau go-live | … |
+| Kỹ thuật | Dữ liệu, hệ thống liên quan | NN% vibecode Phase 1 / toàn bộ; phần cần trợ giúp | … |
+| Kế hoạch | Mốc mong muốn | Công sức, phase, người làm | … |
+| Chính trị – xã hội | Ảnh hưởng tới người, quy định | Pháp lý, bảo mật | … |
+| **Kết luận dự án** | | | **Triển khai được** — điều kiện: … |
+| Người chốt | PM hoặc Technical Supporter. AI chạy Gate 0, soạn đánh giá có căn cứ và đề xuất phương án | | |
 
 ## VI. AI Involvement Levels for PM
 
@@ -234,3 +261,4 @@ Nền tảng RM và RD của CMMI vẫn là khung tư duy đúng cho Requirement
 |---|---|---|---|
 | 1.0 | 2026-11-10 | Thuan | Bản đầu tiên: RE kế thừa CMMI RM/RD, cải tiến theo Agile/DevOps/AI, quy trình 7 bước, mức can thiệp AI, rủi ro, lộ trình và KPI |
 | 1.1 | 2026-11-10 | Thuan | Thêm §V Feasibility Decision Rules: Gate 0 pháp lý (ngưng duy nhất khi vi phạm pháp luật, quân sự, bí mật nhà nước…), MOV, SWOT, thu hồi vốn, cách triển khai; đánh số lại §VI–IX |
+| 1.2 | 2026-11-11 | Thuan | Thêm §IV.1 áp dụng vào chương trình vibecode (5 chặng, skill và tài liệu mỗi chặng, ba nguyên tắc của proposal). §V viết lại: đánh giá theo từng yêu cầu trên năm khía cạnh kinh tế, vận hành, kỹ thuật, kế hoạch, chính trị – xã hội, xét từ hai phía tổ chức thụ hưởng và dự án; kết luận Khả thi / Khả thi có điều kiện / Cần điều chỉnh; phương án và đàm phán win-win; cam kết bằng BPP. SWOT được thay bằng đánh giá năm khía cạnh |

@@ -3,38 +3,45 @@ title: Vibecode Delivery Workflow
 doc_id: FDVC-D01
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 0.9
+version: 1.0
 created: 2026-11-06
 updated: 2026-11-11
 status: Draft — chờ review
 language: vi
-related: [FDVC-D02, FDVC-D04, FDVC-D06, FDVC-R03 BA Assistant, FDVC-K01 Skill Catalog, FDVC-T00 Project Docs Template]
+related: [FDVC-S01 Requirements Engineering, FDVC-S02 Proposal, FDVC-S03 Project Charter, FDVC-S04 BRD, FDVC-S05 Traceability, FDVC-D02, FDVC-D04, FDVC-D06, FDVC-K01 Skill Catalog, FDVC-T00 Project Docs Template]
 ---
 
 # VIBECODE DELIVERY WORKFLOW
 
-> **Purpose:** quy trình end-to-end một project vibecode, từ lúc lấy yêu cầu tới khi chạy trên Production và bắt đầu vòng cải tiến tiếp theo. Tài liệu chỉ rõ ở mỗi chặng **ai làm, AI làm gì, tài liệu nào sinh ra và điều kiện để sang chặng sau**.
+> **Purpose:** quy trình end-to-end một project vibecode, từ lúc nhận yêu cầu tới khi chạy trên Production và bắt đầu vòng cải tiến tiếp theo. Tài liệu chỉ rõ ở mỗi chặng **ai làm, AI làm gì bằng skill nào, tài liệu nào sinh ra và điều kiện để sang chặng sau**.
 >
-> **Viết tắt:** **VC** = Vibecoder (Product Owner), **TS** = Technical Supporter, **AI** = AI agent của VC (Claude Code…), **CR** = Change Request, **RTM** = Requirements Traceability Matrix.
+> **Viết tắt:** **VC** = Vibecoder (người yêu cầu, Product Owner), **TS** = Technical Supporter, **AI** = AI agent của VC hoặc TS (Claude Code…), **CR** = Change Request, **RTM** = Requirements Traceability Matrix.
 
 ## 0. Decision Rights
 
 | Loại quyết định | Người quyết | Người tư vấn |
 |---|---|---|
 | Nghiệp vụ: làm gì, cho ai, quy tắc nào, ưu tiên nào | **VC** | TS, AI |
+| Thẩm định yêu cầu và phương án (PROPOSAL Verified) | **TS** | AI |
+| Phạm vi, nguồn lực, phê duyệt Charter | **Sponsor** (dự án nhỏ: VC kiêm) | TS |
 | Kỹ thuật, bảo mật, dữ liệu thật, chi phí hạ tầng | **TS** | AI |
 | Cách implement trong phạm vi đã duyệt | **AI** | TS (khi review) |
-| Phát hành lên Production | **VC và TS cùng đồng ý** | AI (báo cáo security check) |
+| Phát hành lên Production | **VC và TS cùng đồng ý** | AI (báo cáo pre-release-check) |
 
-AI review **chỉ có tính tư vấn**: AI không tự chốt một xung đột giữa VC và TS. Xung đột chưa giải quyết được ghi vào `DECISIONS.md` (`D-xxx`).
+AI **chỉ tư vấn**: AI không tự chốt một xung đột giữa VC và TS. Xung đột chưa giải quyết được ghi câu hỏi mở (`Q-xx`) hoặc `DECISIONS.md` (`D-xxx`) kèm người quyết và hạn trả lời.
 
 ## 1. Overview
 
+Năm chặng, mỗi chặng một skill chính và một gate:
+
 ```
-1 Elicitation → 2 Review & Baseline → 3 Workspace Setup → 4 Vibecode Loop ⟲ → 5.1 Pre-deploy → 5.2 Deploy & As-built → 6 Feedback
-                                                              ↑                                                              │
-                                                              └──────────── nhỏ / vừa ───────────────────────────────────────┤
-1 Elicitation ←──────────────────────────────── lớn (module mới, role mới, tích hợp mới) ─────────────────────────────────────┘
+1 Requirements & Proposal → 2 Agreement → 3 Design → 4 Implementation ⟲ → 5 Release → 6 Feedback & Change
+  handle-requirements        generate-docs   design-docs   init-project +      pre-release-check   ┐
+  PROPOSAL.md                CHARTER, BRD,   SPEC, DESIGN, vibecode theo UC    deploy-coolify      │
+  (TS thẩm định)             TRACEABILITY    BACKLOG       (hội thoại)         AS-BUILT            │
+                             (phê duyệt)     (TS rà)                                                │
+        ↑                                                       ↑                                   │
+        └────────── yêu cầu lớn: PROPOSAL v1.x ────────────────┴──── nhỏ / vừa: vào thẳng BACKLOG ─┘
 ```
 
 ```mermaid
@@ -44,235 +51,189 @@ flowchart TD
   classDef ai fill:#F1EFE8,stroke:#5F5E5A,color:#444441
   classDef doc fill:#FAEEDA,stroke:#854F0B,color:#633806
 
-  subgraph P1["1 · Elicitation"]
-    S0["TS: B0 profiling, Legal Gate, ước nhanh % khả năng"]:::ts
-    S1["TS: cài skill brd-analyst vào AI của VC"]:::ts
-    A1["AI: hỏi theo nhóm, sinh BRD, chấm % khả năng làm được"]:::ai
-    V1["VC: trả lời bằng ngôn ngữ nghiệp vụ"]:::vc
-    D1[/"BRD v0.x — Draft (có %)"/]:::doc
+  subgraph P1["1 · Requirements & Proposal"]
+    A1["AI: handle-requirements — phỏng vấn hoặc phân tích yêu cầu thô, Legal Gate, phương án, khả thi hai phía"]:::ai
+    V1["VC: kể vấn đề, trả lời, xác nhận"]:::vc
+    D1[/"PROPOSAL v0.x Draft"/]:::doc
+    T1{"TS thẩm định?"}
+    D1b[/"PROPOSAL v1.0 Verified"/]:::doc
   end
-  S0 --> S1 --> A1
   A1 <-->|"hỏi đáp"| V1
-  A1 --> D1
+  A1 --> D1 --> T1
+  T1 -- "Cần sửa" --> A1
+  T1 -- "Verified" --> D1b
 
-  subgraph P2["2 · Review & Baseline"]
-    R1["TS: review + feedback"]:::ts
-    R2["AI: skill review-docs"]:::ai
-    R3["VC: feedback nghiệp vụ"]:::vc
-    M2["TS: tổng hợp 3 nguồn, xử lý xung đột"]:::ts
-    G2{"VC + TS sign-off?"}
-    E2["AI: chỉnh BRD theo feedback"]:::ai
-    D2[/"BRD v1.0 — Baseline"/]:::doc
+  subgraph P2["2 · Agreement"]
+    A2["AI (TS chạy): generate-docs"]:::ai
+    D2[/"PROJECT_CHARTER, BRD, TRACEABILITY — Draft"/]:::doc
+    T2["TS: đọc lướt, sửa theo danh sách cần duyệt"]:::ts
+    V2["VC: đọc Charter §1–3, §6; BRD Phần 2, 5"]:::vc
+    G2{"Sponsor + TS phê duyệt?"}
+    D2b[/"Charter Approved · BRD v1.0 Baseline"/]:::doc
   end
-  D1 --> R1 & R2 & R3
-  R1 & R2 & R3 --> M2 --> G2
-  G2 -- "Chưa" --> E2 --> D1
-  G2 -- "Đạt" --> D2
+  D1b --> A2 --> D2 --> T2 & V2
+  T2 & V2 --> G2
+  G2 -- "Chưa" --> A2
+  G2 -- "Đạt" --> D2b
 
-  subgraph P3["3 · Workspace Setup"]
-    W1["TS: kiểm tra thư mục dự án có docs/BRD.md"]:::ts
-    W2["AI: brd-to-docs — BRD → SPEC, DESIGN, BACKLOG…"]:::ai
-    W3["AI: init-project — shadcn Next.js, STYLE.md, Fado SSO, RBAC, DB"]:::ai
-    W4["TS: tạo repo GitLab, gắn remote, push commit đầu"]:::ts
+  subgraph P3["3 · Design"]
+    A3["AI (TS chạy): design-docs"]:::ai
+    D3[/"SPEC, DESIGN, BACKLOG theo UC, DECISIONS; RTM cột Design, Task"/]:::doc
+    T3["TS: rà kỹ thuật (dữ liệu, phân quyền, tích hợp, bảo mật)"]:::ts
+    V3["VC: xác nhận SPEC đúng nghiệp vụ"]:::vc
   end
-  D2 --> W1 --> W2 --> W3 --> W4
+  D2b --> A3 --> D3 --> T3 & V3
 
-  subgraph P4["4 · Vibecode Loop"]
-    L1["VC: chọn / thêm / bớt việc trong BACKLOG"]:::vc
-    G4{"Thay đổi lớn so với BRD?"}
-    L5["TS: duyệt CR, ghi CHANGELOG"]:::ts
-    L2["AI: code, cập nhật SPEC + BACKLOG"]:::ai
-    L3["VC: thử, nghiệm thu"]:::vc
-    L4["AI: lưu mốc publish-to-git"]:::ai
+  subgraph P4["4 · Implementation"]
+    A4["AI: init-project — chỉ nền tảng"]:::ai
+    L1["VC: 'làm UC-001', 'tới đâu rồi?', 'tiếp tục'"]:::vc
+    G4{"Thay đổi lớn?"}
+    L2["AI: code theo UC, test theo AC, cập nhật BACKLOG + RTM"]:::ai
+    L3["VC: thử, nghiệm thu từng chức năng"]:::vc
     G4b{"Đủ cho một release?"}
   end
-  W4 --> L1 --> G4
-  G4 -- "Có" --> L5
-  L5 -- "Duyệt" --> L2
-  L5 -- "Từ chối / để sau" --> L1
-  G4 -- "Không" --> L2 --> L3 --> L4 --> G4b
+  T3 & V3 --> A4 --> L1 --> G4
+  G4 -- "Không" --> L2 --> L3 --> G4b
   G4b -- "Chưa" --> L1
+  G4 -- "Có" --> A1
 
-  subgraph P5a["5.1 · Pre-deploy"]
-    Q1["AI: security check + go-live checklist"]:::ai
-    Q2["TS: đánh giá tổng quan"]:::ts
-    Q3["VC: UAT"]:::vc
-    G5{"Hai bên thống nhất?"}
-    Q4["AI: merge, tag release vX.Y, push"]:::ai
+  subgraph P5["5 · Release"]
+    Q1["AI: pre-release-check"]:::ai
+    Q2["VC: UAT · TS: đánh giá"]:::ts
+    Y1["AI: deploy-coolify, AS-BUILT + RTM"]:::ai
   end
-  G4b -- "Đủ" --> Q1 --> Q2 & Q3
-  Q2 & Q3 --> G5
-  G5 -- "Chưa: cần sửa" --> L1
-  G5 -- "Đạt" --> Q4
+  G4b -- "Đủ" --> Q1 --> Q2 --> Y1
 
-  subgraph P5b["5.2 · Deploy & As-built"]
-    Y1["AI: deploy-coolify"]:::ai
-    Y2["TS: rà soát Production"]:::ts
-    Y3["AI: README + AS-BUILT + RTM"]:::ai
-    D5[/"AS-BUILT vX.Y"/]:::doc
-    G5b{"Cần re-baseline BRD?"}
-    D5b[/"BRD vX.(Y+1) — hợp nhất"/]:::doc
-  end
-  Q4 --> Y1 --> Y2 --> Y3 --> D5 --> G5b
-  G5b -- "Có" --> D5b
-
-  subgraph P6["6 · Feedback"]
+  subgraph P6["6 · Feedback & Change"]
     F1["VC: dùng thật, gửi feedback"]:::vc
-    G6{"Quy mô?"}
+    G6{"Loại thay đổi?"}
   end
-  G5b -- "Không" --> F1
-  D5b --> F1
-  F1 --> G6
+  Y1 --> F1 --> G6
   G6 -- "Nhỏ / vừa" --> L1
-  G6 -- "Lớn" --> S0
+  G6 -- "Lớn" --> A1
 ```
 
 ## 2. RACI by Phase
 
 R = làm chính · A = quyết định, ký duyệt · C = tư vấn, review · I = được thông báo
 
-| Phase | VC | TS | AI | Output |
-|---|---|---|---|---|
-| 1. Elicitation | C (cung cấp nghiệp vụ) | A, R (dẫn dắt) | R (hỏi, soạn BRD) | `BRD.md` v0.x Draft |
-| 2. Review & Baseline | **A** (nghiệp vụ) | **A**, R (tổng hợp) | C (review-docs) | `BRD.md` v1.0 Baseline |
-| 3. Workspace Setup | C (chọn màu, xác nhận phong cách) | A, R | R (sinh docs, init-project) | Thư mục dự án có code + `docs/` (kèm `STYLE.md`), repo GitLab |
-| 4. Vibecode Loop | **A**, R | C (chỉ CR lớn) | R | Code, `SPEC.md`/`BACKLOG.md`/`CHANGELOG.md` cập nhật |
-| 5.1 Pre-deploy | **A** (UAT) | **A** (go-live) | R (security check, release) | Git tag `vX.Y` |
-| 5.2 Deploy & As-built | C (kiểm tra bản thật) | A | R | Production, `README.md`, `AS-BUILT-vX.Y.md` |
-| 6. Feedback | R | A (phân loại) | R (ghi BACKLOG) | Backlog vòng mới |
+| Phase | VC | TS | Sponsor | AI | Output |
+|---|---|---|---|---|---|
+| 1. Requirements & Proposal | C (nghiệp vụ), A (đồng ý nội dung) | **A** (thẩm định) | I | R (`handle-requirements`) | `PROPOSAL.md` v1.0 Verified |
+| 2. Agreement | A (nghiệp vụ trong BRD) | R (chạy skill, sửa), **A** | **A** (Charter) | R (`generate-docs`) | `PROJECT_CHARTER.md` Approved, `BRD.md` v1.0 Baseline, `TRACEABILITY.md` |
+| 3. Design | C (xác nhận SPEC) | R, **A** (kỹ thuật) | I | R (`design-docs`) | `SPEC.md`, `DESIGN.md`, `BACKLOG.md`, `DECISIONS.md`, `GUIDE.md`, `AGENT.md` |
+| 4. Implementation | **A**, R (giao việc, nghiệm thu) | C (CR lớn, chỗ khó) | I | R (`init-project`, vibecode) | Code, `STYLE.md`, `BACKLOG.md` / `TRACEABILITY.md` / `CHANGELOG.md` cập nhật |
+| 5. Release | **A** (UAT) | **A** (go-live) | I | R (`pre-release-check`, `deploy-coolify`) | Git tag `vX.Y`, Production, `AS-BUILT-vX.Y.md` |
+| 6. Feedback & Change | R | A (phân loại) | A (thay đổi phạm vi) | R | Backlog vòng mới hoặc PROPOSAL v1.x |
 
 ## 3. Phase Details
 
-### 3.1 Phase 1 — Elicitation
+### 3.0 Project folder
 
-| | |
-|---|---|
-| **Input** | Nhu cầu ban đầu của VC; tài liệu, biểu mẫu, 3–5 dòng dữ liệu mẫu đã ẩn thông tin nhạy cảm |
-| **Steps** | 1. TS làm B0 profiling, kiểm tra **Legal Gate** và ước nhanh % khả năng làm được (FDVC-D02 §1, §5.0, §5). **Nhánh dừng duy nhất:** mục đích dự án vi phạm pháp luật (quân sự, bí mật nhà nước, lừa đảo, dữ liệu cá nhân trái phép…, FDVC-S01 §V.1) → ngưng, không lập BRD. Mọi yêu cầu còn lại, kể cả scope lớn, có user ngoài công ty hay có một phần cần điều chỉnh vì pháp lý / bảo mật, đều đi tiếp tới BRD. 2. TS cài skill `brd-analyst` vào AI của VC. 3. AI hỏi theo nhóm (2–4 câu mỗi lượt), VC trả lời; TS có thể ngồi cùng hoặc đọc transcript. 4. AI sinh `BRD.md` theo chuẩn 7 phần FDVC-S03, phủ toàn bộ scope (Phase 1 chi tiết, phase sau ở mức chức năng), có Use Case, Business Rules, Acceptance Criteria dạng Given – When – Then và ma trận truy vết, ghi MOV, SWOT, thu hồi vốn (mục 6.5), chấm % khả năng làm được cho Phase 1 và toàn bộ scope, ghi phần nào cần TS / dev team |
-| **Mode** | Khả năng từ 70% (Xanh): **BRD Lite** (Overview, Features, Business Rules, Feasibility %, Open Questions). Dưới 70% (Vàng/Đỏ): **BRD Full** |
-| **Output** | `BRD.md` v0.x, status `Draft`, có % khả năng làm được |
-| **Gate** | BRD có đủ mục bắt buộc theo quy mô (FDVC-S03); ma trận truy vết 7.4 không có FR thiếu UC, BO hoặc AC; mọi phần VC nêu có mặt trong BRD (Phase 1 hoặc Phase sau); có % và mức A–E từng hạng mục; mọi suy diễn của AI gắn `[Giả định]`, thông tin thiếu gắn `[Chưa xác nhận]` |
-| **Skill** | `brd-analyst` 1.2.0 (`skills/dist/brd-analyst.skill`) |
-
-### 3.2 Phase 2 — Review & Baseline
-
-Ba nguồn review độc lập rồi **đối chiếu**:
-
-| Nguồn | Tập trung vào |
-|---|---|
-| VC | Đúng nghiệp vụ chưa, có thiếu luồng hay quy tắc nào, ưu tiên đúng chưa |
-| TS | Legal Gate, MOV và thu hồi vốn (cung cấp đơn giá nếu AI ghi `[Chưa xác nhận]`), % khả năng làm được và mức A–E từng hạng mục (chốt người làm cho hạng mục C, D), phạm vi Phase 1 (tối đa 5 feature P0), auth, dữ liệu nhạy cảm, tích hợp |
-| AI (`review-docs`) | Tính nhất quán nội bộ, mục còn trống, `[Giả định]` chưa được xác nhận, feature thiếu acceptance criteria, mâu thuẫn giữa các mục |
-
-**Quy tắc tổng hợp:**
-1. TS lập bảng feedback gộp: mỗi dòng ghi nguồn, mục BRD, nội dung, đề xuất xử lý.
-2. Xung đột nghiệp vụ → VC quyết. Xung đột kỹ thuật, bảo mật → TS quyết. Không chốt được → ghi `D-xxx` trong `DECISIONS.md` kèm owner và hạn trả lời.
-3. AI chỉnh BRD, tăng version `v0.(x+1)`, lặp đến khi đạt gate.
-
-| | |
-|---|---|
-| **Output** | `BRD.md` **v1.0**, status `Baseline`, có tên người duyệt và ngày duyệt. Từ đây BRD **chỉ đọc**, mọi thay đổi đi qua CR |
-| **Gate** | VC và TS cùng sign-off; checklist FDVC-D02 §2.3 đạt; không còn open question chặn Phase 1 |
-| **Skill** | `review-docs` (cần xây) |
-
-### 3.3 Phase 3 — Workspace Setup
-
-**3.3.1 Project folder.** Một thư mục mang tên dự án chứa cả code lẫn `docs/`, cũng là repo GitLab và là thư mục mở AI tool. Thư mục này có từ Phase 1 (skill `brd-analyst` ghi `docs/BRD.md` vào đó) và lớn dần qua các phase:
+Một thư mục mang tên dự án chứa cả tài liệu lẫn code, cũng là repo GitLab và là thư mục mở AI tool. Thư mục có từ chặng 1 và lớn dần:
 
 ```
-fanaro-erp/                   ← mở AI tool tại đây; repo GitLab fanaro-erp → Coolify
-├── CLAUDE.md  AGENTS.md      ← CLAUDE.md: "@AGENTS.md" + quy tắc dự án; AGENTS.md do Next.js sinh
+nghi-phep/                    ← mở AI tool tại đây; repo GitLab nghi-phep → Coolify
+├── CLAUDE.md  AGENTS.md      ← sinh ở chặng 4 (init-project)
 ├── docs/                     ← không vào image Docker (.dockerignore)
-│   ├── BRD.md                ← v1.0 baseline, chỉ đọc
-│   ├── GUIDE.md  AGENT.md
-│   ├── SPEC.md  DESIGN.md  STYLE.md  BACKLOG.md  DECISIONS.md
-│   ├── CHANGELOG.md          ← delta so với BRD, ghi liên tục ở Phase 4
-│   └── releases/
-│       └── AS-BUILT-v1.0.md  ← sinh ở Phase 5.2
+│   ├── PROPOSAL.md           ← chặng 1; có phiên bản, đổi khi có yêu cầu lớn
+│   ├── PROJECT_CHARTER.md    ← chặng 2; Approved
+│   ├── BRD.md                ← chặng 2; v1.0 Baseline, chỉ đọc
+│   ├── TRACEABILITY.md       ← chặng 2 tạo; sống suốt dự án
+│   ├── GUIDE.md  AGENT.md  SPEC.md  DESIGN.md  BACKLOG.md  DECISIONS.md   ← chặng 3
+│   ├── STYLE.md              ← chặng 4 (init-project)
+│   ├── CHANGELOG.md          ← thay đổi loại Vừa ở chặng 4
+│   └── releases/             ← chặng 5: PRE-RELEASE-*, DEPLOYMENT, AS-BUILT-vX.Y
 ├── app/  components/  lib/  prisma/  proxy.ts
 └── Dockerfile  docker/entrypoint.sh
 ```
 
-| Mốc | Thư mục có gì |
-|---|---|
-| Phase 1 | `docs/BRD.md` (chưa có git) |
-| Phase 3 | Code, đủ `docs/`, git + commit đầu, remote GitLab |
-| Phase 5.2 | Thêm `README.md` hoàn chỉnh, `docs/releases/AS-BUILT-*.md`, tag release |
+Tên dự án viết thường, không dấu, nối gạch ngang; dùng chung cho thư mục, `package.json`, repo GitLab, ứng dụng Coolify. **Dự án nội bộ** giữ toàn bộ `docs/` trong repo (GitLab công ty, private). **Repo sẽ bàn giao ra ngoài công ty** (hiếm): PROPOSAL, Charter, BRD có ước lượng và chi phí do TS giữ riêng. Next.js chỉ phục vụ công khai thư mục `public/`, nên `docs/` không lộ ra web.
 
-Tên dự án viết thường, không dấu, nối gạch ngang; dùng chung cho thư mục, `package.json`, repo GitLab, ứng dụng Coolify. **Dự án nội bộ** giữ cả BRD trong repo (repo GitLab công ty, private). **Repo sẽ bàn giao ra ngoài công ty** (trường hợp hiếm): BRD bản có ước lượng do TS giữ riêng, trong repo chỉ giữ SPEC và các file còn lại. Next.js chỉ phục vụ công khai thư mục `public/`, nên `docs/` không lộ ra web.
-
-**3.3.2 Generate docs from BRD.** Dùng skill `brd-to-docs` (chạy **trước** `init-project`): skill copy template `templates/project-docs/docs/` (trừ `STYLE.md`), điền từ BRD theo mapping trong skill, chọn độ chi tiết theo quy mô, và dừng hỏi lại nếu BRD chưa phải v1.0 Baseline. Kết quả có thêm **Appendix A — BRD Coverage** cuối `SPEC.md` để kiểm tra gate "SPEC map đủ mọi mục BRD". Mỗi feature trong `SPEC.md` mang ID `FR-xxx`, mỗi business rule mang `BR-xxx`, mỗi tiêu chí nghiệm thu mang `AC-xxx`, đúng ID và nguồn mục BRD tương ứng (BRD cũ giữ `F-xx`, `BR-xx`): đây là gốc của traceability ở Phase 5.2.
-
-**3.3.3 Init app & style.** Dùng skill `init-project` (thay `init-web`):
-
-| Hạng mục | Chuẩn |
-|---|---|
-| Dựng khung | `pnpm dlx shadcn@latest init -t next -n <tên-dự-án> --no-monorepo -d` từ thư mục cha. Thư mục đã có `docs/` thì skill tạm chuyển `docs/` ra ngoài rồi đưa lại (lệnh dựng từ chối thư mục đã tồn tại) |
-| Framework | Next.js (App Router, không `src/`), shadcn Base UI, Tailwind 4, font **Inter** (subset `vietnamese`), icon **lucide**, pnpm. Luôn bản ổn định mới nhất |
-| Phong cách | Chốt theo loại hình (ERP, CRM, CMS, dashboard, landing page…) thành **`docs/STYLE.md`**: màu chủ đạo, radius, mật độ, bố cục, component. Áp ngay vào `app/globals.css` và app shell |
-| Authentication | Fado SSO (BFF, `proxy.ts` của Next.js 16), Strategy 1 hoặc 1A theo FDVC-D05 |
-| Authorization | Role và data scope lấy từ `SPEC.md` §3 / BRD 2.3.5; seed user thử cho từng role |
-| Database (Local) | Supabase hosted, **chỉ dùng như PostgreSQL** qua Prisma 7 + `@prisma/adapter-pg`. Không dùng Supabase Auth, Storage, RLS hay Realtime vì Production chạy PostgreSQL riêng trên Coolify (FDVC-D06 §2, §4) |
-| Đóng gói | `Dockerfile` + `docker/entrypoint.sh` chạy `prisma migrate deploy` trước khi phục vụ, để `deploy-coolify` dùng ngay |
-| Git | Lệnh dựng tự `git init` + commit đầu; gắn remote GitLab **ngay tại phase này**, không đợi tới pre-deploy |
+### 3.1 Phase 1 — Requirements & Proposal
 
 | | |
 |---|---|
-| **Output** | Dự án chạy được ở Local, giao diện đúng `STYLE.md`, đăng nhập được bằng từng role thử, repo GitLab có commit đầu |
-| **Gate** | AI đọc được `docs/GUIDE.md` và `docs/STYLE.md`; `SPEC.md` map đủ mọi mục BRD; `pnpm build` thành công; app chạy `localhost` |
-| **Skill** | `brd-to-docs` 1.0.2 (`skills/dist/brd-to-docs.skill`) cho 3.3.2; `init-project` 1.1.0 (`skills/dist/init-project.skill`) cho 3.3.3 |
+| **Input** | Nhu cầu ban đầu của VC, theo một trong hai dạng: (a) VC kể bằng lời, AI phỏng vấn; (b) yêu cầu thô VC gửi (tin nhắn, email, phiếu FDVC-T08, Excel, mô tả dài), AI phân tích rồi chỉ hỏi phần thiếu. Kèm tài liệu, biểu mẫu, 3–5 dòng dữ liệu mẫu đã ẩn thông tin nhạy cảm |
+| **Steps** | 1. TS cài skill `handle-requirements` vào AI của VC (hoặc TS tự chạy cùng VC). 2. AI kiểm tra **Legal Gate** ngay lượt đầu (FDVC-S01 §V.1): vi phạm pháp luật → ngưng, đây là nhánh dừng duy nhất. 3. AI khai thác theo nhóm, **vấn đề trước, tính năng sau**: mỗi vấn đề `PP-xx` có hậu quả đo được, mỗi mục tiêu `BO-xx` có MOV. 4. AI lập danh sách yêu cầu `REQ-xx`, mỗi yêu cầu có phương án và kết luận khả thi theo năm khía cạnh từ hai phía (FDVC-S01 §V.2), % làm được bằng vibecode, ước lượng; thống nhất cách hợp tác (kênh, thay đổi yêu cầu, chuyển giao, kiểm thử, nghiệm thu). 5. AI ghi `docs/PROPOSAL.md` (FDVC-S02) Draft. 6. TS thẩm định theo checklist PROPOSAL §4; cần sửa thì gọi lại skill |
+| **Output** | `PROPOSAL.md` **v1.0 Verified** |
+| **Gate** | Legal Gate Đạt; mỗi REQ gắn với PP / BO, có phương án, kết luận khả thi, mức A–E, phase; yêu cầu mức C, D, E có từ hai phương án; Phần 3 hợp tác được hai bên đồng ý; câu hỏi chặn Phase 1 có người và hạn trả lời |
+| **Skill** | `handle-requirements` 2.0.0 (thay `brd-analyst`) |
 
-### 3.4 Phase 4 — Vibecode Loop
+### 3.2 Phase 2 — Agreement
 
-`BACKLOG.md` là nguồn điều phối duy nhất. VC được thêm, bớt, đổi thứ tự việc; AI cập nhật `SPEC.md`, `BACKLOG.md` và lưu mốc git sau mỗi việc đạt (FDVC-G01 bước 5).
+| | |
+|---|---|
+| **Input** | `PROPOSAL.md` v1.0 Verified |
+| **Steps** | 1. TS chạy skill `generate-docs`: AI phân rã từng REQ thành Use Case, FR, Business Rule, NFR, Acceptance Criteria (Given – When – Then), ghi `PROJECT_CHARTER.md` (FDVC-S03, 9 mục), `BRD.md` (FDVC-S04, 7 phần), `TRACEABILITY.md` (FDVC-S05) và **danh sách cần duyệt**. 2. TS đọc lướt, tập trung vào danh sách cần duyệt (quyết định khi phân rã, giả định, câu hỏi, ô chưa xác nhận của Charter), sửa trực tiếp hoặc nhờ AI sửa. 3. VC đọc Charter §1–3, §6 và BRD Phần 2, 5 (đúng nghiệp vụ chưa). 4. Sponsor phê duyệt Charter; VC và TS phê duyệt BRD. 5. Báo AI chốt trạng thái |
+| **Output** | `PROJECT_CHARTER.md` v1.0 **Approved**, `BRD.md` v1.0 **Baseline** (chỉ đọc từ đây), `TRACEABILITY.md` Status `Đã thống nhất` |
+| **Gate** | Ma trận truy vết không có ô trống ở cột bắt buộc (mỗi REQ trong phạm vi có FR / NFR; mỗi FR có REQ, UC, BO, AC); phạm vi giống nhau ở PROPOSAL, Charter, BRD; đủ chữ ký phê duyệt |
+| **Skill** | `generate-docs` 1.0.0 |
 
-**Phân loại thay đổi so với BRD baseline:**
+### 3.3 Phase 3 — Design
+
+| | |
+|---|---|
+| **Input** | Charter Approved, BRD v1.0 Baseline, `TRACEABILITY.md` |
+| **Steps** | 1. TS chạy skill `design-docs`: copy template `templates/project-docs/docs/` (trừ `STYLE.md`), sinh SPEC, DESIGN, BACKLOG **chia theo use case** (mỗi epic một UC, mỗi task ghi FR và các AC phải đạt), DECISIONS (M, L), GUIDE, AGENT; điền cột Design, Task của `TRACEABILITY.md`; thêm Appendix A — BRD Coverage cuối SPEC. 2. TS rà kỹ thuật theo danh sách skill đưa ra: mô hình dữ liệu, phân quyền và phạm vi dữ liệu, tích hợp, bảo mật, môi trường, các `D-xxx` Proposed. 3. VC xác nhận SPEC §4–7 đúng nghiệp vụ |
+| **Output** | Bộ tài liệu thiết kế trong `docs/`, SPEC Approved, DESIGN được TS xác nhận |
+| **Gate** | SPEC map đủ mọi mục BRD (Appendix A); mọi dòng Phase 1 của RTM có Design và Task; TS xác nhận DESIGN |
+| **Skill** | `design-docs` 2.0.0 (thay `brd-to-docs`) |
+
+### 3.4 Phase 4 — Implementation
+
+**3.4.1 Dựng nền tảng — `init-project`.** Chỉ dựng phần nền để bước này chạy nhanh và ít hỏng; chức năng nghiệp vụ làm ở 3.4.2:
+
+| Hạng mục | Chuẩn |
+|---|---|
+| Khung | `create-next-app .` + shadcn/ui ngay trong thư mục dự án (đã có `docs/`); Next.js App Router, Tailwind 4, font **Inter** (subset `vietnamese`), icon **lucide**, pnpm, bản ổn định mới nhất |
+| Phong cách | Chốt theo loại hình thành **`docs/STYLE.md`**; app shell, trang tổng quan, menu theo danh sách use case (trang chưa làm hiển thị "sắp có") |
+| Authentication | Fado SSO (BFF, `proxy.ts`), Strategy 1 hoặc 1A theo FDVC-D05 |
+| Authorization | Khung `requireRole()` và phạm vi dữ liệu theo `SPEC.md` §3; seed một user thử cho mỗi role |
+| Database | Supabase hosted dùng như PostgreSQL qua Prisma 7; **chỉ bảng người dùng** và migration đầu tiên. Bảng nghiệp vụ tạo cùng use case dùng nó |
+| Chất lượng, đóng gói | Kiểm tra cấu hình, trang lỗi, `api/health`, header bảo mật, test runner với một smoke test, CI, `Dockerfile` + `docker/entrypoint.sh` tự `prisma migrate deploy` |
+| Git | Commit đầu; TS gắn remote GitLab ngay ở bước này |
+
+**3.4.2 Vibecode theo use case.** `BACKLOG.md` là nguồn điều phối; mỗi lần làm một task của một use case, xong khi các AC của nó đạt. VC nói tự nhiên, AI hiểu theo `AGENT.md` §7.1:
+
+| VC nói | AI làm |
+|---|---|
+| "Đang làm tới đâu rồi?" | Báo theo use case từ `BACKLOG.md` §1 và `TRACEABILITY.md` mục 4 |
+| "Tiếp tục" | Làm task `todo` kế tiếp, nói trước UC, FR, AC sẽ đạt |
+| "Làm chức năng gửi đơn" / "Làm UC-002" | Tìm UC, FR, AC; task lớn thì trình bày plan chờ đồng ý |
+| "Thêm cho mình …" | Phân loại thay đổi trước khi làm (bảng dưới) |
+
+Sau mỗi task: test mang ID AC, cập nhật `BACKLOG.md`, cột Code / Test / Status của `TRACEABILITY.md`, lưu mốc bằng `publish-to-git` (FDVC-G01 bước 5).
+
+**Phân loại thay đổi** (giống PROPOSAL §3.3):
 
 | Loại | Ví dụ | Xử lý |
 |---|---|---|
 | **Nhỏ** | Sửa giao diện, đổi nhãn, thêm cột hiển thị, sửa lỗi | AI làm luôn, ghi `BACKLOG.md` |
-| **Vừa** | Đổi một luồng trong feature đã có, thêm trường dữ liệu, thêm báo cáo đơn giản | AI làm, **ghi 1 dòng `CHANGELOG.md`** (`FR-xxx`, trước, sau, lý do) |
-| **Lớn** | Feature hay module mới, role mới, tích hợp hệ thống mới, dữ liệu nhạy cảm, đổi cách đăng nhập | **Dừng**, TS duyệt CR trước. Duyệt → ghi `CHANGELOG.md` + `D-xxx`. Để sau → đưa vào "Idea Parking Lot" (FDVC-D02 §3.1) |
+| **Vừa** | Đổi một luồng trong chức năng đã có, thêm trường dữ liệu, thêm báo cáo đơn giản | AI làm, ghi 1 dòng `CHANGELOG.md` (`FR-xxx`, trước, sau, lý do) và mục 3 `TRACEABILITY.md` |
+| **Lớn** | Chức năng hay module mới, vai trò mới, tích hợp mới, dữ liệu nhạy cảm, đổi cách đăng nhập | **Dừng.** AI nêu tác động theo `TRACEABILITY.md`; quay lại chặng 1 bằng `handle-requirements` chế độ bổ sung (REQ mới, PROPOSAL v1.x) → TS thẩm định → `generate-docs` cập nhật BRD v1.x, Charter nếu đổi phạm vi → `design-docs` cập nhật (FDVC-S05 §IX.4). Để sau → Idea Parking Lot |
 
-Ghi delta **ngay khi thay đổi xảy ra** là cách chính để chống lệch BRD. Nếu đợi tới lúc deploy mới đối chiếu, AI phải đoán lại lịch sử và rất dễ sót.
-
-| | |
-|---|---|
-| **Gate sang 5.1** | Đủ feature cho một release; mọi feature trong release đạt Definition of Done (FDVC-D04 §6); không còn CR lớn đang chờ |
-
-### 3.5 Phase 5.1 — Pre-deploy
-
-1. AI chạy security check: secrets trong code, `.env` bị commit, authorization từng API theo role, input validation, dependency có lỗ hổng, dữ liệu thử lẫn vào seed Production.
-2. AI chạy self-check P-10 và go-live checklist FDVC-D06 §7, xuất báo cáo.
-3. VC làm UAT với dữ liệu gần thật và từng role.
-4. TS đọc báo cáo, đánh giá tổng quan, trao đổi với VC. Có lỗi chặn → quay lại Phase 4.
-5. Hai bên thống nhất → AI merge, tag `vX.Y`, push bằng `publish-to-git`.
+Ghi delta **ngay khi thay đổi xảy ra** là cách chính để chống lệch BRD. Đợi tới lúc deploy mới đối chiếu thì AI phải đoán lại lịch sử và rất dễ sót.
 
 | | |
 |---|---|
-| **Output** | Báo cáo security check + checklist, git tag `vX.Y` |
-| **Gate** | Không còn finding mức Cao; VC đồng ý UAT; TS đồng ý go-live |
-| **Skill** | `pre-release-check` 1.0.1 (`skills/dist/pre-release-check.skill`: security check + P-10 + FDVC-D06 §7, báo cáo `docs/releases/PRE-RELEASE-*.md`), `publish-to-git` |
+| **Gate sang 5** | Đủ chức năng cho một release; mọi AC của FR P0 trong release đạt (RTM Status `Đạt`); không còn CR lớn đang chờ |
+| **Skill** | `init-project` 1.2.0, `publish-to-git` |
 
-### 3.6 Phase 5.2 — Deploy & As-built
+### 3.5 Phase 5 — Release
 
-1. AI deploy bằng `deploy-coolify`.
-2. TS rà soát Production: domain, database riêng, env vars, đăng nhập SSO, phân quyền.
-3. AI sinh hai tài liệu:
+**5.1 Pre-deploy.** AI chạy `pre-release-check` (security check, P-10, go-live checklist FDVC-D06 §7, báo cáo `docs/releases/PRE-RELEASE-*.md`); VC làm UAT với dữ liệu gần thật và từng role, theo AC; TS đánh giá tổng quan. Có lỗi chặn → quay lại 3.4.2. Hai bên thống nhất → AI tag `vX.Y`, push bằng `publish-to-git`.
 
-| File | Nằm ở | Đối tượng | Nội dung |
-|---|---|---|---|
-| `README.md` | `app/` | Người vận hành, dev tiếp quản | Chạy Local, danh sách env vars (không ghi giá trị), migration, cách deploy lại |
-| `AS-BUILT-vX.Y.md` | `docs/releases/` | VC, TS, stakeholder | Báo cáo bàn giao: thông tin deploy + **RTM đối chiếu BRD** + known issues |
+**5.2 Deploy & As-built.** AI deploy bằng `deploy-coolify`; TS rà Production (domain, database riêng, env vars, SSO, phân quyền); AI sinh `README.md` và `AS-BUILT-vX.Y.md` (RTM lấy từ `TRACEABILITY.md`, xem §4).
 
 | | |
 |---|---|
-| **Gate** | Production chạy đúng như UAT; `AS-BUILT` được TS duyệt và VC xác nhận |
-| **Skill** | `deploy-coolify` 1.0.0 (`skills/dist/deploy-coolify.skill`: chặn khi chưa có báo cáo `pre-release-check` / tag, PostgreSQL riêng, SSO client bản thật, ghi `docs/releases/DEPLOYMENT.md`), `as-built-report` (cần xây) |
+| **Gate** | Không còn finding mức Cao; VC đồng ý UAT; TS đồng ý go-live; Production chạy đúng như UAT; AS-BUILT được TS duyệt, VC xác nhận |
+| **Skill** | `pre-release-check` 1.0.1, `publish-to-git`, `deploy-coolify` 1.0.0, `as-built-report` (cần xây) |
 
-### 3.7 Phase 6 — Feedback & Next Cycle
+### 3.6 Phase 6 — Feedback & Change
 
-VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.4: nhỏ/vừa quay lại Phase 4 (AI ghi vào `BACKLOG.md` kèm `FR-xxx` liên quan); lớn (module mới, đối tượng người dùng mới) quay lại Phase 1 dưới dạng **BRD amendment**: chỉ khai thác phần mới, không làm lại từ đầu.
+VC thu feedback từ người dùng thật; TS phân loại theo bảng ở 3.4.2. Nhỏ / vừa quay lại 3.4.2. Lớn (module mới, đối tượng người dùng mới) quay lại chặng 1 dưới dạng **bổ sung PROPOSAL**: chỉ khai thác phần mới, ID tiếp nối, phân tích tác động trên `TRACEABILITY.md`, không làm lại từ đầu.
 
 ## 4. Requirements Drift Control — AS-BUILT
 
@@ -285,12 +246,12 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 | Lớp | File | Tính chất |
 |---|---|---|
 | Baseline (đã ký) | `BRD.md` vX.Y | Chỉ đọc giữa hai lần re-baseline. Là mốc để so sánh |
-| Living (đang chạy) | `SPEC.md`, `BACKLOG.md`, `CHANGELOG.md` | Cập nhật liên tục ở Phase 4. `SPEC.md` luôn mô tả đúng sản phẩm hiện tại |
+| Living (đang chạy) | `TRACEABILITY.md`, `SPEC.md`, `BACKLOG.md`, `CHANGELOG.md` | Cập nhật liên tục ở Phase 4. `SPEC.md` luôn mô tả đúng sản phẩm hiện tại; `TRACEABILITY.md` nối từng AC với code và test |
 | Snapshot (mỗi release) | `AS-BUILT-vX.Y.md` | Chụp lại hiện trạng tại release, so với baseline |
 
 **Cách đối chiếu (thực hiện cả hai, theo thứ tự):**
 
-1. **Đối chiếu trực tiếp — mỗi release.** AI lập RTM từ `SPEC.md` + `CHANGELOG.md` so với `BRD.md` baseline:
+1. **Đối chiếu trực tiếp — mỗi release.** AI lập RTM từ `TRACEABILITY.md` (đã có cột Code, Test, Status) + `CHANGELOG.md`, so với `BRD.md` baseline:
 
    | BRD ref | SPEC ID | Status | Thực tế đã build | Lý do / Decision | Duyệt |
    |---|---|---|---|---|---|
@@ -326,25 +287,24 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 
 | Phase | Skill | Status | Ghi chú |
 |---|---|---|---|
-| 1 | `brd-analyst` | **Có (1.2.0)** — `skills/dist/` | Ba quy mô S / M / L; Legal Gate (chỉ ngưng khi vi phạm pháp luật); MOV, SWOT, thu hồi vốn; chấm % khả năng làm được (mức A–E từng hạng mục, dự án hợp pháp không có kết luận "không làm được"); B0 profiling, 3 foundation decisions, P0/P1/P2, acceptance criteria, ID truy vết |
-| 2 | `review-docs` | **Cần xây** | Checklist FDVC-D02 §2.3 + kiểm tra nhất quán, xuất bảng feedback |
-| 3 | `brd-to-docs` | **Có (1.0.2)** — `skills/dist/` | Thay đề xuất `init-workspace` / `init-docs`: sinh SPEC, DESIGN, BACKLOG, DECISIONS, GUIDE, AGENT từ BRD v1.0, giữ ID, Appendix BRD Coverage, cập nhật khi BRD re-baseline. `CLAUDE.md` và `STYLE.md` do `init-project` lo |
-| 3 | `init-project` | **Có (1.1.0)** — `skills/dist/` | Thay `init-web`: `create-next-app .` + shadcn/ui ngay trong thư mục dự án, `STYLE.md` theo loại hình, Fado SSO + RBAC theo SPEC, Supabase + Prisma 7, Dockerfile tự migrate; sản phẩm có user ngoài công ty thì dừng, chuyển TS |
-| 4, 5.1 | `publish-to-git` | Có sẵn | Lưu mốc ở Phase 4; tag release ở 5.1 |
-| 5.1 | `pre-release-check` | **Có (1.0.1)** — `skills/dist/` | Script tĩnh S01–S15 + lint/typecheck/test/build/audit + checklist công ty A–G + `security-review` / `code-review` khi có thay đổi đang chờ; kết luận 3 mức, chỉ đọc và báo cáo |
-| 5.2 | `deploy-coolify` | **Có (1.0.0)** — `skills/dist/` | Thay bản tổ chức dựa trên `init-web`: cổng `pre-release-check` + tag `vX.Y`, đọc cấu hình từ scaffold `init-project`, kế hoạch chờ VC đồng ý, PostgreSQL riêng trên Coolify, biến bản thật không dùng lại giá trị Local, ghim commit của tag, kiểm tra trên tên miền thật, ghi `DEPLOYMENT.md` + Session Log |
-| 5.2 | `as-built-report` | **Cần xây** | Sinh RTM từ BRD + SPEC + CHANGELOG, đề xuất re-baseline |
+| 1 | `handle-requirements` | **Có (2.0.0)** — `skills/dist/` | Thay `brd-analyst`. Phỏng vấn hoặc phân tích yêu cầu thô; Legal Gate; vấn đề trước tính năng sau; REQ có phương án, khả thi năm khía cạnh hai phía, % vibecode; thống nhất cách hợp tác; chế độ bổ sung yêu cầu có phân tích tác động. Ra `PROPOSAL.md` |
+| 2 | `generate-docs` | **Có (1.0.0)** — `skills/dist/` | PROPOSAL Verified → `PROJECT_CHARTER.md`, `BRD.md`, `TRACEABILITY.md`; phân rã REQ thành UC, FR, BR, NFR, AC; danh sách cần duyệt; chốt Approved / Baseline; chế độ cập nhật khi PROPOSAL có phiên bản mới |
+| 3 | `design-docs` | **Có (2.0.0)** — `skills/dist/` | Thay `brd-to-docs`. BRD Baseline → SPEC, DESIGN, BACKLOG theo use case, DECISIONS, GUIDE, AGENT; cột Design, Task của RTM; danh sách điểm kỹ thuật cho TS |
+| 4 | `init-project` | **Có (1.2.0)** — `skills/dist/` | Chỉ dựng nền tảng: khung, `STYLE.md`, menu theo use case, Fado SSO, khung RBAC, database với bảng người dùng, nền chất lượng và Dockerfile |
+| 4, 5 | `publish-to-git` | Có sẵn | Lưu mốc sau mỗi chức năng; tag release |
+| 5 | `pre-release-check` | **Có (1.0.1)** — `skills/dist/` | Script tĩnh S01–S15 + lint/typecheck/test/build/audit + checklist công ty; kết luận 3 mức, chỉ đọc và báo cáo |
+| 5 | `deploy-coolify` | **Có (1.0.0)** — `skills/dist/` | Cổng `pre-release-check` + tag `vX.Y`, PostgreSQL riêng, biến bản thật, kiểm tra trên tên miền thật, ghi `DEPLOYMENT.md` |
+| 5 | `as-built-report` | **Cần xây** | Sinh AS-BUILT từ `TRACEABILITY.md` + CHANGELOG, đề xuất re-baseline |
 
 ## 6. Open Issues
 
-- [x] ~~**Bottleneck Phase 3:** hiện chỉ TS (Thuan) khởi tạo~~ → `brd-to-docs` + `init-project` cho phép Supporter khác (hoặc user) tự làm Phase 3. Còn mở: chạy eval `brd-to-docs` trên 2–3 BRD thật trước khi phân phối rộng.
-- [x] ~~Design style chuẩn vibecode~~ → `docs/STYLE.md` (FDVC-T07) do `init-project` chốt theo preset loại hình. Còn mở: [điền: màu thương hiệu Fado nếu muốn mọi sản phẩm nội bộ dùng chung].
+- [ ] Chạy eval `handle-requirements`, `generate-docs`, `design-docs` trên 2–3 dự án thật trước khi phân phối rộng.
 - [ ] **Secret Fado SSO test client** cho `init-project` (`references/fado-sso.md` §2): điền trước khi phân phối skill qua kênh nội bộ.
-- [ ] **Nơi lưu `docs/`:** repo GitLab private riêng hay thư mục đồng bộ — [điền].
+- [ ] **Ứng dụng BA chat** (FDVC-R03, R04) vẫn sinh BRD trực tiếp với token `[[BRD_READY]]`: cần quyết định chuyển sang PROPOSAL hay giữ cho kênh chat.
 - [ ] **Ngưỡng re-baseline** (§4) cần TS hiệu chỉnh sau 2–3 project thực tế.
-- [ ] **Mức Xanh có bắt buộc BRD không:** đề xuất BRD Lite; cần chốt có cho phép bỏ qua BRD, đi thẳng `SPEC.md` (Method 1, 2 ở FDVC-D02) hay không.
-- [ ] Đầu mối nhận BRD của sản phẩm có user ngoài công ty (FDVC-D05 §5–6).
-- [ ] Cập nhật FDVC-K01 (Skill Catalog) và FDVC-G01 (User guide) cho khớp workflow này sau khi được duyệt.
+- [ ] Dự án rất nhỏ (cá nhân, mức Xanh) có được gộp chặng 1–2 (PROPOSAL rút gọn, bỏ Charter) không — cần chốt.
+- [ ] Đầu mối nhận hồ sơ của sản phẩm có user ngoài công ty (FDVC-D05 §5–6).
+- [x] ~~Cập nhật FDVC-K01 và FDVC-G01 cho khớp workflow~~ → cập nhật cùng bản 1.0.
 
 | Version | Date | Author | Changes |
 |---|---|---|---|
@@ -357,3 +317,4 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 | 0.7 | 2026-11-09 | Thuan | Phase 1 bỏ nhánh "Không khả thi → dừng": mọi yêu cầu đều lập BRD phủ toàn bộ scope và chấm % khả năng làm được (FDVC-D02 §5); `brd-analyst` 1.1.0 |
 | 0.8 | 2026-11-10 | Thuan | Phase 1 thêm Legal Gate là nhánh dừng duy nhất (FDVC-S01 §V.1); BRD ghi MOV, SWOT, thu hồi vốn; `brd-analyst` 1.2.0 |
 | 0.9 | 2026-11-11 | Thuan | BRD theo chuẩn 7 phần FDVC-S03: ID `FR-xxx`, `BR-xxx`, `AC-xxx` trong CHANGELOG và RTM; số mục BRD trong RTM theo cấu trúc mới; `brd-analyst` 1.3.0, `brd-to-docs` 1.1.0 |
+| 1.0 | 2026-11-11 | Thuan | Viết lại theo quy trình mới: 1 Requirements & Proposal (`handle-requirements` → `PROPOSAL.md`, TS thẩm định) → 2 Agreement (`generate-docs` → PROJECT_CHARTER, BRD, TRACEABILITY, phê duyệt) → 3 Design (`design-docs`, TS rà kỹ thuật) → 4 Implementation (`init-project` chỉ nền tảng, vibecode theo use case bằng hội thoại) → 5 Release → 6 Feedback & Change; thêm Sponsor vào decision rights và RACI; yêu cầu lớn quay lại chặng 1 dưới dạng PROPOSAL v1.x; AS-BUILT lấy RTM từ `TRACEABILITY.md`; bỏ skill `review-docs` (thay bằng danh sách cần duyệt của `generate-docs`) |

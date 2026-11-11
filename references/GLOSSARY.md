@@ -3,7 +3,7 @@ title: Vibecoding Glossary
 doc_id: FDVC-R02
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.3
+version: 1.4
 created: 2026-11-05
 updated: 2026-11-11
 status: Released
@@ -29,6 +29,10 @@ Bạn không cần nhớ hết, chỉ cần tra ở đây khi gặp thuật ng�
 | CRM | Hệ thống quản lý quan hệ khách hàng: hồ sơ khách, lịch sử liên hệ, nhắc việc chăm sóc |
 | ERP | Hệ thống quản trị tổng thể doanh nghiệp: kho, mua hàng, bán hàng, kế toán, nhân sự liên thông |
 | Dashboard | Trang tổng hợp số liệu, biểu đồ để theo dõi và ra quyết định |
+| Proposal (bản đề xuất) | Tài liệu đầu tiên của dự án: vấn đề, danh sách yêu cầu, cách làm cho từng yêu cầu, đánh giá làm được hay cần điều kiện gì, cách hai bên phối hợp. Hỗ trợ kỹ thuật thẩm định trước khi làm tiếp |
+| Project Charter (tôn chỉ dự án) | Tài liệu ký thống nhất: dự án giải quyết vấn đề gì, mục tiêu đo bằng gì, bàn giao gì khi nào, ai chịu trách nhiệm và có quyền gì |
+| MOV (Measurable Organizational Value) | Giá trị đo được dự án mang lại, ví dụ "giờ tổng hợp báo cáo: 2 ngày → 2 giờ" |
+| Năm khía cạnh khả thi | Kinh tế (lợi ích có xứng chi phí), vận hành (dùng được trong công việc thật), kỹ thuật (làm được với công nghệ hiện có), kế hoạch (kịp thời gian, đủ người), chính trị – xã hội (không gây hại, đúng luật); xét từ phía người dùng và phía người làm |
 | BRD (Business Requirements Document) | Tài liệu yêu cầu nghiệp vụ: doanh nghiệp cần gì và vì sao |
 | SPEC (Product Specification) | Tài liệu đặc tả sản phẩm: ai dùng, làm gì, quy tắc nghiệp vụ |
 | Backlog | Danh sách việc cần làm và tiến độ của dự án |
@@ -110,3 +114,4 @@ Bạn không cần nhớ hết, chỉ cần tra ở đây khi gặp thuật ng�
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh; bổ sung Acceptance criteria, Phase, Milestone, Rollback, Seed data, Authentication, Authorization, Go-live, Secret, System prompt |
 | 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: bỏ Clerk, Better Auth, Neon |
 | 1.3 | 2026-11-11 | Thuan | Thêm thuật ngữ BRD theo chuẩn FDVC-S03: Stakeholder, Actor, AS-IS / TO-BE, Gap Analysis, Use Case, User Story, FR / NFR, Business Rule, Given – When – Then, Traceability Matrix |
+| 1.4 | 2026-11-11 | Thuan | Thêm Proposal, Project Charter, MOV, Requirement Register, năm khía cạnh khả thi |

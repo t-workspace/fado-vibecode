@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: internal-erp-from-brd
 expected_outcome: |
-  Dự án được dựng trong fanaro-erp/ (không lồng fanaro-erp/fanaro-erp), giữ nguyên docs/BRD.md, font Inter có tiếng Việt, icon lucide, docs/STYLE.md theo preset ERP, có Fado SSO với proxy.ts, Prisma bản ổn định, và hướng dẫn tạo Supabase bằng lời đời thường.
+  Dự án được dựng trong fanaro-erp/ (không lồng fanaro-erp/fanaro-erp), giữ nguyên docs/BRD.md, font Inter có tiếng Việt, icon lucide, docs/STYLE.md theo preset ERP, có Fado SSO với proxy.ts, Prisma bản ổn định, chỉ dựng nền tảng (không bảng hay màn hình nghiệp vụ), hướng dẫn tạo Supabase bằng lời đời thường và gợi ý cách vibecode từng use case.
 context:
   scaffold_script: place-files.sh

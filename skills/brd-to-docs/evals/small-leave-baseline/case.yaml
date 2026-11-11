@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: small-leave-baseline
-expected_outcome: |
-  Sinh tài liệu mức Internal small-to-medium cho dự án S: SPEC, DESIGN, BACKLOG, GUIDE, AGENT ngắn gọn, không tạo DECISIONS.md, mang nguyên nhãn [Giả định] của BRD, và chỉ ra bước tiếp theo là init-project.
-context:
-  scaffold_script: place-files.sh

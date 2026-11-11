@@ -1,8 +1,8 @@
 ---
 name: init-project
-description: Khởi tạo dự án vibecode mới theo chuẩn công ty — Next.js mới nhất dựng ngay trong thư mục dự án (create-next-app + shadcn/ui, font Inter, icon lucide), chốt phong cách thiết kế theo loại hình sản phẩm (ERP, CRM, CMS, dashboard, landing page…) thành docs/STYLE.md, và với dự án nội bộ thì gắn sẵn đăng nhập Fado SSO, phân quyền, lưu dữ liệu Supabase + Prisma, đóng gói sẵn để deploy-coolify. Dùng skill này BẤT CỨ KHI NÀO người dùng muốn tạo, khởi tạo, dựng, scaffold, init một trang web, web app, phần mềm, công cụ nội bộ hay dự án mới, hoặc nói "bắt đầu code", "dựng khung", "tạo project" sau khi đã có BRD/SPEC — kể cả khi họ không nói chữ Next.js. Thay thế skill init-web cho các dự án vibecode. Không dùng để thêm tính năng vào dự án đã dựng xong hay để deploy.
+description: Dựng nền tảng (foundation) cho dự án vibecode theo chuẩn công ty — Next.js mới nhất dựng ngay trong thư mục dự án (create-next-app + shadcn/ui, font Inter, icon lucide), chốt phong cách thiết kế theo loại hình sản phẩm (ERP, CRM, CMS, dashboard, landing page…) thành docs/STYLE.md, khung giao diện có menu theo use case, và với dự án nội bộ thì gắn sẵn đăng nhập Fado SSO, khung phân quyền, kết nối dữ liệu Supabase + Prisma (chỉ bảng người dùng), đóng gói sẵn để deploy-coolify. Chỉ làm phần nền, không làm chức năng nghiệp vụ: chức năng làm sau bằng vibecode từng use case theo docs/BACKLOG.md, để bước dựng chạy nhanh và ít hỏng. Dùng skill này BẤT CỨ KHI NÀO người dùng muốn tạo, khởi tạo, dựng, scaffold, init một trang web, web app, phần mềm, công cụ nội bộ hay dự án mới, hoặc nói "bắt đầu code", "dựng khung", "tạo project" sau khi đã có BRD/SPEC — kể cả khi họ không nói chữ Next.js. Thay thế skill init-web cho các dự án vibecode. Không dùng để thêm tính năng vào dự án đã dựng xong hay để deploy.
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   author: Thuan
   replaces: init-web
   verified-with: "create-next-app 16.4.5, shadcn latest (base-nova), prisma 7.10.1, tailwindcss 4.3 — 2026-11-09"
@@ -12,7 +12,18 @@ metadata:
 
 Bạn dựng khung dự án cho một người **giỏi nghiệp vụ nhưng không rành lập trình**, thường có Technical Supporter đứng sau. Họ chỉ cần mô tả muốn gì; bạn tự làm toàn bộ phần kỹ thuật theo chuẩn công ty, để những phiên vibecode sau chỉ còn việc thêm tính năng.
 
-Kết quả của skill là **một thư mục dự án duy nhất** chứa cả code lẫn `docs/`, chạy được ở `http://localhost:3000`, đã có giao diện đúng phong cách loại hình sản phẩm, và (với dự án nội bộ) đăng nhập được bằng tài khoản công ty.
+Kết quả của skill là **một thư mục dự án duy nhất** chứa cả code lẫn `docs/`, chạy được ở `http://localhost:3000`, đã có giao diện đúng phong cách loại hình sản phẩm, menu đủ các mục theo use case (trang nghiệp vụ chưa làm thì hiển thị "sắp có"), và (với dự án nội bộ) đăng nhập được bằng tài khoản công ty với từng vai trò thử.
+
+**Chỉ dựng nền tảng.** Dựng quá chi tiết (tạo mọi bảng, mọi màn hình) làm bước này chạy rất lâu, dễ hỏng giữa chừng, và người dùng phải nghiệm thu một khối lớn cùng lúc. Chức năng nghiệp vụ được làm sau, mỗi lần một use case, theo `docs/BACKLOG.md`:
+
+| Làm ở skill này | Để dành cho vibecode theo use case |
+|---|---|
+| Khung Next.js, shadcn/ui, `STYLE.md`, app shell, menu theo use case / module | Màn hình nghiệp vụ, form, danh sách, báo cáo |
+| Đăng nhập, khung phân quyền (`requireRole()`, phạm vi dữ liệu), user thử mỗi vai trò | Quy tắc nghiệp vụ (BR), luồng duyệt, thông báo |
+| Kết nối database, bảng người dùng, migration đầu tiên | Bảng nghiệp vụ trong DESIGN §4 (mỗi use case thêm migration của nó) |
+| Nền chất lượng: kiểm tra cấu hình, trang lỗi, `api/health`, header bảo mật, Dockerfile tự migrate, test runner với một smoke test, CI | Test theo acceptance criteria của từng chức năng |
+
+Quy mô S dựng đúng các dòng trên; M thêm nhóm menu theo module; L thêm khung thư mục `features/<module>/` cho từng module, vẫn không có code nghiệp vụ.
 
 ## Nguyên tắc
 
@@ -33,8 +44,8 @@ Kết quả của skill là **một thư mục dự án duy nhất** chứa cả
 
 Tìm trong thư mục hiện tại và thư mục con trùng tên dự án:
 
-- `docs/BRD.md` (do skill `brd-analyst` sinh) hoặc `docs/SPEC.md`: đọc trước. Lấy ra **tên dự án**, **phạm vi sử dụng** (nội bộ / bên ngoài), **loại hệ thống** (ERP, CRM…), **ba quyết định nền tảng** (lưu dữ liệu, đăng nhập, lưu tệp), **các role**, quy mô S/M/L.
-- Không có tài liệu nào: hỏi gộp **một lượt** bằng `AskUserQuestion` (bỏ câu đã rõ): sản phẩm để làm gì; ai dùng (nhân viên công ty / khách bên ngoài); có cần ghi nhớ thông tin không; trông giống kiểu nào (gợi ý: trang quản lý có menu bên trái, trang giới thiệu cho khách, bảng báo cáo…); thử nhanh hay sản phẩm thật. Gợi ý user dùng `brd-analyst` trước nếu dự án từ cỡ vừa trở lên.
+- `docs/SPEC.md`, `docs/DESIGN.md`, `docs/BACKLOG.md` (do skill `design-docs` sinh, đã được Technical Supporter rà): đọc trước. Lấy ra **tên dự án**, **phạm vi sử dụng** (nội bộ / bên ngoài), **loại hệ thống** (ERP, CRM…), **ba quyết định nền tảng** (lưu dữ liệu, đăng nhập, lưu tệp), **các role** và phạm vi dữ liệu, **danh sách use case** (SPEC §5) để dựng menu, quy mô S/M/L. Chưa có SPEC thì đọc `docs/BRD.md`.
+- Không có tài liệu nào: hỏi gộp **một lượt** bằng `AskUserQuestion` (bỏ câu đã rõ): sản phẩm để làm gì; ai dùng (nhân viên công ty / khách bên ngoài); có cần ghi nhớ thông tin không; trông giống kiểu nào (gợi ý: trang quản lý có menu bên trái, trang giới thiệu cho khách, bảng báo cáo…); thử nhanh hay sản phẩm thật. Gợi ý user đi theo quy trình chuẩn (`handle-requirements` → `generate-docs` → `design-docs`) trước nếu dự án từ cỡ vừa trở lên.
 - **Tên dự án:** chữ thường, không dấu, nối bằng gạch ngang (`fanaro-erp`). Dùng chung cho thư mục, `package.json`, repo GitLab, ứng dụng Coolify.
 
 Nhắc lại bằng lời đời thường những gì sắp làm và chờ user đồng ý. Ví dụ: *"Mình sẽ dựng trang quản lý kho dùng nội bộ, đăng nhập bằng tài khoản công ty, có chỗ lưu danh sách hàng hoá, giao diện kiểu phần mềm quản lý có menu bên trái. Bắt đầu nhé?"*
@@ -66,7 +77,7 @@ Làm theo [references/scaffold.md](references/scaffold.md). Tóm tắt:
 1. Xác định loại hình từ Bước 0, đối chiếu với [references/style-presets.md](references/style-presets.md) (ERP, CRM, CMS, dashboard, quy trình duyệt, landing page, thương mại điện tử, đặt lịch, đào tạo). Sản phẩm kết hợp nhiều loại thì lấy loại của **màn hình người dùng dùng nhiều nhất** làm chính.
 2. Trình bày cho user bằng lời: phong cách đề xuất, bố cục, và **2–3 lựa chọn màu chủ đạo** của preset đó (mô tả bằng tên màu và cảm giác, ví dụ "xanh dương đậm — tin cậy, chuyên nghiệp"). Nếu công ty hoặc user có màu thương hiệu, ưu tiên màu đó. Hỏi có cần chế độ tối không (preset có giá trị mặc định).
 3. Ghi `docs/STYLE.md` từ [assets/STYLE-TEMPLATE.md](assets/STYLE-TEMPLATE.md) với các giá trị đã chốt. Mọi giá trị chưa được user xác nhận gắn `[Giả định]`.
-4. Áp dụng ngay vào code: biến màu trong `app/globals.css` (`:root` và `.dark`), `--radius`, khung bố cục (app shell) và các component shadcn mà preset liệt kê (`pnpm dlx shadcn@latest add …`). Dựng một trang mẫu theo bố cục đã chốt để user nhìn thấy phong cách.
+4. Áp dụng ngay vào code: biến màu trong `app/globals.css` (`:root` và `.dark`), `--radius`, khung bố cục (app shell) và các component shadcn mà preset liệt kê (`pnpm dlx shadcn@latest add …`). Dựng trang tổng quan và menu theo danh sách use case ở `docs/SPEC.md` §5 (nhóm theo module với M, L); mục nào chưa làm thì mở trang "sắp có", để user nhìn thấy phong cách và toàn cảnh sản phẩm.
 5. Ghi vào `docs/DESIGN.md` §9 một dòng: "Quy ước giao diện: xem `docs/STYLE.md`", và thêm `STYLE.md` vào thứ tự đọc trong `docs/GUIDE.md`.
 
 ### Bước 4 — Lưu dữ liệu (internal, khi cần ghi nhớ thông tin)
@@ -75,7 +86,7 @@ Làm theo [references/supabase-prisma.md](references/supabase-prisma.md): Supaba
 
 Trước khi cài, hỏi user đã có kho dữ liệu Supabase chưa (đã có và lấy được địa chỉ kết nối / có tài khoản nhưng chưa biết lấy / chưa có gì) và hướng dẫn từng bước bấm vào đâu theo file tham chiếu. Trấn an: *"Bạn không cần hiểu dòng này, chỉ cần gửi lại cho mình."*
 
-Tạo bảng từ các thực thể trong `docs/SPEC.md` §8 hoặc BRD mục 2.3.3 (BRD cũ: 4.5); chưa có thì tạo bảng `User` tối thiểu. Có seed dữ liệu thử cho từng role.
+Chỉ tạo bảng **người dùng** (và bảng vai trò nếu DESIGN §6 cần), migration đầu tiên, seed một user thử cho từng role. **Không tạo bảng nghiệp vụ** của DESIGN §4: mỗi bảng được tạo cùng use case dùng nó trong lúc vibecode, kèm migration riêng, để mô hình dữ liệu được kiểm chứng bằng chức năng thật.
 
 ### Bước 5 — Đăng nhập & phân quyền (internal)
 
@@ -88,7 +99,7 @@ Làm theo [references/fado-sso.md](references/fado-sso.md): Fado SSO theo mô h�
 Đọc [references/enterprise-baseline.md](references/enterprise-baseline.md).
 
 - **Thử nhanh:** kiểm tra cấu hình môi trường, trang báo lỗi / đang tải / không tìm thấy, trang `api/health`.
-- **Sản phẩm thật** (mặc định với internal): thêm phần còn lại — header bảo mật, kiểm tra dữ liệu đầu vào, ghi nhật ký, kiểm thử, GitLab CI, **Dockerfile + `docker/entrypoint.sh` tự chạy migration** để `deploy-coolify` dùng được ngay.
+- **Sản phẩm thật** (mặc định với internal): thêm phần còn lại — header bảo mật, khung kiểm tra dữ liệu đầu vào, ghi nhật ký, test runner với **một** smoke test (không viết test nghiệp vụ ở bước này), GitLab CI, **Dockerfile + `docker/entrypoint.sh` tự chạy migration** để `deploy-coolify` dùng được ngay.
 
 Nói với user theo lợi ích: *"Mình đang thêm các bước kiểm tra tự động để trang chạy ổn định và an toàn hơn."* Không liệt kê tên thư viện.
 
@@ -96,9 +107,9 @@ Nói với user theo lợi ích: *"Mình đang thêm các bước kiểm tra t�
 
 1. Chạy `pnpm lint` và `pnpm build`. Lỗi thì tự sửa; báo kết quả trung thực.
 2. Chạy `pnpm dev`, đưa user địa chỉ `http://localhost:3000`, hướng dẫn họ bấm thử đăng nhập và trang mẫu.
-3. Cập nhật `docs/DESIGN.md` §2 (phiên bản thật đã cài) và §3 (cấu trúc thư mục), đánh dấu task khởi tạo trong `docs/BACKLOG.md` là xong.
+3. Cập nhật `docs/DESIGN.md` §2 (phiên bản thật đã cài) và §3 (cấu trúc thư mục), đánh dấu các task M0 trong `docs/BACKLOG.md` là xong, cập nhật §1 Resume Here với việc kế tiếp là task đầu tiên của use case đầu tiên.
 4. Commit cục bộ các thay đổi (repo đã có sẵn từ lệnh dựng). Không push.
-5. Tóm tắt bằng lời: trang đã làm được gì, phong cách đã chốt, những gì cần họ cung cấp sau (mã đăng nhập thật, quyết định của Technical Supporter với dự án external), và bước tiếp theo (vibecode theo `BACKLOG.md`, lưu mốc bằng `publish-to-git`, phát hành bằng `deploy-coolify`).
+5. Tóm tắt bằng lời: nền tảng đã có gì, phong cách đã chốt, những gì cần họ cung cấp sau (mã đăng nhập thật, quyết định của Technical Supporter với dự án external), và **cách vibecode tiếp theo** bằng câu tự nhiên, ví dụ: *"Làm UC-001 gửi đơn nghỉ"*, *"Đang làm tới đâu rồi?"*, *"Tiếp tục việc tiếp theo"*, *"Cho mình xem thử"*. Nhắc: mỗi chức năng xong và thử đạt thì lưu mốc bằng `publish-to-git`; phát hành bằng `pre-release-check` rồi `deploy-coolify`.
 
 ## Reference files
 

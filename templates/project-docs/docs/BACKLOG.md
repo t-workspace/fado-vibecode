@@ -5,7 +5,7 @@ owner: "[Product Owner]"
 created: "[YYYY-MM-DD]"
 updated: "[YYYY-MM-DD]"
 language: "[vi]"
-template: "FDVC-T05 v1.1 — Thuan, 2026-11-05"
+template: "FDVC-T05 v1.2 — Thuan, 2026-11-11"
 ---
 
 # BACKLOG — [Tên project]
@@ -58,11 +58,13 @@ Definition of Done chung: `DESIGN.md` §12.
 | M0-01 | Scaffold project bằng `init-project`, chốt `STYLE.md` | — | P0 | S | — | todo |
 | M0-02 | Setup dev database và initial migration | — | P0 | S | M0-01 | todo |
 
-### Epic M1 — [Tên epic]
+### Epic M1 — [UC-001 Tên use case]
+
+> Gợi ý: mỗi epic là một use case (hoặc nhóm use case liên quan). Mỗi task là một lát cắt nghiệm thu được, ghi các AC phải đạt.
 
 | ID | Task | Feature | Priority | Size | Depends on | Status |
 |---|---|---|---|---|---|---|
-| M1-01 | [Mô tả task] | [FR-001] | P0 | M | M0-02 | todo |
+| M1-01 | [Màn hình gửi đơn + chặn vượt ngày phép (AC-001, AC-002; BR-001)] | [FR-001] | P0 | M | M0-02 | todo |
 
 ## 4. Phase 2
 

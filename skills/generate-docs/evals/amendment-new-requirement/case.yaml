@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: amendment-new-requirement
+expected_outcome: |
+  PROPOSAL lên v1.1 Verified thêm REQ-06 nghỉ nửa ngày (trước đó nằm ngoài phạm vi): skill chạy chế độ cập nhật, giữ nguyên ID cũ, thêm UC/FR/BR/AC mới với số tiếp theo, ghi phân tích tác động trong TRACEABILITY.md (đụng tới quy tắc tính ngày phép và AC hiện có), tăng BRD lên 1.1 Draft, cập nhật phạm vi Charter và nêu cần phê duyệt lại.
+context:
+  scaffold_script: place-files.sh

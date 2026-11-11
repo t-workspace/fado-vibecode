@@ -4,7 +4,7 @@
 
 ## 1. Lệnh dựng — ngay trong thư mục dự án
 
-Thư mục dự án (`<tên-dự-án>/`) đã được user tạo trước và thường đã có `docs/BRD.md` từ skill `brd-analyst`. **Dựng code ngay trong thư mục đó**, cạnh `docs/`:
+Thư mục dự án (`<tên-dự-án>/`) đã được user tạo trước và thường đã có `docs/` (PROPOSAL, PROJECT_CHARTER, BRD, TRACEABILITY từ `handle-requirements` và `generate-docs`; SPEC, DESIGN, BACKLOG từ `design-docs`). **Dựng code ngay trong thư mục đó**, cạnh `docs/`:
 
 ```bash
 cd <tên-dự-án>

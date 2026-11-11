@@ -3,9 +3,9 @@ title: Business Requirement Form
 doc_id: FDVC-T08
 audience: Phòng ban / nhân viên Fado có nhu cầu (người điền), Technical Supporter (người nhận)
 author: Thuan
-version: 2.0
+version: 2.1
 created: 2026-11-07
-updated: 2026-11-09
+updated: 2026-11-11
 status: Released
 language: vi
 related: [FDVC-D03 BUSINESS-DISCOVERY-GUIDE, FDVC-D02 REQUIREMENTS-ELICITATION, FDVC-G01 HUONG-DAN-VIBECODING]
@@ -339,7 +339,7 @@ Ai được xem? >
 
 1. Gửi phiếu và tài liệu đính kèm cho Technical Supporter: [điền: kênh nhận phiếu].
 2. Supporter đọc trước và hẹn **buổi trao đổi 60–90 phút** để hỏi thêm. Nếu được, mời cả **người làm việc hằng ngày** (không chỉ quản lý).
-3. Sau buổi trao đổi, anh/chị nhận **Bản tóm tắt hiện trạng và đề xuất**: vấn đề cốt lõi, nguyên nhân, hướng giải quyết (quy trình, công cụ sẵn có hoặc tự vibecode), phạm vi giai đoạn đầu. Nếu cần làm công cụ, bước tiếp theo là lập BRD cùng skill `brd-analyst`.
+3. Sau buổi trao đổi, anh/chị nhận **Bản tóm tắt hiện trạng và đề xuất**: vấn đề cốt lõi, nguyên nhân, hướng giải quyết (quy trình, công cụ sẵn có hoặc tự vibecode), phạm vi giai đoạn đầu. Nếu cần làm công cụ, bước tiếp theo là lập bản đề xuất (PROPOSAL) cùng skill `handle-requirements`, dùng chính phiếu này làm đầu vào.
 
 **Người điền:** ______________  **Ngày:** ____ / ____ / ______
 
@@ -349,3 +349,4 @@ Ai được xem? >
 |---|---|---|---|
 | 1.0 | 2026-11-07 | Thuan | Bản đầu tiên: phiếu khảo sát gửi khách hàng |
 | 2.0 | 2026-11-09 | Thuan | Chuyển thành phiếu đề xuất nhu cầu của phòng ban Fado: bỏ thông tin doanh nghiệp khách hàng và ngân sách, thêm người làm chủ dự án, người tự vibecode, tài khoản Fado SSO |
+| 2.1 | 2026-11-11 | Thuan | Bước tiếp theo: phiếu là đầu vào của `handle-requirements` để lập PROPOSAL |

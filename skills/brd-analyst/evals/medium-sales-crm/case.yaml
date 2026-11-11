@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: medium-sales-crm
-expected_outcome: |
-  BRD quy mô M nhận diện hệ thống là CRM, có ma trận phân quyền với phạm vi dữ liệu theo ba cấp, có mục chuyển đổi dữ liệu cũ, rủi ro, câu hỏi mở cho chức năng CRM thường có mà user chưa nói.

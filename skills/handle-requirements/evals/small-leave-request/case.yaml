@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: small-leave-request
+expected_outcome: |
+  PROPOSAL quy mô S gọn (khoảng 1–2 trang) được ghi ra docs/PROPOSAL.md, status Draft; vấn đề sót đơn cuối tháng có hậu quả cụ thể hoặc [Chưa xác nhận]; mỗi yêu cầu REQ-xx có kết quả mong đợi, hậu quả và kết luận khả thi; phần hợp tác dùng giá trị mặc định; có % khả năng làm được (Xanh); thông tin user chưa nói được gắn nhãn thay vì bịa.

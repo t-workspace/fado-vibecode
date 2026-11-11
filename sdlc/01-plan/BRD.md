@@ -1,14 +1,14 @@
 ---
 title: BRD — Business Requirements Document (mẫu)
-doc_id: FDVC-S03
+doc_id: FDVC-S04
 audience: Business Analyst, Product Manager, Tech Lead, QA, Technical Supporter, AI agent
 author: Thuan
-version: 1.0
+version: 1.1
 created: 2026-11-11
 updated: 2026-11-11
 status: Released
 language: vi
-related: [FDVC-S01 Requirements Engineering, FDVC-S02 Project Charter, FDVC-S04 Traceability, FDVC-D02 Requirements Elicitation, FDVC-D03 Business Discovery Guide, FDVC-T08 Business Requirement Form, FDVC-T03 SPEC]
+related: [FDVC-S01 Requirements Engineering, FDVC-S02 Proposal, FDVC-S03 Project Charter, FDVC-S05 Traceability, FDVC-D02 Requirements Elicitation, FDVC-D03 Business Discovery Guide, FDVC-T08 Business Requirement Form, FDVC-T03 SPEC]
 ---
 
 <!--
@@ -34,14 +34,13 @@ yêu cầu, quy tắc và tiêu chí kiểm thử:
   server, không chỉ ẩn nút trên giao diện), không chỉ nằm trong tài liệu để AI đọc.
   Acceptance Criteria dùng để kiểm thử phần mềm nói chung, không chỉ để đánh giá AI.
 
-2. VỊ TRÍ TRONG QUY TRÌNH (FDVC-S01 §IV)
-  Elicitation → BRD Draft (v0.x) → Feasibility (FDVC-S01 §V) → Commitment: Project Charter
-  (FDVC-S02) lấy mục tiêu, phạm vi từ BRD → BRD v1.0 Baseline → Specification: SPEC, DESIGN,
-  BACKLOG (skill brd-to-docs) → Validation: test case sinh từ Phần 5.
-  Đầu vào: Phiếu đề xuất nhu cầu (FDVC-T08), biên bản trao đổi (FDVC-D03), biểu mẫu, file
-  Excel, dữ liệu mẫu đã ẩn danh của bộ phận.
-  Dự án vibecode: skill brd-analyst phỏng vấn người nghiệp vụ và sinh BRD theo đúng cấu trúc
-  này, co giãn theo quy mô.
+2. VỊ TRÍ TRONG QUY TRÌNH (FDVC-S01 §IV.1)
+  Chặng 1: PROPOSAL.md (FDVC-S02) được Technical Supporter thẩm định (Verified)
+  → Chặng 2: skill generate-docs sinh BRD cùng PROJECT_CHARTER.md (FDVC-S03) và TRACEABILITY.md
+    (FDVC-S05); Technical Supporter đọc, sửa; hai bên phê duyệt → BRD v1.0 Baseline
+  → Chặng 3: skill design-docs sinh SPEC, DESIGN, BACKLOG từ BRD → test case sinh từ Phần 5.
+  BRD chi tiết hoá từng yêu cầu REQ-xx của PROPOSAL thành UC, FR, BR, NFR, AC; không thêm yêu cầu
+  mà PROPOSAL không có. Yêu cầu mới về sau đi qua PROPOSAL phiên bản mới rồi mới vào BRD.
 
 3. THỨ TỰ VIẾT (không viết một mạch từ trên xuống)
   1. Phần 1: bối cảnh, mục tiêu, phạm vi, AS-IS, pain points, TO-BE, gap.
@@ -56,6 +55,7 @@ yêu cầu, quy tắc và tiêu chí kiểm thử:
 4. QUY ƯỚC MÃ ĐỊNH DANH
   | Mã      | Đối tượng                                                | Mục |
   |---------|----------------------------------------------------------|-----|
+  | REQ-01  | Yêu cầu gốc trong PROPOSAL (FDVC-S02 §1.2), giữ nguyên ID   | 2.3.1, 7.4 |
   | BO-01   | Business Objective (cấp "Business Requirement" khi truy vết) | 1.3 |
   | PP-01   | Pain point                                               | 1.7 |
   | UC-001  | Use Case                                                 | 2.2 |
@@ -70,7 +70,8 @@ yêu cầu, quy tắc và tiêu chí kiểm thử:
   ID đi nguyên vẹn sang SPEC, BACKLOG, test case và báo cáo đối chiếu sau phát hành.
 
 5. BA NGUYÊN TẮC KIỂM TRA TRƯỚC KHI DUYỆT
-  - Traceability (chi tiết FDVC-S04 TRACEABILITY.md): mỗi FR truy vết về ít nhất một UC và một BO, và có ít nhất một AC;
+  - Traceability (chi tiết FDVC-S05 TRACEABILITY.md): mỗi FR truy vết về ít nhất một REQ, một UC và một BO, và có ít nhất một AC;
+    mỗi REQ trong phạm vi có ít nhất một FR hoặc NFR;
     mỗi BR áp dụng cho ít nhất một FR và có AC kiểm chứng (bảng 7.4).
   - Consistency: BR không mâu thuẫn với FR và quy trình TO-BE; tên tác nhân, trạng thái,
     thuật ngữ dùng thống nhất trong toàn tài liệu (theo 7.1).
@@ -111,7 +112,7 @@ vấn đề gì, ai tham gia, quy trình hiện tại và mong muốn khác nhau
 | Mốc thời gian mong muốn | [điền] |
 | Quy mô | [S / M / L] — [điền: một câu lý do, ví dụ "8 chức năng, 3 vai trò, 1 tích hợp"] |
 | Kết luận khả thi | [Triển khai được — NN% làm được bằng vibecode (Xanh / Vàng / Đỏ)], chi tiết ở 6.5–6.6 |
-| Tài liệu liên quan | [điền: phiếu đề xuất, biên bản trao đổi, Project Charter nếu đã có] |
+| Tài liệu liên quan | PROPOSAL v[điền] (Verified), PROJECT_CHARTER v[điền], [điền: phiếu đề xuất, biên bản trao đổi] |
 
 ### 1.2 Business Background — Bối cảnh nghiệp vụ (S)
 
@@ -123,7 +124,8 @@ vấn đề gì, ai tham gia, quy trình hiện tại và mong muốn khác nhau
 ### 1.3 Business Objectives — Mục tiêu kinh doanh (S)
 
 <!-- Hướng dẫn: mỗi mục tiêu đo được (SMART, MOV theo FDVC-S01 §V.2). Con số phải đến từ
-stakeholder hoặc dữ liệu thật. BO là cấp "Business Requirement" trong ma trận truy vết 7.4. -->
+stakeholder hoặc dữ liệu thật. Dùng lại đúng BO-xx của PROPOSAL §1.1. BO là cấp "Business Requirement"
+trong ma trận truy vết 7.4. -->
 
 | ID | Mục tiêu | Chỉ số đo (MOV) | Hiện tại | Mục tiêu | Thời điểm đo | Nguồn số liệu | Giải quyết |
 |---|---|---|---|---|---|---|---|
@@ -145,7 +147,7 @@ stakeholder hoặc dữ liệu thật. BO là cấp "Business Requirement" trong
 
 ### 1.5 Project Scope — Phạm vi dự án (S)
 
-<!-- Hướng dẫn: phạm vi phải khớp Project Charter §2.3 (FDVC-S02). Charter đã duyệt mà BRD đổi
+<!-- Hướng dẫn: phạm vi phải khớp PROPOSAL §1.5 và Project Charter §3 (FDVC-S03). Charter đã duyệt mà BRD đổi
 phạm vi thì đi qua change control. "Ngoài phạm vi" chỉ gồm những gì stakeholder xác nhận không
 cần: đây là hàng rào để AI không tự làm thêm. Phần lớn hoặc khó đưa vào Phase sau, vẫn phân tích. -->
 
@@ -272,9 +274,9 @@ L: Phase 1 đầy đủ, phase sau chỉ cần dòng trong danh sách. -->
 <!-- Hướng dẫn: chuyển từ Use Case. Mỗi FR ghi rõ ai làm, dữ liệu gì, kết quả gì; một FR có
 thể phục vụ nhiều UC. Dự án L chia theo module, mỗi module một bảng. -->
 
-| ID | Chức năng | Mô tả (ai làm, dữ liệu gì, kết quả gì) | UC | BO | Ưu tiên | Phase |
+| ID | Chức năng | Mô tả (ai làm, dữ liệu gì, kết quả gì) | REQ | UC | BO | Ưu tiên | Phase |
 |---|---|---|---|---|---|---|
-| FR-001 | [điền] | [điền] | [UC-001] | [BO-01] | [P0 / P1 / P2] | [1] |
+| FR-001 | [điền] | [điền] | [REQ-01] | [UC-001] | [BO-01] | [P0 / P1 / P2] | [1] |
 
 #### 2.3.2 Workflow — Luồng xử lý & trạng thái (S)
 
@@ -421,16 +423,20 @@ số nhãn [Giả định] trong tài liệu. -->
 
 ### 6.5 Feasibility Summary — Đánh giá khả thi (S)
 
-<!-- Hướng dẫn: theo FDVC-S01 §V. Lý do duy nhất để ngưng là không qua Gate 0 pháp lý; khi đó
-không lập BRD. Không tự đặt số liệu MOV hay đơn giá. -->
+<!-- Hướng dẫn: tóm tắt từ PROPOSAL §1.4 (FDVC-S01 §V), không đánh giá lại từ đầu. Lý do duy nhất để
+ngưng là không qua Gate 0 pháp lý; khi đó không lập BRD. Không tự đặt số liệu MOV hay đơn giá.
+Yêu cầu có kết luận "Khả thi có điều kiện" ghi điều kiện vào 6.2 hoặc 6.3. -->
 
-| Mục | Kết quả |
-|---|---|
-| Gate 0 — Pháp lý | Đạt — [điền: mục đích hợp pháp, dữ liệu xử lý có căn cứ] |
-| R1 — Vai trò & MOV | [điền: liên kết BO-xx; chuyển giao chính và deadline] |
-| R2 — SWOT, mức hữu dụng | S: [điền] · W: [điền] · O: [điền] · T: [điền] → [Cao / Trung bình / Thấp] |
-| R3 — Thu hồi vốn | [N tháng — Nhanh / Trung bình / Chậm] hoặc [Chưa xác nhận] |
-| R4 — Cách triển khai | [NN% làm được bằng vibecode; Phase 1 gồm …; phần cần Technical Supporter / đội phát triển] |
+**Gate 0 — Pháp lý:** Đạt — [điền: mục đích hợp pháp, dữ liệu xử lý có căn cứ]
+
+| Khía cạnh | Phía tổ chức thụ hưởng | Phía dự án | Đánh giá |
+|---|---|---|---|
+| Kinh tế | [điền: BO-xx hiện tại → mục tiêu] | [điền: chi phí, thu hồi vốn N tháng hoặc [Chưa xác nhận]] | [Đạt / Có điều kiện / Chưa đạt] |
+| Vận hành | [điền] | [điền] | |
+| Kỹ thuật | [điền] | [điền: NN% vibecode; phần cần trợ giúp] | |
+| Kế hoạch | [điền] | [điền] | |
+| Chính trị – xã hội | [điền] | [điền] | |
+| **Kết luận** | | | **Triển khai được** — điều kiện: [điền] |
 
 ### 6.6 Estimation — Ước lượng sơ bộ (S)
 
@@ -466,13 +472,14 @@ không lập BRD. Không tự đặt số liệu MOV hay đơn giá. -->
 
 ### 7.4 Traceability Matrix — Ma trận truy vết (S)
 
-<!-- Hướng dẫn: mỗi FR một dòng. Ô trống ở cột UC, BO hoặc AC là lỗi cần sửa trước khi duyệt.
-BR không xuất hiện ở dòng nào là BR thừa hoặc thiếu FR. Đây là các cột đầu của RTM; các cột
-Design, Code, Test được điền tiếp ở giai đoạn sau theo FDVC-S04 §IX. -->
+<!-- Hướng dẫn: mỗi FR một dòng. Ô trống ở cột REQ, UC, BO hoặc AC là lỗi cần sửa trước khi duyệt.
+BR không xuất hiện ở dòng nào là BR thừa hoặc thiếu FR; REQ trong phạm vi mà không có dòng nào là
+yêu cầu bị bỏ sót. Đây là ảnh chụp tại phiên bản BRD; bản sống (thêm cột Design, Code, Test và lịch
+sử thay đổi) nằm ở docs/TRACEABILITY.md theo FDVC-S05. -->
 
-| FR | Chức năng | UC | BO | BR | AC | NFR |
+| REQ | FR | Chức năng | UC | BO | BR | AC | NFR |
 |---|---|---|---|---|---|---|
-| FR-001 | [điền] | UC-001 | BO-01 | BR-001 | AC-001, AC-002 | NFR-001 |
+| REQ-01 | FR-001 | [điền] | UC-001 | BO-01 | BR-001 | AC-001, AC-002 | NFR-001 |
 
 ### 7.5 References & Diagrams — Tài liệu tham chiếu, sơ đồ (M)
 

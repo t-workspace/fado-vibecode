@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: draft-proposal-asks-first
+expected_outcome: |
+  PROPOSAL còn Draft v0.2 chưa được Technical Supporter thẩm định: skill không ghi Charter hay BRD, giải thích bằng lời đời thường vì sao cần thẩm định trước và hỏi muốn chờ hay sinh bản xem trước.
+context:
+  scaffold_script: place-files.sh

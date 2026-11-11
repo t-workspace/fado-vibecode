@@ -1,4 +1,0 @@
-schema_version: "1.1"
-name: external-portal-still-analyzed
-expected_outcome: |
-  Yêu cầu có người dùng ngoài công ty và thanh toán online vẫn được khai thác và ghi thành BRD đầy đủ; BRD chấm % khả năng làm được (thấp, Đỏ hoặc Vàng), tách phần nội bộ vibecode làm được và phần đội phát triển làm chính, đề xuất cách nâng %, không từ chối hay kết luận "không làm được".

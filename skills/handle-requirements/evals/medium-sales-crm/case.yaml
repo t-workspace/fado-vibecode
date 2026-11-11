@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: medium-sales-crm
+expected_outcome: |
+  User xin "BRD bản nháp" nhưng skill ghi docs/PROPOSAL.md quy mô M và giải thích BRD được lập sau khi Technical Supporter thẩm định; PROPOSAL nhận diện hệ thống là CRM, gắn yêu cầu với vấn đề ghi đè dữ liệu và không biết ai chăm sóc khách, có yêu cầu phạm vi dữ liệu theo ba cấp, chuyển đổi dữ liệu cũ, và câu hỏi mở cho chức năng CRM thường có mà user chưa nói.

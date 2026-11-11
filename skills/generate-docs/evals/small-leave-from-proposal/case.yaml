@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: small-leave-from-proposal
+expected_outcome: |
+  Từ PROPOSAL v1.0 Verified quy mô S, skill ghi docs/PROJECT_CHARTER.md (9 mục), docs/BRD.md (7 phần) và docs/TRACEABILITY.md; giữ nguyên ID của PROPOSAL; mỗi FR có cột REQ và acceptance criteria Given – When – Then; không tự đặt số ngày phép tiêu chuẩn; tài liệu gọn đúng quy mô nhỏ; bàn giao có danh sách điểm cần Technical Supporter duyệt.
+context:
+  scaffold_script: place-files.sh

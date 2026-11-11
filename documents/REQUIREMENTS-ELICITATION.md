@@ -3,7 +3,7 @@ title: Requirements Elicitation Process
 doc_id: FDVC-D02
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 1.5
+version: 1.6
 created: 2026-11-05
 updated: 2026-11-11
 status: Released
@@ -156,7 +156,7 @@ User thường mô tả bằng danh sách feature, trong khi thực chất đó 
 
 ## 5. Feasibility Assessment — Khả năng làm được (%)
 
-**Nguyên tắc:** feasibility đánh giá theo căn cứ, không theo cảm tính (quy tắc gốc: FDVC-S01 §V). Lý do **duy nhất** để ngưng là không qua Legal Gate (§5.0). Mọi dự án còn lại, từ nhỏ đến lớn, đều triển khai được tuỳ nhu cầu và giới hạn cho phép: được phân tích thành BRD, đánh giá giá trị (MOV, SWOT, payback) và chấm **% khả năng làm được bằng vibecode**: bao nhiêu phần công sức user cùng AI làm được, phần còn lại ai làm. Scope lớn, % thấp hay payback chậm không phải lý do bỏ phân tích BRD — scope càng lớn càng cần BRD đầy đủ để chia phase và chia người làm. Phương pháp chi tiết (dùng chung với skill `brd-analyst`): `skills/brd-analyst/references/feasibility.md`.
+**Nguyên tắc:** feasibility đánh giá theo căn cứ, không theo cảm tính (quy tắc gốc: FDVC-S01 §V). Lý do **duy nhất** để ngưng là không qua Legal Gate (§5.0). Mọi dự án còn lại, từ nhỏ đến lớn, đều triển khai được tuỳ nhu cầu và giới hạn cho phép: được phân tích thành PROPOSAL (FDVC-S02), đánh giá khả thi **theo từng yêu cầu** trên năm khía cạnh (kinh tế, vận hành, kỹ thuật, kế hoạch, chính trị – xã hội) từ hai phía tổ chức thụ hưởng và dự án, và chấm **% khả năng làm được bằng vibecode**: bao nhiêu phần công sức user cùng AI làm được, phần còn lại ai làm. Scope lớn, % thấp hay payback chậm không phải lý do bỏ phân tích — scope càng lớn càng cần PROPOSAL đầy đủ để chia phase và chia người làm. Phương pháp chi tiết (dùng chung với skill `handle-requirements`): `skills/handle-requirements/references/feasibility.md`.
 
 ### 5.0 Legal Gate và giá trị dự án
 
@@ -165,15 +165,17 @@ User thường mô tả bằng danh sách feature, trong khi thực chất đó 
 - Xét theo mục đích, không theo từ khoá. Dự án hợp pháp có một chức năng sai luật → không ngưng, chấm chức năng đó mức E (§5.1).
 - Chưa rõ mục đích → hỏi lại; vẫn chưa rõ → Supporter quyết định (cùng pháp chế nếu cần). AI không tự cho qua.
 
-**Giá trị dự án** (ghi BRD mục 6.5 theo chuẩn FDVC-S03, chi tiết FDVC-S01 §V.2–V.4):
+**Năm khía cạnh khả thi, xét từ hai phía** (ghi PROPOSAL §1.4, tóm tắt ở Charter §4 và BRD 6.5; chi tiết FDVC-S01 §V.2–V.5):
 
-| Thành phần | Nội dung | Kết quả |
+| Khía cạnh | Phía tổ chức thụ hưởng | Phía dự án |
 |---|---|---|
-| Vai trò & MOV | Vấn đề, cải tiến, chỉ số MOV (hiện tại → mục tiêu, đo khi nào), deliverables & deadlines | MOV đo được hoặc `[Chưa xác nhận]` |
-| SWOT — S, W | Đặc tính nổi bật và hạn chế của giải pháp, mỗi ý có căn cứ | Mức hữu dụng: Cao / Trung bình / Thấp |
-| SWOT — O, T | Lợi ích quy đổi được; chi phí, thời gian, độ phức tạp, rủi ro | Payback (tháng): Nhanh ≤ 6 · Trung bình ≤ 12 · Chậm > 12 |
+| Kinh tế | MOV: vấn đề nào giảm, hiện tại → mục tiêu | Công sức, chi phí, payback (Nhanh ≤ 6 · Trung bình ≤ 12 · Chậm > 12 tháng) |
+| Vận hành | Người dùng, thiết bị, mức thay đổi quy trình | Hạ tầng chuẩn công ty, hỗ trợ sau go-live |
+| Kỹ thuật | Dữ liệu, hệ thống cần kết nối | Mức A–E, % vibecode (§5.1–5.3) |
+| Kế hoạch | Mốc mong muốn, thời gian tham gia nghiệm thu | Ước lượng, phase, người làm |
+| Chính trị – xã hội | Ảnh hưởng tới người, quy định | Pháp lý, dữ liệu cá nhân, bảo mật |
 
-Supporter cung cấp đơn giá giờ công, đơn giá man-day và chi phí vận hành để tính payback; AI không tự đặt. Mức hữu dụng Thấp hoặc payback Chậm không làm ngưng dự án mà đưa vào prioritization: chọn Phase 1 có MOV rõ và lợi ích lớn nhất.
+Mỗi yêu cầu kết luận **Khả thi** / **Khả thi có điều kiện** (ghi điều kiện, ai đáp ứng) / **Cần điều chỉnh** (kèm phương án thay thế). Supporter cung cấp đơn giá giờ công, đơn giá man-day và chi phí vận hành để tính payback; AI không tự đặt. Payback Chậm không làm ngưng dự án mà đưa vào prioritization: chọn Phase 1 có MOV rõ và lợi ích lớn nhất.
 
 ### 5.1 Chấm từng hạng mục
 
@@ -205,8 +207,8 @@ Mọi đánh giá kèm 1–3 cách **nâng %** (Excel import/export thay integra
 
 Chỉ chuyển sang Bước 3 của user (project docs setup, build prototype) khi đủ:
 
-- [ ] `SPEC.md` đã được user approve.
-- [ ] Legal Gate Đạt; đã ghi MOV, SWOT, mức hữu dụng, payback (§5.0).
+- [ ] `PROPOSAL.md` Verified; `PROJECT_CHARTER.md` Approved; `BRD.md` v1.0 Baseline; `SPEC.md` đã được user approve.
+- [ ] Legal Gate Đạt; mỗi yêu cầu có phương án và kết luận khả thi theo năm khía cạnh hai phía; đã ghi MOV, payback hoặc `[Chưa xác nhận]` (§5.0).
 - [ ] Đã ghi % khả năng làm được, level và rationale (§5).
 - [ ] Đã chốt authentication strategy và có dùng file storage hay không.
 - [ ] Đã chọn documentation level theo project scale (FDVC-D04 §3).
@@ -222,3 +224,4 @@ Chỉ chuyển sang Bước 3 của user (project docs setup, build prototype) k
 | 1.3 | 2026-11-09 | Thuan | §5 chấm khả năng làm được theo % (mức A–E từng hạng mục, có trọng số công sức), bỏ level "Not feasible"; scope lớn hoặc có user ngoài công ty vẫn lập BRD đầy đủ; thêm checklist % vào §2.3, §6 |
 | 1.4 | 2026-11-10 | Thuan | Thêm §5.0 Legal Gate (lý do duy nhất để ngưng) và đánh giá giá trị dự án (MOV, SWOT, payback) theo FDVC-S01 §V; mức E chỉ áp dụng cho dự án đã qua Legal Gate; thêm dòng checklist §6 |
 | 1.5 | 2026-11-11 | Thuan | Trỏ số mục BRD theo chuẩn FDVC-S03 (giá trị dự án ở mục 6.5, ID `FR-xxx`) |
+| 1.6 | 2026-11-11 | Thuan | §5: đánh giá khả thi theo từng yêu cầu trên năm khía cạnh từ hai phía (thay SWOT), kết quả ghi PROPOSAL; Definition of Ready thêm PROPOSAL Verified, Charter Approved, BRD Baseline; skill `handle-requirements` |

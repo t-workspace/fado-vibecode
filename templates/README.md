@@ -3,7 +3,7 @@ title: Templates
 doc_id: FDVC-T00
 audience: User vibecode, Technical Supporter, AI agent
 author: Thuan
-version: 2.2
+version: 2.3
 created: 2026-11-05
 updated: 2026-11-11
 status: Released
@@ -27,7 +27,7 @@ Template thư mục `docs/` dùng chung cho mọi project vibecode, mọi domain
 
 1. **Copy** thư mục `project-docs/docs/` vào gốc thư mục dự án (cạnh `package.json`).
 2. **Điền frontmatter** đầu mỗi file (`project`, `owner`, `created`…) và mục Project Profile trong `AGENT.md`.
-3. **Nhờ AI điền nội dung** bằng prompt **P-04**. AI tự lược bỏ phần không cần theo project scale. Dự án đã có `docs/BRD.md` v1.0: dùng skill **`brd-to-docs`** thay cho bước 1–3, skill tự copy template và điền từ BRD.
+3. **Nhờ AI điền nội dung** bằng prompt **P-04**. AI tự lược bỏ phần không cần theo project scale. Dự án đã có `docs/BRD.md` v1.0: dùng skill **`design-docs`** thay cho bước 1–3, skill tự copy template và điền từ BRD.
 4. **Mỗi session** bắt đầu bằng prompt **P-00**: AI đọc `GUIDE.md` rồi đọc tiếp theo reading order trong đó.
 
 Các dòng bắt đầu bằng `> Gợi ý:` là hướng dẫn điền, xoá đi khi đã điền xong.
@@ -65,7 +65,7 @@ Các dòng bắt đầu bằng `> Gợi ý:` là hướng dẫn điền, xoá đ
 | `Q-xx` | Open question | `SPEC.md` §12, `BACKLOG.md` §9 |
 | `D-xxx` | Decision (ADR) | `DECISIONS.md` |
 
-Các ID `BO`, `UC`, `FR`, `BR`, `NFR`, `AC` sinh ra từ BRD (chuẩn FDVC-S03) và giữ nguyên khi sang `docs/`; BRD viết theo template cũ dùng `UC-xx`, `F-xx`, `BR-xx` thì giữ nguyên dạng đó. ID giúp traceability: task `M2-03` implement feature `FR-004`, tuân theo business rule `BR-002`, xong khi `AC-007` đạt, theo decision `D-007`.
+Các ID `BO`, `UC`, `FR`, `BR`, `NFR`, `AC` sinh ra từ BRD (chuẩn FDVC-S04) và giữ nguyên khi sang `docs/`; BRD viết theo template cũ dùng `UC-xx`, `F-xx`, `BR-xx` thì giữ nguyên dạng đó. ID giúp traceability: task `M2-03` implement feature `FR-004`, tuân theo business rule `BR-002`, xong khi `AC-007` đạt, theo decision `D-007`.
 
 | Version | Date | Author | Changes |
 |---|---|---|---|
@@ -74,3 +74,4 @@ Các ID `BO`, `UC`, `FR`, `BR`, `NFR`, `AC` sinh ra từ BRD (chuẩn FDVC-S03) 
 | 2.0 | 2026-11-09 | Thuan | Thành README của `templates/` (FDVC): thêm bảng template gồm phiếu đề xuất FDVC-T08; bộ hồ sơ chuyển vào `project-docs/docs/`; cột requirement level theo quy mô S/M/L |
 | 2.1 | 2026-11-09 | Thuan | Thêm FDVC-T09 `FOLDER_STRUCTURE.md`: mẫu cấu trúc dự án tham khảo |
 | 2.2 | 2026-11-11 | Thuan | Shared identifiers theo chuẩn BRD FDVC-S03: `FR-xxx`, `UC-xxx`, `BR-xxx`, thêm `BO-xx`, `NFR-xxx`, `AC-xxx`; template SPEC, DESIGN, BACKLOG, GUIDE đổi ví dụ ID tương ứng |
+| 2.3 | 2026-11-11 | Thuan | Dự án đã có BRD v1.0 dùng skill `design-docs`; template GUIDE, AGENT, BACKLOG v1.2 (đọc TRACEABILITY, vibecode bằng hội thoại theo use case, epic theo use case) |

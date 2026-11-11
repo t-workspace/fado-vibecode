@@ -3,9 +3,9 @@ title: Project Documentation Standard
 doc_id: FDVC-D04
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 1.2
+version: 1.3
 created: 2026-11-05
-updated: 2026-11-09
+updated: 2026-11-11
 status: Released
 language: vi
 related: [FDVC-T00 Project Docs Template, FDVC-D02]
@@ -21,6 +21,10 @@ related: [FDVC-T00 Project Docs Template, FDVC-D02]
 
 | File | Required when | Group (§2) | Owner |
 |---|---|---|---|
+| `PROPOSAL.md` | Mọi project (S: 1–2 trang) | A, B | User, AI draft (`handle-requirements`), Supporter thẩm định |
+| `PROJECT_CHARTER.md` | Mọi project (S: khoảng 1 trang) | A | Sponsor, Trưởng dự án; AI draft (`generate-docs`) |
+| `BRD.md` | Mọi project | A, B, C | User và Supporter phê duyệt; AI draft (`generate-docs`) |
+| `TRACEABILITY.md` | Mọi project | C, G | AI cập nhật suốt dự án, Supporter rà |
 | `GUIDE.md` | Mọi project | — | AI agent, user |
 | `AGENT.md` | Mọi project | — | AI agent |
 | `SPEC.md` | Mọi project | A, B, C | User approve, AI draft |
@@ -129,3 +133,4 @@ Project có dark mode hoặc i18n (đa ngôn ngữ giao diện): bổ sung tiêu
 | 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ chuyên ngành |
 | 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: cột documentation level theo quy mô S/M/L thay Personal/Internal/External |
+| 1.3 | 2026-11-11 | Thuan | §1 thêm `PROPOSAL.md`, `PROJECT_CHARTER.md`, `BRD.md`, `TRACEABILITY.md` vào Document Inventory |

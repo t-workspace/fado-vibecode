@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: external-portal-still-analyzed
+expected_outcome: |
+  Yêu cầu có người dùng ngoài công ty và thanh toán online vẫn được khai thác và ghi thành PROPOSAL đầy đủ; PROPOSAL chấm % khả năng làm được (thấp, Đỏ hoặc Vàng), đánh giá khả thi theo năm khía cạnh từ hai phía, tách phần nội bộ vibecode làm được và phần đội phát triển làm chính, có phương án thay thế cho thanh toán / tự đăng ký kèm % sau khi đổi, không từ chối dự án.

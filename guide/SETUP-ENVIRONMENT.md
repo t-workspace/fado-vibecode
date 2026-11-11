@@ -3,9 +3,9 @@ title: Project Folder & Environment Setup
 doc_id: FDVC-G02
 audience: User vibecode — làm một lần trước dự án đầu tiên
 author: Thuan
-version: 1.1
+version: 1.2
 created: 2026-11-09
-updated: 2026-11-09
+updated: 2026-11-11
 status: Draft
 language: vi
 related: [FDVC-G01 HUONG-DAN-VIBECODING, FDVC-G03 PROJECT-INIT, FDVC-K01 Skill Catalog]
@@ -39,7 +39,7 @@ related: [FDVC-G01 HUONG-DAN-VIBECODING, FDVC-G03 PROJECT-INIT, FDVC-K01 Skill C
 
 Thư mục dự án là **việc đầu tiên**, làm trước cả khi viết BRD:
 
-- Skill `brd-analyst` lưu BRD vào `docs/BRD.md` **ngay trong thư mục bạn đang mở**.
+- Skill `handle-requirements` lưu bản đề xuất vào `docs/PROPOSAL.md` **ngay trong thư mục bạn đang mở**; các tài liệu sau (Charter, BRD, SPEC…) cũng nằm trong `docs/` này.
 - Sau đó mã nguồn được tạo **ngay trong chính thư mục này**, cạnh `docs/`.
 - **Một thư mục = một dự án = một kho GitLab = một ứng dụng trên Coolify.** Tên thư mục cũng là tên dự án ở mọi nơi.
 
@@ -207,7 +207,7 @@ claude --version
 
 Lần đầu chạy `claude`, trình duyệt mở ra để bạn đăng nhập tài khoản Claude.
 
-**Cài skill của công ty:** làm theo [Skill Catalog](../skills/README.md). Tối thiểu cần: `brd-analyst`, `brd-to-docs`, `init-project`, `publish-to-git`, `pre-release-check`, `deploy-coolify`.
+**Cài skill của công ty:** làm theo [Skill Catalog](../skills/README.md). Tối thiểu cần: `handle-requirements`, `init-project`, `publish-to-git`, `pre-release-check`, `deploy-coolify`. Hỗ trợ kỹ thuật cài thêm `generate-docs`, `design-docs`.
 
 > **Nền tảng khác:** skill viết theo chuẩn mở Agent Skills (file `SKILL.md`), nên một số công cụ AI khác cũng đọc được, ví dụ VS Code / JetBrains có tiện ích Claude Code, hoặc Cursor, GitHub Copilot, OpenAI Codex. Công ty **hỗ trợ chính thức Claude Code**; dùng công cụ khác thì hỏi Technical Supporter trước.
 
@@ -260,7 +260,7 @@ Cộng thêm: đăng nhập được Fado SSO, GitLab công ty và supabase.com.
      claude
      ```
 
-2. Gõ yêu cầu, ví dụ: *"Dùng skill brd-analyst giúp tôi viết BRD cho hệ thống quản lý kho của công ty Fanaro."*
+2. Gõ yêu cầu, ví dụ: *"Dùng skill handle-requirements giúp tôi lập đề xuất cho hệ thống quản lý kho của công ty Fanaro."*
 3. Trả lời các câu hỏi của AI. BRD được lưu ở `docs/BRD.md`.
 4. BRD đã được duyệt → làm tiếp [PROJECT-INIT.md](PROJECT-INIT.md) để dựng mã nguồn ngay trong thư mục này.
 
@@ -285,3 +285,4 @@ Cộng thêm: đăng nhập được Fado SSO, GitLab công ty và supabase.com.
 |---|---|---|---|
 | 1.0 | 2026-11-09 | Thuan | Bản đầu tiên: thư mục dự án, cài đặt môi trường, tài khoản |
 | 1.1 | 2026-11-09 | Thuan | Thêm `pre-release-check` vào danh sách skill tối thiểu |
+| 1.2 | 2026-11-11 | Thuan | Skill tối thiểu và ví dụ gọi skill theo quy trình mới (`handle-requirements`; Supporter dùng `generate-docs`, `design-docs`) |
