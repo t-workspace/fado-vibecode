@@ -1,10 +1,10 @@
 ---
 name: brd-to-docs
-description: Sinh bộ tài liệu dự án vibecode (SPEC.md, DESIGN.md, BACKLOG.md, DECISIONS.md, GUIDE.md, AGENT.md trong docs/) từ một BRD đã được duyệt (docs/BRD.md v1.0 Baseline), giữ nguyên mọi ID truy vết F-xx, BR-xx, UC-xx, Q-xx và tự co giãn theo quy mô S / M / L. Dùng skill này BẤT CỨ KHI NÀO người dùng nói "BRD duyệt rồi, làm gì tiếp", "sinh tài liệu từ BRD", "chuyển BRD thành SPEC", "tạo SPEC/DESIGN/BACKLOG", "điền docs/ cho dự án", "chuẩn bị tài liệu trước khi code", "lập backlog từ BRD", hoặc Technical Supporter làm Phase 3 Workspace Setup — kể cả khi họ không nói tên file nào. Cũng dùng khi BRD được re-baseline hoặc có amendment (v1.1, v2.0) và cần cập nhật tài liệu dự án theo. Không dùng để viết hay sửa BRD (dùng brd-analyst), dựng code (dùng init-project), hay cập nhật SPEC trong lúc vibecode một tính năng.
+description: Sinh bộ tài liệu dự án vibecode (SPEC.md, DESIGN.md, BACKLOG.md, DECISIONS.md, GUIDE.md, AGENT.md trong docs/) từ một BRD đã được duyệt (docs/BRD.md v1.0 Baseline), giữ nguyên mọi ID truy vết (FR-xxx, UC-xxx, BR-xxx, AC-xxx, Q-xx theo chuẩn BRD FDVC-S03; BRD cũ F-xx, BR-xx, UC-xx) và tự co giãn theo quy mô S / M / L. Dùng skill này BẤT CỨ KHI NÀO người dùng nói "BRD duyệt rồi, làm gì tiếp", "sinh tài liệu từ BRD", "chuyển BRD thành SPEC", "tạo SPEC/DESIGN/BACKLOG", "điền docs/ cho dự án", "chuẩn bị tài liệu trước khi code", "lập backlog từ BRD", hoặc Technical Supporter làm Phase 3 Workspace Setup — kể cả khi họ không nói tên file nào. Cũng dùng khi BRD được re-baseline hoặc có amendment (v1.1, v2.0) và cần cập nhật tài liệu dự án theo. Không dùng để viết hay sửa BRD (dùng brd-analyst), dựng code (dùng init-project), hay cập nhật SPEC trong lúc vibecode một tính năng.
 metadata:
-  version: "1.0.2"
+  version: "1.1.0"
   author: Thuan
-  source: vibecode FDVC-D01 §3.3.2, FDVC-D04, FDVC-T00 v1.1
+  source: vibecode FDVC-D01 §3.3.2, FDVC-D04, FDVC-T00 v1.1, FDVC-S03 BRD standard
 ---
 
 # BRD to Docs
@@ -19,7 +19,7 @@ brd-analyst → review & duyệt → BRD v1.0 Baseline → [brd-to-docs] → ini
 
 Ba điều làm nên giá trị của skill này:
 
-1. **Truy vết.** ID trong BRD (`F-xx`, `BR-xx`, `UC-xx`, `Q-xx`) đi nguyên vẹn sang SPEC và BACKLOG. Sau mỗi release, báo cáo AS-BUILT so khớp sản phẩm thật với BRD bằng chính các ID này; đánh số lại là mất dấu vết.
+1. **Truy vết.** ID trong BRD (`BO-xx`, `UC-xxx`, `FR-xxx`, `BR-xxx`, `NFR-xxx`, `AC-xxx`, `Q-xx`; BRD cũ dùng `F-xx`, `BR-xx`, `UC-xx`) đi nguyên vẹn sang SPEC, DESIGN §12 và BACKLOG. Sau mỗi release, báo cáo AS-BUILT so khớp sản phẩm thật với BRD bằng chính các ID này; đánh số lại là mất dấu vết.
 2. **Trung thành với BRD.** BRD là bản đã ký. Bạn sắp xếp lại, diễn đạt lại cho dễ dùng, suy ra phần thiết kế kỹ thuật, nhưng không thêm, bớt hay đổi yêu cầu nghiệp vụ.
 3. **Vừa đủ.** Tài liệu dài hơn mức cần thiết làm người dùng không đọc và làm AI tốn ngữ cảnh. Độ chi tiết đi theo quy mô.
 
@@ -31,7 +31,7 @@ Ba điều làm nên giá trị của skill này:
 
 ### Bước 0 — Kiểm tra đầu vào
 
-Đọc `docs/BRD.md` (hỏi đường dẫn nếu không thấy). Lấy từ frontmatter và mục 1: `version`, `status`, `scale`, `feasibility`, người yêu cầu, người duyệt.
+Đọc `docs/BRD.md` (hỏi đường dẫn nếu không thấy). Lấy từ frontmatter và mục 1.1 (BRD cũ: mục 1): `version`, `status`, `scale`, `feasibility`, người yêu cầu, người duyệt. Xác định BRD theo chuẩn FDVC-S03 (frontmatter `standard: FDVC-S03`, 7 phần) hay bản cũ (mục 1–10, ID `F-xx`); bản cũ map qua [references/mapping.md](references/mapping.md) §5.
 
 | Tình trạng BRD | Làm gì |
 |---|---|
@@ -72,7 +72,7 @@ Nói cho người dùng một câu về mức đã chọn, ví dụ: *"Dự án 
 Khung của từng file nằm ở `assets/templates/` (bản sao của FDVC-T00 v1.1). Copy sang `docs/`, rồi điền theo [references/mapping.md](references/mapping.md), theo thứ tự:
 
 1. **`SPEC.md`**: mô tả sản phẩm, hầu như lấy thẳng từ BRD. Viết đầu tiên vì các file khác dựa vào nó.
-2. **`DESIGN.md`**: thiết kế kỹ thuật suy ra từ SPEC và ba quyết định nền tảng ở BRD mục 5.
+2. **`DESIGN.md`**: thiết kế kỹ thuật suy ra từ SPEC và ba quyết định nền tảng ở BRD 4.2.
 3. **`BACKLOG.md`**: kế hoạch làm việc, chia milestone theo feature P0 / P1 / P2 và lộ trình phase.
 4. **`DECISIONS.md`** (M, L): các quyết định đã chốt khi duyệt BRD và danh sách dependency.
 5. **`AGENT.md`**: chỉ điền §1 Project Profile và frontmatter. Giữ nguyên các mục còn lại, vì đó là quy tắc chung của công ty.
@@ -80,12 +80,12 @@ Khung của từng file nằm ở `assets/templates/` (bản sao của FDVC-T00 
 
 **Quy tắc khi điền:**
 
-- **Giữ ID và tên gọi.** Giữ nguyên số ID của BRD, kể cả khi có chỗ trống (BRD có F-01, F-02, F-04 thì SPEC cũng vậy). Feature BRD ghi "Bỏ" vẫn liệt kê kèm trạng thái. Tên role, tên trạng thái, thuật ngữ nghiệp vụ dùng đúng chữ trong BRD ("Thủ kho", không đổi thành "Warehouse staff"). Heading giữ tiếng Anh như template; nội dung viết theo ngôn ngữ của BRD.
+- **Giữ ID và tên gọi.** Giữ nguyên số ID của BRD, kể cả khi có chỗ trống (BRD có FR-001, FR-002, FR-004 thì SPEC cũng vậy). Feature BRD ghi "Bỏ" vẫn liệt kê kèm trạng thái. Tên role, tên trạng thái, thuật ngữ nghiệp vụ dùng đúng chữ trong BRD ("Thủ kho", không đổi thành "Warehouse staff"). Heading giữ tiếng Anh như template; nội dung viết theo ngôn ngữ của BRD.
 - **Phân biệt ba loại nội dung**, vì người duyệt cần biết dòng nào đã được ký:
 
   | Loại | Ví dụ | Cách ghi |
   |---|---|---|
-  | Có trong BRD | F-01, BR-02, role, quy tắc | Ghi lại, không nhãn |
+  | Có trong BRD | FR-001, BR-002, AC-003, role, quy tắc | Ghi lại, không nhãn |
   | Chuẩn công ty, không phải lựa chọn | Next.js, Prisma, PostgreSQL trên Coolify, Fado SSO cho internal, Definition of Done | Ghi lại, không nhãn |
   | Bạn tự suy ra để thiết kế | Tên bảng, cột, API route, cách chia task, ước lượng size | Ghi lại; gắn `[Giả định]` khi nó **ảnh hưởng nghiệp vụ** (ví dụ "đơn đã duyệt không sửa được") |
 
@@ -103,10 +103,11 @@ Không viết code, không dựng dự án, không chạy lệnh cài đặt. Vi
 
 Trước khi báo xong, đối chiếu lại toàn bộ. Đây là gate "SPEC map đủ mọi mục BRD" của Phase 3; bỏ sót ở đây thì đến lúc làm AS-BUILT mới phát hiện, khi đó sửa tốn hơn nhiều.
 
-- [ ] Mỗi `F-xx` trong BRD có trong SPEC §6, cùng ưu tiên, cùng acceptance criteria. Mỗi F-xx của Phase 1 có ít nhất một task trong BACKLOG (cột Feature ghi đúng ID); F-xx phase sau có ở BACKLOG §4–5.
-- [ ] Mỗi `BR-xx` có trong SPEC §7, ví dụ số giữ nguyên. Mỗi `UC-xx` có trong SPEC §5.
+- [ ] Mỗi `FR-xxx` (BRD cũ `F-xx`) trong BRD có trong SPEC §6, cùng ưu tiên, cùng acceptance criteria. Mỗi feature của Phase 1 có ít nhất một task trong BACKLOG (cột Feature ghi đúng ID); feature phase sau có ở BACKLOG §4–5.
+- [ ] Mỗi `AC-xxx` có trong SPEC §6 (cột Acceptance criteria của đúng FR) và mỗi AC của FR P0 là một test case ở DESIGN §12.
+- [ ] Mỗi `BR-xxx` có trong SPEC §7, ví dụ số và ngoại lệ giữ nguyên. Mỗi `UC-xxx` có trong SPEC §5 kèm ngoại lệ. Mỗi `NFR-xxx` có trong SPEC §10.
 - [ ] Mỗi `Q-xx` có trong SPEC §12 và BACKLOG §9; câu nào chặn Phase 1 có thêm dòng ở BACKLOG §2.
-- [ ] Mỗi role trong BRD 2.3 / 4.3 có trong SPEC §3 và có cột trong ma trận phân quyền DESIGN §6, đúng phạm vi dữ liệu (của mình / của team / toàn bộ).
+- [ ] Mỗi tác nhân trong BRD 2.1.1 / 2.3.5 (BRD cũ: 2.3 / 4.3) có trong SPEC §3 và có cột trong ma trận phân quyền DESIGN §6, đúng phạm vi dữ liệu (của mình / của team / toàn bộ).
 - [ ] Mỗi mục "Ngoài phạm vi" của BRD có trong SPEC §4 Out-of-scope.
 - [ ] SPEC có **Appendix A — BRD Coverage** liệt kê từng mục BRD → nơi nó nằm trong bộ tài liệu (mẫu ở [references/mapping.md](references/mapping.md) §3). Mục nào không map thì ghi lý do.
 - [ ] Không còn `> Gợi ý:`, `[Tên project]`, `[YYYY-MM-DD]` hay ô ví dụ mẫu của template.

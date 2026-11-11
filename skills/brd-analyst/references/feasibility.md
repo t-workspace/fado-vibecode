@@ -38,9 +38,9 @@ Ví dụ câu khi ngưng: *"Mình không hỗ trợ được yêu cầu này, v�
 
 ## 1. Giá trị dự án: MOV, SWOT, thu hồi vốn
 
-Ghi vào BRD mục 7.0. Mọi nội dung lấy từ lời user, số liệu hoặc tài liệu; tự suy ra thì gắn `[Giả định]`, thiếu thì `[Chưa xác nhận]` và đưa vào Câu hỏi còn mở. **Không tự đặt con số.**
+Ghi vào BRD mục 6.5. Mọi nội dung lấy từ lời user, số liệu hoặc tài liệu; tự suy ra thì gắn `[Giả định]`, thiếu thì `[Chưa xác nhận]` và đưa vào Câu hỏi còn mở. **Không tự đặt con số.**
 
-**1.1 Vai trò & MOV** (Measurable Organizational Value) — lấy từ mục 2.1, 2.2, 3.2 của BRD:
+**1.1 Vai trò & MOV** (Measurable Organizational Value) — lấy từ mục 1.2 Business Background, 1.3 Business Objectives (BO-xx) và 1.7 Pain Points (PP-xx) của BRD:
 
 - **Vấn đề** tổ chức đang gặp và **cải tiến** dự án mang lại.
 - **Chỉ số MOV:** hiện tại → mục tiêu, đo khi nào.
@@ -53,7 +53,7 @@ Ghi vào BRD mục 7.0. Mọi nội dung lấy từ lời user, số liệu ho�
 | S | Đặc tính nổi bật mang lại giá trị (giải đúng vấn đề lớn, nhiều người hưởng lợi, dùng lại dữ liệu / hạ tầng có sẵn, quy trình đã rõ) | Mức hữu dụng |
 | W | Hạn chế (phạm vi hưởng lợi hẹp, phụ thuộc một người, dữ liệu đầu vào kém, quy trình chưa thống nhất) | Mức hữu dụng |
 | O | Lợi ích quy đổi được (giờ công tiết kiệm, sai sót giảm, doanh thu tăng, mở rộng cho bộ phận khác) | Thu hồi vốn |
-| T | Chi phí, thời gian, độ phức tạp, rủi ro (lấy từ bảng ước lượng §2 và mục Rủi ro) | Thu hồi vốn |
+| T | Chi phí, thời gian, độ phức tạp, rủi ro (lấy từ bảng ước lượng §2 và mục 6.4 Rủi ro) | Thu hồi vốn |
 
 **Mức hữu dụng:** **Cao** khi có MOV đo được, ít nhất một ý S gắn trực tiếp với vấn đề chính, không ý W nào làm mất MOV · **Trung bình** khi có MOV nhưng chưa có số liệu hiện tại, hoặc W thu hẹp phạm vi hưởng lợi · **Thấp** khi chưa xác định được MOV.
 
@@ -69,7 +69,7 @@ Thời gian thu hồi    = Chi phí xây dựng / Lợi ích ròng mỗi tháng
 
 ## 2. Chấm từng hạng mục
 
-Liệt kê **toàn bộ** hạng mục trong phạm vi user nêu, kể cả các phase sau: mọi chức năng `F-xx`, cộng các hạng mục nền tảng (khởi tạo, đăng nhập và phân quyền, từng hệ thống tích hợp, chuyển dữ liệu cũ, thông báo, phát hành). Mỗi hạng mục chọn một mức:
+Liệt kê **toàn bộ** hạng mục trong phạm vi user nêu, kể cả các phase sau: mọi chức năng `FR-xxx`, cộng các hạng mục nền tảng (khởi tạo, đăng nhập và phân quyền, từng hệ thống tích hợp, chuyển dữ liệu cũ, thông báo, phát hành). Mỗi hạng mục chọn một mức:
 
 | Mức | Dấu hiệu | Vibecode làm được | Giá trị dùng để tính |
 |---|---|---|---|
@@ -123,15 +123,15 @@ User quyết định có đổi hay không; chưa đồng ý thì giữ đánh g
 
 ## 6. Cách trình bày trong BRD
 
-**Mục 7.0** ghi kết quả §0 và §1 theo template (Gate pháp lý, MOV, SWOT, mức hữu dụng, thu hồi vốn).
+**Mục 6.5** ghi kết quả §0 và §1 theo template (Gate pháp lý, MOV, SWOT, mức hữu dụng, thu hồi vốn).
 
 **Mục 1** một dòng: `Khả năng làm được bằng vibecode: 70% (🟢 Xanh) — Phase 1: 70% · Toàn bộ: 55%`, kèm một câu lý do.
 
-**Mục 7.1** thêm cột Mức và % vào bảng ước lượng, rồi tóm tắt:
+**Mục 6.6** thêm cột Mức và % vào bảng ước lượng, rồi tóm tắt:
 
 | Hạng mục | Chi tiết | Công sức | Mức | Vibecode làm được |
 |---|---|---|---|---|
-| F-01 Tạo đơn | Form + validate | 1–2 phiên | A | 95% |
+| FR-001 Tạo đơn | Form + validate | 1–2 phiên | A | 95% |
 | Tích hợp MISA | Đẩy chứng từ một chiều | 3–6 phiên | C | 50% |
 | **Phase 1** | | **? – ?** | | **70%** (đã trừ 5: dữ liệu cũ lớn) |
 | **Toàn bộ phạm vi** | | **? – ?** | | **55%** |

@@ -3,9 +3,9 @@ title: Vibecoding Glossary
 doc_id: FDVC-R02
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.2
+version: 1.3
 created: 2026-11-05
-updated: 2026-11-09
+updated: 2026-11-11
 status: Released
 language: vi
 ---
@@ -35,6 +35,14 @@ Bạn không cần nhớ hết, chỉ cần tra ở đây khi gặp thuật ng�
 | ADR (Architecture Decision Record) | Nhật ký quyết định kỹ thuật: đã chọn gì, vì sao, đã loại phương án nào |
 | UAT (User Acceptance Testing) | Nghiệm thu bởi người dùng: người dùng thật thử và xác nhận sản phẩm đạt yêu cầu |
 | Definition of Done (DoD) | Bộ điều kiện để một việc được coi là hoàn thành |
+| Stakeholder, Actor | Bên liên quan: người hoặc bộ phận có quyền lợi, quyền quyết định với dự án. Tác nhân: người dùng hoặc hệ thống trực tiếp thao tác với phần mềm |
+| AS-IS / TO-BE | Quy trình làm việc hiện tại / quy trình mong muốn sau khi có hệ thống |
+| Gap Analysis | Phân tích khác biệt giữa AS-IS và TO-BE: cái gì cần thay đổi và thay đổi bằng cách nào |
+| Use Case, User Story | Kịch bản một tác nhân dùng hệ thống để làm một việc (gồm điều kiện trước, các bước, trường hợp lỗi); User Story là cách viết ngắn "Là…, tôi muốn…, để…" |
+| Functional / Non-functional Requirement (FR / NFR) | Yêu cầu chức năng: hệ thống phải làm gì. Yêu cầu phi chức năng: hệ thống phải đạt chất lượng nào (tốc độ, bảo mật, thiết bị…) |
+| Business Rule | Quy tắc nghiệp vụ hệ thống bắt buộc tuân thủ, ví dụ "đơn trên 10 triệu phải có quản lý duyệt" |
+| Given – When – Then | Cách viết acceptance criteria: với điều kiện ban đầu (Given), khi thực hiện hành động (When), thì kết quả mong đợi là (Then) |
+| Traceability Matrix | Ma trận truy vết: bảng nối mục tiêu, use case, chức năng, quy tắc và tiêu chí nghiệm thu bằng ID, để biết yêu cầu nào đã được làm và kiểm thử |
 
 ## 2. Source Control
 
@@ -101,3 +109,4 @@ Bạn không cần nhớ hết, chỉ cần tra ở đây khi gặp thuật ng�
 | 1.0 | 2026-11-05 | Thuan | Bản phát hành đầu tiên |
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh; bổ sung Acceptance criteria, Phase, Milestone, Rollback, Seed data, Authentication, Authorization, Go-live, Secret, System prompt |
 | 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: bỏ Clerk, Better Auth, Neon |
+| 1.3 | 2026-11-11 | Thuan | Thêm thuật ngữ BRD theo chuẩn FDVC-S03: Stakeholder, Actor, AS-IS / TO-BE, Gap Analysis, Use Case, User Story, FR / NFR, Business Rule, Given – When – Then, Traceability Matrix |

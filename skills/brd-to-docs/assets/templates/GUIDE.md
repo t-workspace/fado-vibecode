@@ -55,5 +55,5 @@ template: "FDVC-T02 v1.1 — Thuan, 2026-11-05"
 ## 5. Conventions
 
 - Labels: `[Giả định]` là assumption chưa xác nhận; `[Chưa xác nhận]` là thông tin còn thiếu.
-- Identifiers: `UC-xx` use case, `F-xx` feature, `BR-xx` business rule, `Mx-yy` task, `O-xx` blocked-by-owner item, `Q-xx` open question, `D-xxx` decision.
+- Identifiers (giữ nguyên từ BRD, chuẩn FDVC-S03): `BO-xx` business objective, `UC-xxx` use case, `FR-xxx` feature, `BR-xxx` business rule, `NFR-xxx` non-functional requirement, `AC-xxx` acceptance criterion; BRD cũ dùng `UC-xx`, `F-xx`, `BR-xx`. Ngoài ra `Mx-yy` task, `O-xx` blocked-by-owner item, `Q-xx` open question, `D-xxx` decision.
 - Không ghi secret (password, key, token, connection string) vào bất kỳ file nào trong `docs/`.

@@ -2,9 +2,9 @@
 name: brd-analyst
 description: AI Business Analyst cho dự án vibecode — trò chuyện với người nghiệp vụ (không rành kỹ thuật) để khai thác yêu cầu và sinh tài liệu BRD (Business Requirements Document) bản Draft, tự co giãn theo quy mô nhỏ, vừa hoặc tiệm cận lớn; chỉ ngưng khi dự án vi phạm pháp luật (quân sự, bí mật nhà nước…), còn lại đánh giá giá trị (MOV, SWOT, thu hồi vốn) và chấm khả năng làm được bằng vibecode theo %, phạm vi lớn vẫn phân tích đầy đủ. Dùng skill này BẤT CỨ KHI NÀO người dùng muốn lấy yêu cầu, phân tích nghiệp vụ, viết BRD, làm tài liệu yêu cầu, chốt phạm vi, "mô tả hệ thống muốn làm", "tôi muốn làm một phần mềm/trang web/app để…", hoặc Technical Supporter muốn phỏng vấn user trước khi vibecode — kể cả khi họ không nói chữ "BRD". Cũng dùng khi cần bổ sung (amendment) một BRD đã có vì có module hay yêu cầu lớn mới. Không dùng cho việc viết code, sửa SPEC.md đã có, hay review một BRD có sẵn.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: Thuan
-  source: fado-vibecode/references/ba-assistant (BRD prompt v2), FDVC-D02, FDVC-D01, FDVC-S01 §V
+  source: fado-vibecode/references/ba-assistant (BRD prompt v2), FDVC-S03 BRD standard, FDVC-D02, FDVC-D01, FDVC-S01 §V
 ---
 
 # BRD Analyst
@@ -102,15 +102,18 @@ Khi đã đủ thông tin cốt lõi (Nhóm 1, 3, 4, 6, 7 và các nhóm đượ
 
 ### Bước 4 — Ghi BRD
 
-Viết BRD theo template ở [references/brd-template.md](references/brd-template.md). Template đánh dấu mục nào dùng cho S, M, L; mục không áp dụng thì bỏ hẳn, đừng để trống.
+Viết BRD theo template ở [references/brd-template.md](references/brd-template.md): 7 phần theo chuẩn FDVC-S03 (Đặc tả yêu cầu dự án · Business Requirements · Business Rules · Non-functional Requirements · Acceptance Criteria · Assumptions & Constraints · Appendix). Template đánh dấu mục nào dùng cho S, M, L; mục có nhãn cao hơn quy mô thì bỏ hẳn, mục thuộc quy mô mà không có nội dung thì ghi "Không áp dụng — lý do". Viết theo thứ tự: Phần 1 → Actors → Use Case → Functional Requirements → Business Rules → NFR → Acceptance Criteria → Phần 6, 7.
 
 - **Ghi ra file**, mặc định `docs/BRD.md` trong thư mục làm việc (hỏi nếu có quy ước khác). Nếu đã có file cùng tên, hỏi trước khi ghi đè hoặc ghi thành bản mới.
 - **Hiển thị cho user** phần tóm tắt và các mục quan trọng; với S có thể hiển thị toàn bộ.
-- **ID truy vết:** chức năng `F-01, F-02…`, quy tắc `BR-01…`, luồng `UC-01…`, câu hỏi mở `Q-01…`. Các ID này được giữ nguyên khi chuyển sang `SPEC.md` và khi đối chiếu sau deploy, nên đừng đánh lại số khi sửa — chỉ thêm số mới.
-- **Mỗi chức năng P0 có acceptance criteria** (điều kiện để coi là xong), viết bằng ngôn ngữ nghiệp vụ.
+- **ID truy vết:** mục tiêu `BO-01…`, use case `UC-001…`, chức năng `FR-001…`, quy tắc `BR-001…`, phi chức năng `NFR-001…`, tiêu chí nghiệm thu `AC-001…`, câu hỏi mở `Q-01…` (đủ bảng ở template). Các ID này được giữ nguyên khi chuyển sang `SPEC.md` và khi đối chiếu sau deploy, nên đừng đánh lại số khi sửa — chỉ thêm số mới. Amendment một BRD cũ dùng `F-01`, `BR-01`, `UC-01`: giữ ID cũ và đánh phần mới tiếp theo kiểu cũ, để một file không lẫn hai hệ ID.
+- **Use Case** (mục 2.2.2) có đủ actor, tiền điều kiện, hậu điều kiện, luồng chính, luồng thay thế và ngoại lệ; mỗi ngoại lệ ghi cả cách hệ thống phản hồi và trạng thái dữ liệu sau lỗi.
+- **Business Rule** (Phần 3) có đủ Condition, Expected Behavior, Exception, và ví dụ số khi có công thức.
+- **Acceptance criteria** (Phần 5) viết theo Given – When – Then bằng ngôn ngữ nghiệp vụ: mỗi FR P0 ít nhất một AC thành công và một AC thất bại hoặc ngoại lệ, mỗi BR ít nhất một AC.
+- **Ma trận truy vết** (mục 7.4) dựng sau cùng: mỗi FR có UC, BO và AC.
 - **Ước lượng** theo [references/estimation.md](references/estimation.md): S và M ước lượng theo công sức vibecode; L thêm man-days cho trường hợp chuyển dev team. Luôn kèm câu nhắc đây là ước tính sơ bộ.
-- **Đánh giá khả thi (mục 7.0)** theo [references/feasibility.md](references/feasibility.md) §0–1: Gate pháp lý Đạt, MOV (vấn đề, chỉ số hiện tại → mục tiêu, chuyển giao & deadline), SWOT có căn cứ, mức hữu dụng, thu hồi vốn. Không tự đặt số liệu hay đơn giá; thiếu thì `[Chưa xác nhận]` và đưa vào Câu hỏi còn mở.
-- **Khả năng làm được** theo [references/feasibility.md](references/feasibility.md) §2–5: chấm mức A–E cho từng hạng mục trong bảng ước lượng, tính % cho Phase 1 và toàn bộ phạm vi, ghi phần vibecode làm được, phần cần Supporter / dev team, và 1–3 cách nâng %. Frontmatter `feasibility` ghi dạng `70% · Xanh`.
+- **Đánh giá khả thi (mục 6.5)** theo [references/feasibility.md](references/feasibility.md) §0–1: Gate pháp lý Đạt, MOV (vấn đề, chỉ số hiện tại → mục tiêu, chuyển giao & deadline), SWOT có căn cứ, mức hữu dụng, thu hồi vốn. Không tự đặt số liệu hay đơn giá; thiếu thì `[Chưa xác nhận]` và đưa vào Câu hỏi còn mở.
+- **Khả năng làm được (mục 6.6)** theo [references/feasibility.md](references/feasibility.md) §2–5: chấm mức A–E cho từng hạng mục trong bảng ước lượng, tính % cho Phase 1 và toàn bộ phạm vi, ghi phần vibecode làm được, phần cần Supporter / dev team, và 1–3 cách nâng %. Frontmatter `feasibility` ghi dạng `70% · Xanh`.
 - **Status:** `Draft`, version `0.1` (tăng `0.2`, `0.3`… mỗi lần sửa lớn).
 
 **Khi user muốn sửa:** sửa nhỏ thì chỉ nêu mục đã sửa và nội dung mới, cập nhật file; sửa lớn (đổi phạm vi, thêm module, đổi luồng chính) thì cập nhật file, tăng version và hiển thị lại phần bị ảnh hưởng. Thay đổi làm ảnh hưởng ước lượng thì nói rõ con số thay đổi thế nào.
@@ -131,15 +134,19 @@ Trước khi ghi file, tự rà lại:
 
 - [ ] Phạm vi có cả **Trong phạm vi** và **Ngoài phạm vi**; Phase 1 tối đa 5 chức năng P0 (L: Phase 1 vẫn tối đa 5–7, phần còn lại sang phase sau).
 - [ ] Mọi phần user nêu đều có mặt trong BRD (Phase 1 hoặc Phase sau), không bị bỏ vì quá lớn; "Ngoài phạm vi" chỉ gồm thứ user xác nhận không cần.
-- [ ] Gate pháp lý Đạt (dự án ngưng thì không có file BRD); mục 7.0 có MOV, SWOT kèm căn cứ, mức hữu dụng, thu hồi vốn hoặc `[Chưa xác nhận]`.
+- [ ] Gate pháp lý Đạt (dự án ngưng thì không có file BRD); mục 6.5 có MOV, SWOT kèm căn cứ, mức hữu dụng, thu hồi vốn hoặc `[Chưa xác nhận]`.
 - [ ] Có % khả năng làm được cho Phase 1 và toàn bộ phạm vi, mỗi hạng mục có mức A–E; không có câu "không làm được" / "không khả thi".
-- [ ] Mỗi chức năng ghi rõ ai làm, dữ liệu gì, kết quả gì; P0 có acceptance criteria.
+- [ ] Phần 1 có đủ AS-IS, pain point (PP-xx), TO-BE và Gap Analysis; mỗi PP-xx có ít nhất một dòng gap.
+- [ ] Mỗi chức năng ghi rõ ai làm, dữ liệu gì, kết quả gì; mỗi Use Case được đặc tả có ngoại lệ kèm phản hồi và trạng thái dữ liệu.
+- [ ] **Traceability:** bảng 7.4 không có ô trống ở cột UC, BO, AC; mỗi BR áp dụng cho ít nhất một FR và có AC.
+- [ ] **Consistency:** BR không mâu thuẫn với FR và TO-BE; tên role, trạng thái, thuật ngữ thống nhất toàn tài liệu.
+- [ ] **Testability:** mỗi AC có Given – When – Then với kết quả quan sát được và con số cụ thể; FR P0 có cả AC thành công lẫn thất bại.
 - [ ] Phân quyền liệt kê từng role, từng quyền và phạm vi dữ liệu (của mình / của team / toàn bộ).
 - [ ] Quy tắc nghiệp vụ có ví dụ số cụ thể khi có công thức.
 - [ ] Ba quyết định nền tảng đã chốt hoặc ghi `[Chưa xác nhận]`.
 - [ ] Mọi nội dung chưa được user xác nhận đều có nhãn.
 - [ ] Rủi ro có nguyên nhân và hướng xử lý (M, L).
-- [ ] Mục "Kỳ vọng sau khi có hệ thống" mô tả kết quả nghiệp vụ; mục "Luồng xử lý" mô tả thao tác. Hai mục không lặp nhau.
+- [ ] Mục 1.8 TO-BE mô tả bước nghiệp vụ và kết quả thay đổi; mục 2.2 Use Case mô tả thao tác với hệ thống. Hai mục không lặp nhau.
 
 ## Reference files
 
@@ -147,7 +154,7 @@ Trước khi ghi file, tự rà lại:
 |---|---|
 | [references/question-bank.md](references/question-bank.md) | Bước 1–2: câu hỏi từng nhóm, ví dụ, giá trị mặc định |
 | [references/product-categories.md](references/product-categories.md) | Bước 2: nhận diện loại hệ thống và chức năng cốt lõi hay bị quên |
-| [references/brd-template.md](references/brd-template.md) | Bước 4: cấu trúc BRD theo S / M / L |
+| [references/brd-template.md](references/brd-template.md) | Bước 4: cấu trúc BRD 7 phần (FDVC-S03) theo S / M / L, quy ước ID và truy vết |
 | [references/estimation.md](references/estimation.md) | Bước 4: cách ước lượng và mốc tham khảo |
 | [references/feasibility.md](references/feasibility.md) | Bước 1: Gate pháp lý; Bước 3, 4: MOV, SWOT, thu hồi vốn, chấm % khả năng làm được, mức A–E, cách nâng % |
 | [references/handoff.md](references/handoff.md) | Bước 5: bước tiếp theo, mapping BRD → SPEC, integration mode |

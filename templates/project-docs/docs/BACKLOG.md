@@ -62,7 +62,7 @@ Definition of Done chung: `DESIGN.md` §12.
 
 | ID | Task | Feature | Priority | Size | Depends on | Status |
 |---|---|---|---|---|---|---|
-| M1-01 | [Mô tả task] | [F-01] | P0 | M | M0-02 | todo |
+| M1-01 | [Mô tả task] | [FR-001] | P0 | M | M0-02 | todo |
 
 ## 4. Phase 2
 

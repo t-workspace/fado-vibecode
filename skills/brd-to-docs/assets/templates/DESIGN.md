@@ -55,7 +55,7 @@ Rules: mọi thay đổi schema đi qua migration; không lưu file binary vào 
 
 | Method & path | Feature | Allowed roles | Notes |
 |---|---|---|---|
-| [POST /api/leave-requests] | [F-01 Tạo đề nghị] | [Staff] | [Idempotency bằng client-generated UUID] |
+| [POST /api/leave-requests] | [FR-001 Tạo đề nghị] | [Staff] | [Idempotency bằng client-generated UUID] |
 
 ## 6. Authentication & Authorization
 
@@ -116,7 +116,7 @@ Mọi authorization check thực hiện ở server side.
 ## 12. Testing & Definition of Done
 
 - **CI checks:** typecheck, lint, test, build.
-- **Key test cases:** [Liệt kê theo F-xx, gồm negative case và edge case]
+- **Key test cases:** [Mỗi AC-xxx của feature P0 là một test case (giữ ID AC), gồm negative case và edge case]
 - **Definition of Done:** đúng acceptance criteria trong `SPEC.md`; CI checks đều pass; đã review responsive trên mobile và desktop; có loading, empty, error state; đã test với từng role; không có secret trong code và UI; tài liệu đã cập nhật.
 
 ## Revision History

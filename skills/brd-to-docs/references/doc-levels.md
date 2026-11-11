@@ -25,8 +25,8 @@ Mức thường gặp nhất. Quy mô S và M nội bộ.
 
 Dự án cho khách bên ngoài, hoặc quy mô L.
 
-- Viết Full mọi file. Với L, SPEC §6 và DESIGN §5 chia theo module giống BRD 4.1.
+- Viết Full mọi file. Với L, SPEC §6 và DESIGN §5 chia theo module giống BRD 2.3.1 (BRD cũ: 4.1).
 - Chỉ đặc tả chi tiết Phase 1. Phase sau chỉ ghi epic ở BACKLOG §4–5 và dòng Future phases ở SPEC §4.
 - DESIGN frontmatter `status: Draft`, `reviewer` = Technical Supporter; GUIDE ghi DESIGN "Chờ Supporter approve".
 - External: mọi phần đăng nhập, cơ sở dữ liệu Production, hosting ghi "Chờ Technical Supporter chốt (FDVC-D05)", không đề xuất giải pháp cụ thể. Thêm dòng vào BACKLOG §2.
-- DESIGN §10 Security không được để trống: liệt kê dữ liệu nhạy cảm từ BRD 6.2 và yêu cầu pháp lý nếu BRD nêu (ví dụ Nghị định 13/2023/NĐ-CP).
+- DESIGN §10 Security không được để trống: liệt kê dữ liệu nhạy cảm từ BRD NFR Security ở 4.1 (BRD cũ: 6.2) và yêu cầu pháp lý nếu BRD nêu (ví dụ Nghị định 13/2023/NĐ-CP).

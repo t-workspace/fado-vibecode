@@ -3,9 +3,9 @@ title: Vibecode Delivery Workflow
 doc_id: FDVC-D01
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 0.8
+version: 0.9
 created: 2026-11-06
-updated: 2026-11-10
+updated: 2026-11-11
 status: Draft — chờ review
 language: vi
 related: [FDVC-D02, FDVC-D04, FDVC-D06, FDVC-R03 BA Assistant, FDVC-K01 Skill Catalog, FDVC-T00 Project Docs Template]
@@ -148,10 +148,10 @@ R = làm chính · A = quyết định, ký duyệt · C = tư vấn, review · 
 | | |
 |---|---|
 | **Input** | Nhu cầu ban đầu của VC; tài liệu, biểu mẫu, 3–5 dòng dữ liệu mẫu đã ẩn thông tin nhạy cảm |
-| **Steps** | 1. TS làm B0 profiling, kiểm tra **Legal Gate** và ước nhanh % khả năng làm được (FDVC-D02 §1, §5.0, §5). **Nhánh dừng duy nhất:** mục đích dự án vi phạm pháp luật (quân sự, bí mật nhà nước, lừa đảo, dữ liệu cá nhân trái phép…, FDVC-S01 §V.1) → ngưng, không lập BRD. Mọi yêu cầu còn lại, kể cả scope lớn, có user ngoài công ty hay có một phần cần điều chỉnh vì pháp lý / bảo mật, đều đi tiếp tới BRD. 2. TS cài skill `brd-analyst` vào AI của VC. 3. AI hỏi theo nhóm (2–4 câu mỗi lượt), VC trả lời; TS có thể ngồi cùng hoặc đọc transcript. 4. AI sinh `BRD.md` phủ toàn bộ scope (Phase 1 chi tiết, phase sau ở mức chức năng), ghi MOV, SWOT, thu hồi vốn (mục 7.0), chấm % khả năng làm được cho Phase 1 và toàn bộ scope, ghi phần nào cần TS / dev team |
+| **Steps** | 1. TS làm B0 profiling, kiểm tra **Legal Gate** và ước nhanh % khả năng làm được (FDVC-D02 §1, §5.0, §5). **Nhánh dừng duy nhất:** mục đích dự án vi phạm pháp luật (quân sự, bí mật nhà nước, lừa đảo, dữ liệu cá nhân trái phép…, FDVC-S01 §V.1) → ngưng, không lập BRD. Mọi yêu cầu còn lại, kể cả scope lớn, có user ngoài công ty hay có một phần cần điều chỉnh vì pháp lý / bảo mật, đều đi tiếp tới BRD. 2. TS cài skill `brd-analyst` vào AI của VC. 3. AI hỏi theo nhóm (2–4 câu mỗi lượt), VC trả lời; TS có thể ngồi cùng hoặc đọc transcript. 4. AI sinh `BRD.md` theo chuẩn 7 phần FDVC-S03, phủ toàn bộ scope (Phase 1 chi tiết, phase sau ở mức chức năng), có Use Case, Business Rules, Acceptance Criteria dạng Given – When – Then và ma trận truy vết, ghi MOV, SWOT, thu hồi vốn (mục 6.5), chấm % khả năng làm được cho Phase 1 và toàn bộ scope, ghi phần nào cần TS / dev team |
 | **Mode** | Khả năng từ 70% (Xanh): **BRD Lite** (Overview, Features, Business Rules, Feasibility %, Open Questions). Dưới 70% (Vàng/Đỏ): **BRD Full** |
 | **Output** | `BRD.md` v0.x, status `Draft`, có % khả năng làm được |
-| **Gate** | BRD có đủ mục bắt buộc; mọi phần VC nêu có mặt trong BRD (Phase 1 hoặc Phase sau); có % và mức A–E từng hạng mục; mọi suy diễn của AI gắn `[Giả định]`, thông tin thiếu gắn `[Chưa xác nhận]` |
+| **Gate** | BRD có đủ mục bắt buộc theo quy mô (FDVC-S03); ma trận truy vết 7.4 không có FR thiếu UC, BO hoặc AC; mọi phần VC nêu có mặt trong BRD (Phase 1 hoặc Phase sau); có % và mức A–E từng hạng mục; mọi suy diễn của AI gắn `[Giả định]`, thông tin thiếu gắn `[Chưa xác nhận]` |
 | **Skill** | `brd-analyst` 1.2.0 (`skills/dist/brd-analyst.skill`) |
 
 ### 3.2 Phase 2 — Review & Baseline
@@ -201,7 +201,7 @@ fanaro-erp/                   ← mở AI tool tại đây; repo GitLab fanaro-e
 
 Tên dự án viết thường, không dấu, nối gạch ngang; dùng chung cho thư mục, `package.json`, repo GitLab, ứng dụng Coolify. **Dự án nội bộ** giữ cả BRD trong repo (repo GitLab công ty, private). **Repo sẽ bàn giao ra ngoài công ty** (trường hợp hiếm): BRD bản có ước lượng do TS giữ riêng, trong repo chỉ giữ SPEC và các file còn lại. Next.js chỉ phục vụ công khai thư mục `public/`, nên `docs/` không lộ ra web.
 
-**3.3.2 Generate docs from BRD.** Dùng skill `brd-to-docs` (chạy **trước** `init-project`): skill copy template `templates/project-docs/docs/` (trừ `STYLE.md`), điền từ BRD theo mapping trong skill, chọn độ chi tiết theo quy mô, và dừng hỏi lại nếu BRD chưa phải v1.0 Baseline. Kết quả có thêm **Appendix A — BRD Coverage** cuối `SPEC.md` để kiểm tra gate "SPEC map đủ mọi mục BRD". Mỗi feature trong `SPEC.md` mang ID `F-xx`, mỗi business rule mang `BR-xx` và ghi nguồn mục BRD tương ứng: đây là gốc của traceability ở Phase 5.2.
+**3.3.2 Generate docs from BRD.** Dùng skill `brd-to-docs` (chạy **trước** `init-project`): skill copy template `templates/project-docs/docs/` (trừ `STYLE.md`), điền từ BRD theo mapping trong skill, chọn độ chi tiết theo quy mô, và dừng hỏi lại nếu BRD chưa phải v1.0 Baseline. Kết quả có thêm **Appendix A — BRD Coverage** cuối `SPEC.md` để kiểm tra gate "SPEC map đủ mọi mục BRD". Mỗi feature trong `SPEC.md` mang ID `FR-xxx`, mỗi business rule mang `BR-xxx`, mỗi tiêu chí nghiệm thu mang `AC-xxx`, đúng ID và nguồn mục BRD tương ứng (BRD cũ giữ `F-xx`, `BR-xx`): đây là gốc của traceability ở Phase 5.2.
 
 **3.3.3 Init app & style.** Dùng skill `init-project` (thay `init-web`):
 
@@ -211,7 +211,7 @@ Tên dự án viết thường, không dấu, nối gạch ngang; dùng chung ch
 | Framework | Next.js (App Router, không `src/`), shadcn Base UI, Tailwind 4, font **Inter** (subset `vietnamese`), icon **lucide**, pnpm. Luôn bản ổn định mới nhất |
 | Phong cách | Chốt theo loại hình (ERP, CRM, CMS, dashboard, landing page…) thành **`docs/STYLE.md`**: màu chủ đạo, radius, mật độ, bố cục, component. Áp ngay vào `app/globals.css` và app shell |
 | Authentication | Fado SSO (BFF, `proxy.ts` của Next.js 16), Strategy 1 hoặc 1A theo FDVC-D05 |
-| Authorization | Role và data scope lấy từ `SPEC.md` §3 / BRD §4.3; seed user thử cho từng role |
+| Authorization | Role và data scope lấy từ `SPEC.md` §3 / BRD 2.3.5; seed user thử cho từng role |
 | Database (Local) | Supabase hosted, **chỉ dùng như PostgreSQL** qua Prisma 7 + `@prisma/adapter-pg`. Không dùng Supabase Auth, Storage, RLS hay Realtime vì Production chạy PostgreSQL riêng trên Coolify (FDVC-D06 §2, §4) |
 | Đóng gói | `Dockerfile` + `docker/entrypoint.sh` chạy `prisma migrate deploy` trước khi phục vụ, để `deploy-coolify` dùng ngay |
 | Git | Lệnh dựng tự `git init` + commit đầu; gắn remote GitLab **ngay tại phase này**, không đợi tới pre-deploy |
@@ -231,7 +231,7 @@ Tên dự án viết thường, không dấu, nối gạch ngang; dùng chung ch
 | Loại | Ví dụ | Xử lý |
 |---|---|---|
 | **Nhỏ** | Sửa giao diện, đổi nhãn, thêm cột hiển thị, sửa lỗi | AI làm luôn, ghi `BACKLOG.md` |
-| **Vừa** | Đổi một luồng trong feature đã có, thêm trường dữ liệu, thêm báo cáo đơn giản | AI làm, **ghi 1 dòng `CHANGELOG.md`** (`F-xx`, trước, sau, lý do) |
+| **Vừa** | Đổi một luồng trong feature đã có, thêm trường dữ liệu, thêm báo cáo đơn giản | AI làm, **ghi 1 dòng `CHANGELOG.md`** (`FR-xxx`, trước, sau, lý do) |
 | **Lớn** | Feature hay module mới, role mới, tích hợp hệ thống mới, dữ liệu nhạy cảm, đổi cách đăng nhập | **Dừng**, TS duyệt CR trước. Duyệt → ghi `CHANGELOG.md` + `D-xxx`. Để sau → đưa vào "Idea Parking Lot" (FDVC-D02 §3.1) |
 
 Ghi delta **ngay khi thay đổi xảy ra** là cách chính để chống lệch BRD. Nếu đợi tới lúc deploy mới đối chiếu, AI phải đoán lại lịch sử và rất dễ sót.
@@ -272,7 +272,7 @@ Ghi delta **ngay khi thay đổi xảy ra** là cách chính để chống lệc
 
 ### 3.7 Phase 6 — Feedback & Next Cycle
 
-VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.4: nhỏ/vừa quay lại Phase 4 (AI ghi vào `BACKLOG.md` kèm `F-xx` liên quan); lớn (module mới, đối tượng người dùng mới) quay lại Phase 1 dưới dạng **BRD amendment**: chỉ khai thác phần mới, không làm lại từ đầu.
+VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.4: nhỏ/vừa quay lại Phase 4 (AI ghi vào `BACKLOG.md` kèm `FR-xxx` liên quan); lớn (module mới, đối tượng người dùng mới) quay lại Phase 1 dưới dạng **BRD amendment**: chỉ khai thác phần mới, không làm lại từ đầu.
 
 ## 4. Requirements Drift Control — AS-BUILT
 
@@ -294,11 +294,11 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 
    | BRD ref | SPEC ID | Status | Thực tế đã build | Lý do / Decision | Duyệt |
    |---|---|---|---|---|---|
-   | 4.1 Module A | F-01 | Đúng BRD | … | — | — |
-   | 4.4 BR | BR-03 | Thay đổi | Ngưỡng duyệt 10tr → 20tr | Yêu cầu của kế toán, D-004 | VC |
-   | 4.1 Module B | F-05 | Bỏ | — | Không còn nhu cầu | VC, TS |
-   | — | F-09 | Phát sinh mới | Xuất Excel theo tháng | CR-02 | TS |
-   | 4.6 | F-07 | Hoãn | — | Chuyển Phase 2 | VC |
+   | 2.3.1 Module A | FR-001 | Đúng BRD | … | — | — |
+   | Phần 3 | BR-003 | Thay đổi | Ngưỡng duyệt 10tr → 20tr | Yêu cầu của kế toán, D-004 | VC |
+   | 2.3.1 Module B | FR-005 | Bỏ | — | Không còn nhu cầu | VC, TS |
+   | — | FR-009 | Phát sinh mới | Xuất Excel theo tháng | CR-02 | TS |
+   | 2.3.4 | FR-007 | Hoãn | — | Chuyển Phase 2 | VC |
 
    Status chỉ dùng năm giá trị: `Đúng BRD`, `Thay đổi`, `Bỏ`, `Phát sinh mới`, `Hoãn`.
 
@@ -356,3 +356,4 @@ VC thu feedback từ người dùng thật. TS phân loại theo bảng ở §3.
 | 0.6 | 2026-11-09 | Thuan | Phase 5.2 dùng skill `deploy-coolify` 1.0.0 của bộ tài liệu |
 | 0.7 | 2026-11-09 | Thuan | Phase 1 bỏ nhánh "Không khả thi → dừng": mọi yêu cầu đều lập BRD phủ toàn bộ scope và chấm % khả năng làm được (FDVC-D02 §5); `brd-analyst` 1.1.0 |
 | 0.8 | 2026-11-10 | Thuan | Phase 1 thêm Legal Gate là nhánh dừng duy nhất (FDVC-S01 §V.1); BRD ghi MOV, SWOT, thu hồi vốn; `brd-analyst` 1.2.0 |
+| 0.9 | 2026-11-11 | Thuan | BRD theo chuẩn 7 phần FDVC-S03: ID `FR-xxx`, `BR-xxx`, `AC-xxx` trong CHANGELOG và RTM; số mục BRD trong RTM theo cấu trúc mới; `brd-analyst` 1.3.0, `brd-to-docs` 1.1.0 |

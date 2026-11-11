@@ -3,9 +3,9 @@ title: Requirements Elicitation Process
 doc_id: FDVC-D02
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 1.4
+version: 1.5
 created: 2026-11-05
-updated: 2026-11-10
+updated: 2026-11-11
 status: Released
 language: vi
 related: [FDVC-G01 §3, FDVC-D04, FDVC-D05, FDVC-R03 BA Assistant, FDVC-T03 SPEC, FDVC-S01 §V]
@@ -165,7 +165,7 @@ User thường mô tả bằng danh sách feature, trong khi thực chất đó 
 - Xét theo mục đích, không theo từ khoá. Dự án hợp pháp có một chức năng sai luật → không ngưng, chấm chức năng đó mức E (§5.1).
 - Chưa rõ mục đích → hỏi lại; vẫn chưa rõ → Supporter quyết định (cùng pháp chế nếu cần). AI không tự cho qua.
 
-**Giá trị dự án** (ghi BRD mục 7.0, chi tiết FDVC-S01 §V.2–V.4):
+**Giá trị dự án** (ghi BRD mục 6.5 theo chuẩn FDVC-S03, chi tiết FDVC-S01 §V.2–V.4):
 
 | Thành phần | Nội dung | Kết quả |
 |---|---|---|
@@ -177,7 +177,7 @@ Supporter cung cấp đơn giá giờ công, đơn giá man-day và chi phí v�
 
 ### 5.1 Chấm từng hạng mục
 
-Liệt kê toàn bộ hạng mục trong scope (mọi feature `F-xx` ở mọi phase, cộng setup, auth/RBAC, từng integration, legacy data migration, notification, deploy), mỗi hạng mục một mức:
+Liệt kê toàn bộ hạng mục trong scope (mọi feature `FR-xxx` ở mọi phase, cộng setup, auth/RBAC, từng integration, legacy data migration, notification, deploy), mỗi hạng mục một mức:
 
 | Mức | Dấu hiệu | Vibecode làm được (giá trị tính) |
 |---|---|---|
@@ -221,3 +221,4 @@ Chỉ chuyển sang Bước 3 của user (project docs setup, build prototype) k
 | 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: User scope thay Deployment scope, Strategy 1/1A |
 | 1.3 | 2026-11-09 | Thuan | §5 chấm khả năng làm được theo % (mức A–E từng hạng mục, có trọng số công sức), bỏ level "Not feasible"; scope lớn hoặc có user ngoài công ty vẫn lập BRD đầy đủ; thêm checklist % vào §2.3, §6 |
 | 1.4 | 2026-11-10 | Thuan | Thêm §5.0 Legal Gate (lý do duy nhất để ngưng) và đánh giá giá trị dự án (MOV, SWOT, payback) theo FDVC-S01 §V; mức E chỉ áp dụng cho dự án đã qua Legal Gate; thêm dòng checklist §6 |
+| 1.5 | 2026-11-11 | Thuan | Trỏ số mục BRD theo chuẩn FDVC-S03 (giá trị dự án ở mục 6.5, ID `FR-xxx`) |

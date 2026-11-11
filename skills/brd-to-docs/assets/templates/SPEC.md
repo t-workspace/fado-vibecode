@@ -40,7 +40,7 @@ template: "FDVC-T03 v1.2 — Thuan, 2026-11-09"
 ## 4. Product Classification & Scope
 
 - **Product category:** [Ví dụ: Approval workflow. Có thể kết hợp nhiều category]
-- **In-scope Phase 1** (tối đa 5 feature P0): [F-01, F-02, …]
+- **In-scope Phase 1** (tối đa 5 feature P0): [FR-001, FR-002, …]
 - **Future phases:** [Feature P1, P2]
 - **Out-of-scope:** [Những gì sẽ không làm]
 - **Known limitations Phase 1:** [Ví dụ: không hỗ trợ offline mode, không two-way sync với hệ thống X]
@@ -49,15 +49,15 @@ template: "FDVC-T03 v1.2 — Thuan, 2026-11-09"
 
 | ID | Actor | Action | Outcome |
 |---|---|---|---|
-| UC-01 | [Staff] | [Tạo đề nghị nghỉ phép, chọn ngày, ghi lý do, submit] | [Đề nghị ở trạng thái Pending, manager nhận notification] |
-| UC-02 | [Manager] | [Mở đề nghị, approve hoặc reject kèm lý do] | [Staff thấy kết quả và lý do] |
+| UC-001 | [Staff] | [Tạo đề nghị nghỉ phép, chọn ngày, ghi lý do, submit] | [Đề nghị ở trạng thái Pending, manager nhận notification] |
+| UC-002 | [Manager] | [Mở đề nghị, approve hoặc reject kèm lý do] | [Staff thấy kết quả và lý do] |
 
 ## 6. Functional Requirements
 
 | ID | Feature | Role | Description | Priority | Acceptance criteria |
 |---|---|---|---|---|---|
-| F-01 | [Tạo đề nghị] | [Staff] | [Nhập ngày, loại nghỉ, lý do] | P0 | [Không submit được khi thiếu ngày; submit xong thấy trạng thái Pending] |
-| F-02 | [Duyệt đề nghị] | [Manager] | [Approve, reject kèm lý do] | P0 | [Chỉ manager trực tiếp của staff đó mới approve được] |
+| FR-001 | [Tạo đề nghị] | [Staff] | [Nhập ngày, loại nghỉ, lý do] | P0 | [AC-001: submit đủ thông tin → trạng thái Pending; AC-002: thiếu ngày → không submit được] |
+| FR-002 | [Duyệt đề nghị] | [Manager] | [Approve, reject kèm lý do] | P0 | [AC-003: manager trực tiếp approve được; AC-004: manager khác không thấy nút approve] |
 
 > Gợi ý: P0 bắt buộc của phase, P1 nên có, P2 để sau được. Reporting, export, notification cũng ghi thành feature riêng.
 
@@ -73,8 +73,8 @@ template: "FDVC-T03 v1.2 — Thuan, 2026-11-09"
 
 | ID | Rule | Worked example |
 |---|---|---|
-| BR-01 | [Đơn trên 10 triệu đồng phải có manager approve] | [Đơn 12.000.000đ → bắt buộc approve; đơn 9.500.000đ → auto-approve] |
-| BR-02 | [Mỗi năm có 12 ngày phép, không chuyển sang năm sau] | [Đã nghỉ 10 ngày → chỉ đăng ký thêm tối đa 2 ngày] |
+| BR-001 | [Đơn trên 10 triệu đồng phải có manager approve] | [Đơn 12.000.000đ → bắt buộc approve; đơn 9.500.000đ → auto-approve] |
+| BR-002 | [Mỗi năm có 12 ngày phép, không chuyển sang năm sau] | [Đã nghỉ 10 ngày → chỉ đăng ký thêm tối đa 2 ngày] |
 
 **Exceptions & Edge Cases:** [Ví dụ: manager vắng thì ai approve thay]
 

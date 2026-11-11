@@ -181,7 +181,7 @@ export async function requireRole(...roles: Role[]) {
 
 **Khi callback:** upsert `User` theo `ssoSub` (cập nhật `email`, `name`). User mới: role mặc định `STAFF`; email nằm trong `ADMIN_EMAILS` → `ADMIN` (bootstrap admin, không hard-code trong code). Nếu SSO trả claim `role` / `module_permissions` và Technical Supporter muốn dùng làm nguồn quyền, map claim đó sang `Role` thay vì dùng role trong DB — ghi lựa chọn vào `docs/DECISIONS.md`.
 
-**Phạm vi dữ liệu** (từ BRD 4.3 / SPEC §3): viết hàm lọc dùng chung, ví dụ `scopeWhere(user)` trả `{ ownerId: user.id }` cho STAFF, `{ teamId: user.teamId }` cho MANAGER, `{}` cho ADMIN; mọi truy vấn danh sách đi qua hàm này. Ẩn nút trên giao diện chỉ là phụ; quyền luôn kiểm tra ở server.
+**Phạm vi dữ liệu** (từ BRD 2.3.5 — BRD cũ: 4.3 — / SPEC §3): viết hàm lọc dùng chung, ví dụ `scopeWhere(user)` trả `{ ownerId: user.id }` cho STAFF, `{ teamId: user.teamId }` cho MANAGER, `{}` cho ADMIN; mọi truy vấn danh sách đi qua hàm này. Ẩn nút trên giao diện chỉ là phụ; quyền luôn kiểm tra ở server.
 
 **Chạy thử từng role:** seed (xem `supabase-prisma.md` §7) tạo sẵn user theo email thử với role khác nhau; user đăng nhập bằng tài khoản công ty có email tương ứng, hoặc Admin đổi role trong trang quản trị người dùng. Có trang `/forbidden` thân thiện.
 

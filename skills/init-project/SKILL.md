@@ -2,7 +2,7 @@
 name: init-project
 description: Khởi tạo dự án vibecode mới theo chuẩn công ty — Next.js mới nhất dựng ngay trong thư mục dự án (create-next-app + shadcn/ui, font Inter, icon lucide), chốt phong cách thiết kế theo loại hình sản phẩm (ERP, CRM, CMS, dashboard, landing page…) thành docs/STYLE.md, và với dự án nội bộ thì gắn sẵn đăng nhập Fado SSO, phân quyền, lưu dữ liệu Supabase + Prisma, đóng gói sẵn để deploy-coolify. Dùng skill này BẤT CỨ KHI NÀO người dùng muốn tạo, khởi tạo, dựng, scaffold, init một trang web, web app, phần mềm, công cụ nội bộ hay dự án mới, hoặc nói "bắt đầu code", "dựng khung", "tạo project" sau khi đã có BRD/SPEC — kể cả khi họ không nói chữ Next.js. Thay thế skill init-web cho các dự án vibecode. Không dùng để thêm tính năng vào dự án đã dựng xong hay để deploy.
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: Thuan
   replaces: init-web
   verified-with: "create-next-app 16.4.5, shadcn latest (base-nova), prisma 7.10.1, tailwindcss 4.3 — 2026-11-09"
@@ -75,13 +75,13 @@ Làm theo [references/supabase-prisma.md](references/supabase-prisma.md): Supaba
 
 Trước khi cài, hỏi user đã có kho dữ liệu Supabase chưa (đã có và lấy được địa chỉ kết nối / có tài khoản nhưng chưa biết lấy / chưa có gì) và hướng dẫn từng bước bấm vào đâu theo file tham chiếu. Trấn an: *"Bạn không cần hiểu dòng này, chỉ cần gửi lại cho mình."*
 
-Tạo bảng từ các thực thể trong `docs/SPEC.md` §8 hoặc BRD mục 4.5; chưa có thì tạo bảng `User` tối thiểu. Có seed dữ liệu thử cho từng role.
+Tạo bảng từ các thực thể trong `docs/SPEC.md` §8 hoặc BRD mục 2.3.3 (BRD cũ: 4.5); chưa có thì tạo bảng `User` tối thiểu. Có seed dữ liệu thử cho từng role.
 
 ### Bước 5 — Đăng nhập & phân quyền (internal)
 
 Làm theo [references/fado-sso.md](references/fado-sso.md): Fado SSO theo mô hình BFF (server giữ token trong cookie httpOnly), `proxy.ts` chặn trang khi chưa đăng nhập (Next.js 16 đã đổi `middleware.ts` thành `proxy.ts`), kiểm tra quyền thật sự ở server.
 
-**Phân quyền** lấy từ bảng role trong `docs/SPEC.md` §3 hoặc BRD mục 4.3: tạo hằng số role, hàm `requireRole()`, và quy tắc phạm vi dữ liệu (của mình / của team / toàn bộ). Ở bản chạy thử, gán role theo email trong seed để user thử được từng vai trò. Khi chạy thử user không phải làm gì; chỉ khi lên bản thật mới cần xin cấp mã ứng dụng riêng — hướng dẫn họ như trong file tham chiếu.
+**Phân quyền** lấy từ bảng role trong `docs/SPEC.md` §3 hoặc BRD mục 2.3.5 (BRD cũ: 4.3): tạo hằng số role, hàm `requireRole()`, và quy tắc phạm vi dữ liệu (của mình / của team / toàn bộ). Ở bản chạy thử, gán role theo email trong seed để user thử được từng vai trò. Khi chạy thử user không phải làm gì; chỉ khi lên bản thật mới cần xin cấp mã ứng dụng riêng — hướng dẫn họ như trong file tham chiếu.
 
 ### Bước 6 — Làm chắc
 

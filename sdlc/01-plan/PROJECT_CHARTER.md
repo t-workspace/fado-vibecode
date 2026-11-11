@@ -8,7 +8,7 @@ created: 2026-11-10
 updated: 2026-11-10
 status: Released
 language: vi
-related: [FDVC-S01 Requirements Engineering, FDVC-S02-EX Project Charter Example, FDVC-D01 Delivery Workflow, FDVC-D02 Requirements Elicitation]
+related: [FDVC-S01 Requirements Engineering, FDVC-S03 BRD, FDVC-S02-EX Project Charter Example, FDVC-D01 Delivery Workflow, FDVC-D02 Requirements Elicitation]
 ---
 
 <!--
@@ -22,7 +22,8 @@ Tiền dự án là tập hợp có hệ thống các việc cần làm để kh
   3. Baseline Project Plan (BPP): kế hoạch nền về công việc, người làm, thời gian, chi phí;
      §6 của charter là bản tóm tắt BPP.
 
-Đầu vào: BRD (BRD.md) và Feasibility Summary (FDVC-S01 §V.6).
+Đầu vào: BRD (BRD.md, FDVC-S03: mục tiêu ở §1.3, phạm vi ở §1.5, FR ở §2.3.1, NFR ở Phần 4,
+Acceptance Criteria ở Phần 5) và Feasibility Summary (FDVC-S01 §V.6, BRD §6.5).
 Ví dụ đã điền đầy đủ: examples/PROJECT_CHARTER_EXAMPLE.md (FDVC-S02-EX).
 
 Quy tắc điền:

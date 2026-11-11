@@ -37,7 +37,7 @@ Một **phiên** = khoảng 1–2 giờ user làm việc cùng AI cho một vi�
 | Hạng mục | Chi tiết | Phiên (min–max) | Mức | Vibecode làm được |
 |---|---|---|---|---|
 | Khởi tạo | Next.js, Fado SSO, database | 1–2 | A | 95% |
-| F-01 Gửi đơn nghỉ | Form + validate trùng ngày | 1–2 | A | 95% |
+| FR-001 Gửi đơn nghỉ | Form + validate trùng ngày | 1–2 | A | 95% |
 | … | | | | |
 | Thử nghiệm & chỉnh sửa | ~40% | … | | |
 | **Tổng** | | **? – ? phiên ≈ ? – ? tuần** (giả định 3–5 phiên/tuần) | | **?%** |

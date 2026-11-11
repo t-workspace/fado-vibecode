@@ -3,9 +3,9 @@ title: Fado Vibecode Playbook — Document Map
 doc_id: FDVC-00
 audience: All (User vibecode, Technical Supporter, AI agent)
 author: Thuan
-version: 2.5
+version: 2.7
 created: 2026-11-05
-updated: 2026-11-10
+updated: 2026-11-11
 status: Released
 language: vi
 ---
@@ -66,6 +66,8 @@ fado-vibecode/
 │   └── 01-plan/
 │       ├── REQUIREMENT_ENGINEERING.md    FDVC-S01 Requirements Engineering: CMMI RM/RD + Agile/DevOps/AI
 │       ├── PROJECT_CHARTER.md            FDVC-S02 Mẫu Project Charter (giai đoạn tiền dự án)
+│       ├── BRD.md                        FDVC-S03 Mẫu BRD 7 phần: requirements, rules, acceptance criteria, truy vết
+│       ├── TRACEABILITY.md               FDVC-S04 Truy vết yêu cầu: impact, derivation, coverage, mẫu RTM
 │       └── examples/
 │           └── PROJECT_CHARTER_EXAMPLE.md  FDVC-S02-EX Ví dụ Project Charter đã điền
 └── templates/
@@ -146,3 +148,5 @@ fado-vibecode/
 | 2.3 | 2026-11-10 | Thuan | Thêm folder `sdlc/` và FDVC-S01 Requirements Engineering; thêm nhóm mã `S` |
 | 2.4 | 2026-11-10 | Thuan | Quy tắc khả thi mới (FDVC-S01 §V): chỉ ngưng khi vi phạm pháp luật; thêm MOV, SWOT, thu hồi vốn; `brd-analyst` 1.2.0 |
 | 2.5 | 2026-11-10 | Thuan | Cập nhật đường dẫn `sdlc/01-plan/`; thêm FDVC-S02 mẫu Project Charter (đổi tiêu đề từ SPEC) và FDVC-S02-EX ví dụ đã điền |
+| 2.6 | 2026-11-11 | Thuan | Thêm FDVC-S03 mẫu BRD chuẩn 7 phần (Đặc tả yêu cầu dự án, Business Requirements, Business Rules, NFR, Acceptance Criteria Given – When – Then, Assumptions & Constraints, Appendix) với ID `BO/UC/FR/BR/NFR/AC` và ma trận truy vết; `brd-analyst` 1.3.0, `brd-to-docs` 1.1.0 theo chuẩn mới |
+| 2.7 | 2026-11-11 | Thuan | Thêm FDVC-S04 Traceability: khái niệm vết, ba đặc tính impact / derivation / coverage, hướng dò, kiểu vết, tình huống dò vết, ví dụ Open Account, mẫu RTM xuôi, ngược và impact analysis |
