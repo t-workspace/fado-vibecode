@@ -5,7 +5,7 @@ metadata:
   version: "3.0.0"
   author: Thuan
   replaces: brd-to-docs
-  source: vibecode FDVC-S01 §IV.1, FDVC-D01, FDVC-D04, FDVC-T00 v3.0, FDVC-S04 BRD, FDVC-S05 Traceability
+  source: vibecode FDVC-S01 §IV.1, FDVC-D01, FDVC-D04, FDVC-T00 v3.0, FDVC-S04 BRD, FDVC-S05 Traceability, FDVC-S06 System Design, FDVC-S07 Style Design
 ---
 
 # Design Docs — thiết kế hệ thống

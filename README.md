@@ -3,7 +3,7 @@ title: Fado Vibecode Playbook — Document Map
 doc_id: FDVC-00
 audience: All (User vibecode, Technical Supporter, AI agent)
 author: Thuan
-version: 3.1
+version: 3.2
 created: 2026-11-05
 updated: 2026-11-11
 status: Released
@@ -66,14 +66,17 @@ fado-vibecode/
 │   ├── deploy-coolify/                   Source: deploy lên Coolify (Production), triển khai lại, rollback
 │   └── dist/                             Bản đóng gói .skill / .zip (không gồm evals/)
 ├── sdlc/
-│   └── 01-plan/
-│       ├── REQUIREMENT_ENGINEERING.md    FDVC-S01 Requirements Engineering: CMMI RM/RD + Agile/DevOps/AI
-│       ├── PROPOSAL.md                   FDVC-S02 Mẫu Proposal: yêu cầu, phương án, khả thi hai phía, quan hệ hợp tác
-│       ├── PROJECT_CHARTER.md            FDVC-S03 Mẫu Project Charter 9 mục (tôn chỉ dự án)
-│       ├── BRD.md                        FDVC-S04 Mẫu BRD 7 phần: requirements, rules, acceptance criteria, truy vết
-│       ├── TRACEABILITY.md               FDVC-S05 Truy vết yêu cầu: impact, derivation, coverage, mẫu RTM
-│       └── examples/
-│           └── PROJECT_CHARTER_EXAMPLE.md  FDVC-S03-EX Ví dụ Project Charter đã điền
+│   ├── 01-plan/
+│   │   ├── REQUIREMENT_ENGINEERING.md    FDVC-S01 Requirements Engineering: CMMI RM/RD + Agile/DevOps/AI
+│   │   ├── PROPOSAL.md                   FDVC-S02 Mẫu Proposal: yêu cầu, phương án, khả thi hai phía, quan hệ hợp tác
+│   │   ├── PROJECT_CHARTER.md            FDVC-S03 Mẫu Project Charter 9 mục (tôn chỉ dự án)
+│   │   ├── BRD.md                        FDVC-S04 Mẫu BRD 7 phần: requirements, rules, acceptance criteria, truy vết
+│   │   ├── TRACEABILITY.md               FDVC-S05 Truy vết yêu cầu: impact, derivation, coverage, mẫu RTM
+│   │   └── examples/
+│   │       └── PROJECT_CHARTER_EXAMPLE.md  FDVC-S03-EX Ví dụ Project Charter đã điền
+│   └── 02-design/
+│       ├── SYSTEM_DESIGN.md              FDVC-S06 Chuẩn System Design 10 phần: kiến trúc, nghiệp vụ, bảo mật, database, API, ADR
+│       └── STYLE_DESIGN.md               FDVC-S07 Chuẩn UI/UX & Style Design: lõi + phần mở rộng theo loại hệ thống
 └── templates/
     ├── README.md                         FDVC-T00 Cách dùng template
     ├── BUSINESS-REQUIREMENT-FORM.md      FDVC-T08 Phiếu đề xuất nhu cầu nghiệp vụ (phòng ban điền)
@@ -99,7 +102,7 @@ fado-vibecode/
 **Technical Supporter (onboarding dự án mới)**
 
 1. [DELIVERY-WORKFLOW](documents/DELIVERY-WORKFLOW.md) — bức tranh 6 chặng, skill và tài liệu mỗi chặng, ai làm gì, gate.
-2. [REQUIREMENT_ENGINEERING](sdlc/01-plan/REQUIREMENT_ENGINEERING.md) → [PROPOSAL](sdlc/01-plan/PROPOSAL.md) → [PROJECT_CHARTER](sdlc/01-plan/PROJECT_CHARTER.md) → [BRD](sdlc/01-plan/BRD.md) → [TRACEABILITY](sdlc/01-plan/TRACEABILITY.md) — chuẩn tài liệu của giai đoạn yêu cầu, theo thứ tự dùng.
+2. [REQUIREMENT_ENGINEERING](sdlc/01-plan/REQUIREMENT_ENGINEERING.md) → [PROPOSAL](sdlc/01-plan/PROPOSAL.md) → [PROJECT_CHARTER](sdlc/01-plan/PROJECT_CHARTER.md) → [BRD](sdlc/01-plan/BRD.md) → [TRACEABILITY](sdlc/01-plan/TRACEABILITY.md) — chuẩn tài liệu của giai đoạn yêu cầu, theo thứ tự dùng; tiếp theo là [SYSTEM_DESIGN](sdlc/02-design/SYSTEM_DESIGN.md) → [STYLE_DESIGN](sdlc/02-design/STYLE_DESIGN.md) — chuẩn tài liệu của giai đoạn thiết kế.
 3. [BUSINESS-DISCOVERY-GUIDE](documents/BUSINESS-DISCOVERY-GUIDE.md) + [phiếu đề xuất](templates/BUSINESS-REQUIREMENT-FORM.md) — hiểu vấn đề trước khi bàn giải pháp.
 4. [REQUIREMENTS-ELICITATION](documents/REQUIREMENTS-ELICITATION.md) — phân loại, chọn phương pháp, feasibility.
 5. [DOCUMENTATION-STANDARD](documents/DOCUMENTATION-STANDARD.md) — chọn documentation level theo quy mô S / M / L.
@@ -157,3 +160,4 @@ fado-vibecode/
 | 2.7 | 2026-11-11 | Thuan | Thêm FDVC-S04 Traceability: khái niệm vết, ba đặc tính impact / derivation / coverage, hướng dò, kiểu vết, tình huống dò vết, ví dụ Open Account, mẫu RTM xuôi, ngược và impact analysis |
 | 3.0 | 2026-11-11 | Thuan | Quy trình mới 5 chặng: `handle-requirements` (thay `brd-analyst`) → PROPOSAL → `generate-docs` (mới) → PROJECT_CHARTER, BRD, TRACEABILITY → `design-docs` (thay `brd-to-docs`) → `init-project` 1.2.0 chỉ dựng nền → vibecode theo use case. Thêm FDVC-S02 Proposal; Charter 9 mục; đổi mã tài liệu sdlc theo thứ tự dùng (Charter S03, BRD S04, Traceability S05) |
 | 3.1 | 2026-11-11 | Thuan | `design-docs` 3.0.0: bộ thiết kế `SYSTEM_DESIGN.md` (gộp SPEC, DESIGN, DECISIONS) và `STYLE_DESIGN.md` (thay STYLE, sinh ở chặng Design); bỏ template FDVC-T03 SPEC, FDVC-T06 DECISIONS |
+| 3.2 | 2026-11-11 | Thuan | Thêm `sdlc/02-design/`: FDVC-S06 chuẩn System Design, FDVC-S07 chuẩn UI/UX & Style Design; template FDVC-T04, T07 ghi `standard` tương ứng |

@@ -8,7 +8,7 @@ created: 2026-11-11
 updated: 2026-11-11
 status: Released
 language: vi
-related: [FDVC-S01 Requirements Engineering, FDVC-S02 Proposal, FDVC-S03 Project Charter, FDVC-S05 Traceability, FDVC-D02 Requirements Elicitation, FDVC-D03 Business Discovery Guide, FDVC-T08 Business Requirement Form, FDVC-T04 System Design]
+related: [FDVC-S01 Requirements Engineering, FDVC-S02 Proposal, FDVC-S03 Project Charter, FDVC-S05 Traceability, FDVC-D02 Requirements Elicitation, FDVC-D03 Business Discovery Guide, FDVC-T08 Business Requirement Form, FDVC-S06 System Design]
 ---
 
 <!--

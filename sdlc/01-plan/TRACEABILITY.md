@@ -8,7 +8,7 @@ created: 2026-11-11
 updated: 2026-11-11
 status: Released
 language: vi
-related: [FDVC-S01 Requirements Engineering, FDVC-S02 Proposal, FDVC-S04 BRD, FDVC-D01 Delivery Workflow, FDVC-T04 System Design]
+related: [FDVC-S01 Requirements Engineering, FDVC-S02 Proposal, FDVC-S04 BRD, FDVC-D01 Delivery Workflow, FDVC-S06 System Design]
 ---
 
 # TRACEABILITY — TRUY VẾT YÊU CẦU

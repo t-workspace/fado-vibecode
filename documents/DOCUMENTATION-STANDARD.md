@@ -8,7 +8,7 @@ created: 2026-11-05
 updated: 2026-11-11
 status: Released
 language: vi
-related: [FDVC-T00 Project Docs Template, FDVC-D02]
+related: [FDVC-T00 Project Docs Template, FDVC-D02, FDVC-S06 System Design, FDVC-S07 Style Design]
 ---
 
 # PROJECT DOCUMENTATION STANDARD

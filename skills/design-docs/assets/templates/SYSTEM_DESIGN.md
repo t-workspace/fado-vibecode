@@ -13,6 +13,7 @@ created: "[YYYY-MM-DD]"
 updated: "[YYYY-MM-DD]"
 language: "[vi]"
 template: "FDVC-T04 v2.0 — Thuan, 2026-11-11"
+standard: FDVC-S06
 ---
 
 # SYSTEM DESIGN SPECIFICATION — [Tên project]
