@@ -118,10 +118,10 @@ Skill do bộ tài liệu này đóng gói nằm ở [dist/](dist/), mã nguồn
 
 | Skill | Version | File | Gọi bằng câu như |
 |---|---|---|---|
-| `handle-requirements` | 2.0.1 | `dist/handle-requirements.skill`, `.zip` | *"Dùng skill handle-requirements lập đề xuất cho dự án quản lý nghỉ phép."* hoặc dán yêu cầu có sẵn kèm *"phân tích giúp mình"* |
-| `generate-docs` | 1.0.1 | `dist/generate-docs.skill`, `.zip` | *"Proposal đã thẩm định, dùng skill generate-docs lập Charter và BRD trong fanaro-erp/docs/."* |
+| `handle-requirements` | 2.0.2 | `dist/handle-requirements.skill`, `.zip` | *"Dùng skill handle-requirements lập đề xuất cho dự án quản lý nghỉ phép."* hoặc dán yêu cầu có sẵn kèm *"phân tích giúp mình"* |
+| `generate-docs` | 1.0.2 | `dist/generate-docs.skill`, `.zip` | *"Proposal đã thẩm định, dùng skill generate-docs lập Charter và BRD trong fanaro-erp/docs/."* |
 | `design-docs` | 3.0.0 | `dist/design-docs.skill`, `.zip` | *"BRD duyệt rồi, dùng skill design-docs sinh tài liệu thiết kế trong fanaro-erp/docs/."* |
-| `init-project` | 1.3.0 | `dist/init-project.skill`, `.zip` | *"Dùng skill init-project dựng nền tảng dự án fanaro-erp theo docs/."* |
+| `init-project` | 1.3.1 | `dist/init-project.skill`, `.zip` | *"Dùng skill init-project dựng nền tảng dự án fanaro-erp theo docs/."* |
 | `pre-release-check` | 1.0.2 | `dist/pre-release-check.skill`, `.zip` | *"Dùng skill pre-release-check kiểm tra fanaro-erp trước khi phát hành."* |
 | `deploy-coolify` | 1.0.1 | `dist/deploy-coolify.skill`, `.zip` | *"Dùng skill deploy-coolify đưa fanaro-erp bản v1.0 lên Production, tên miền fanaro.fadoai.com."* |
 
