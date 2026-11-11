@@ -3,7 +3,7 @@ title: Skill Catalog
 doc_id: FDVC-K01
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 2.3
+version: 2.4
 created: 2026-11-05
 updated: 2026-11-11
 status: Released — cột "How to Get" chờ điền
@@ -28,7 +28,7 @@ language: vi
 | `handle-requirements` | 1. Requirements & Proposal | Ứng xử với yêu cầu (thay `brd-analyst`): phỏng vấn hoặc phân tích yêu cầu thô, kiểm tra pháp lý ngay từ đầu (chỉ ngưng khi vi phạm pháp luật), vấn đề trước tính năng sau, danh sách `REQ-xx` có phương án và đánh giá khả thi năm khía cạnh từ hai phía, % làm được bằng vibecode, thống nhất cách hợp tác; chế độ bổ sung yêu cầu có phân tích tác động. Sinh `docs/PROPOSAL.md` Draft để Supporter thẩm định | User (Supporter cài), Supporter | [dist/handle-requirements.skill](dist/handle-requirements.skill) — xem §4 |
 | `generate-docs` | 2. Agreement | PROPOSAL Verified → `docs/PROJECT_CHARTER.md` (9 mục), `docs/BRD.md` (7 phần: use case, FR, business rules, NFR, acceptance criteria Given – When – Then), `docs/TRACEABILITY.md` (ma trận sống); danh sách cần duyệt; chốt Approved / Baseline; cập nhật khi PROPOSAL có phiên bản mới | Supporter | [dist/generate-docs.skill](dist/generate-docs.skill) — xem §4 |
 | `pre-release-check` | 6. Release (Phase 5.1 Pre-deploy) | Review code và check bảo mật trước khi phát hành: script kiểm tra tĩnh 15 mục (`.env` trong git, secret, `NEXT_PUBLIC_`, Supabase SDK, tệp trong database, migration, phân quyền ở server…), chạy lint/typecheck/test/build/audit, rà theo checklist công ty (Fado SSO, RustFS, Coolify), gọi `security-review` / `code-review` có sẵn khi có thay đổi đang chờ; kết luận Phát hành được / có điều kiện / chưa, ghi `docs/releases/PRE-RELEASE-*.md`. Chỉ đọc và báo cáo, không tự sửa hay deploy | User, Supporter | [dist/pre-release-check.skill](dist/pre-release-check.skill) — xem §4 |
-| `design-docs` | 3. Design | Thay `brd-to-docs`: BRD Baseline + Charter → `SYSTEM_DESIGN.md` (một file: kiến trúc, thiết kế nghiệp vụ theo module, bảo mật và phân quyền, database, API, quy chuẩn, ma trận truy vết thiết kế, ADR; chỉ tách `DATABASE_DESIGN`, `API_DESIGN`, `SECURITY_DESIGN`, `decisions/` khi dự án rất lớn), `STYLE_DESIGN.md` (UI/UX theo loại hệ thống: ERP, CRM, fintech, game…), `BACKLOG.md` chia theo use case, `GUIDE.md`, `AGENT.md`; điền cột Design, Task của `TRACEABILITY.md`; danh sách điểm kỹ thuật cho Supporter rà; dừng hỏi lại nếu BRD còn Draft. Chạy **trước** `init-project` | Supporter | [dist/design-docs.skill](dist/design-docs.skill) — xem §4 |
+| `design-docs` | 3. Design | Thay `brd-to-docs`: BRD Baseline + Charter → `SYSTEM_DESIGN.md` (một file: kiến trúc, thiết kế nghiệp vụ theo module, bảo mật và phân quyền, database (bắt buộc BCNF, ràng buộc toàn vẹn, transaction ACID), API, quy chuẩn, ma trận truy vết thiết kế, ADR; chỉ tách `DATABASE_DESIGN`, `API_DESIGN`, `SECURITY_DESIGN`, `decisions/` khi dự án rất lớn), `STYLE_DESIGN.md` (UI/UX theo loại hệ thống: ERP, CRM, fintech, game…), `BACKLOG.md` chia theo use case, `GUIDE.md`, `AGENT.md`; điền cột Design, Task của `TRACEABILITY.md`; danh sách điểm kỹ thuật cho Supporter rà; dừng hỏi lại nếu BRD còn Draft. Chạy **trước** `init-project` | Supporter | [dist/design-docs.skill](dist/design-docs.skill) — xem §4 |
 
 ```
 ① Requirements → ② Agreement → ③ Design → ④ Implementation → ⑤ Release
@@ -120,9 +120,9 @@ Skill do bộ tài liệu này đóng gói nằm ở [dist/](dist/), mã nguồn
 |---|---|---|---|
 | `handle-requirements` | 2.0.2 | `dist/handle-requirements.skill`, `.zip` | *"Dùng skill handle-requirements lập đề xuất cho dự án quản lý nghỉ phép."* hoặc dán yêu cầu có sẵn kèm *"phân tích giúp mình"* |
 | `generate-docs` | 1.0.2 | `dist/generate-docs.skill`, `.zip` | *"Proposal đã thẩm định, dùng skill generate-docs lập Charter và BRD trong fanaro-erp/docs/."* |
-| `design-docs` | 3.0.0 | `dist/design-docs.skill`, `.zip` | *"BRD duyệt rồi, dùng skill design-docs sinh tài liệu thiết kế trong fanaro-erp/docs/."* |
-| `init-project` | 1.3.1 | `dist/init-project.skill`, `.zip` | *"Dùng skill init-project dựng nền tảng dự án fanaro-erp theo docs/."* |
-| `pre-release-check` | 1.0.2 | `dist/pre-release-check.skill`, `.zip` | *"Dùng skill pre-release-check kiểm tra fanaro-erp trước khi phát hành."* |
+| `design-docs` | 3.1.0 | `dist/design-docs.skill`, `.zip` | *"BRD duyệt rồi, dùng skill design-docs sinh tài liệu thiết kế trong fanaro-erp/docs/."* |
+| `init-project` | 1.4.0 | `dist/init-project.skill`, `.zip` | *"Dùng skill init-project dựng nền tảng dự án fanaro-erp theo docs/."* |
+| `pre-release-check` | 1.1.0 | `dist/pre-release-check.skill`, `.zip` | *"Dùng skill pre-release-check kiểm tra fanaro-erp trước khi phát hành."* |
 | `deploy-coolify` | 1.0.1 | `dist/deploy-coolify.skill`, `.zip` | *"Dùng skill deploy-coolify đưa fanaro-erp bản v1.0 lên Production, tên miền fanaro.fadoai.com."* |
 
 Skill cũng tự kích hoạt khi user mô tả đúng nhu cầu. **`init-project` cần điền trước khi phân phối nội bộ:** secret của Fado SSO test client trong `references/fado-sso.md` §2 (để trống trong repo vì repo tài liệu có thể được chia sẻ ra ngoài).
@@ -145,3 +145,4 @@ Skill cũng tự kích hoạt khi user mô tả đúng nhu cầu. **`init-projec
 | 2.1 | 2026-11-11 | Thuan | `handle-requirements` 2.0.0 (thay `brd-analyst`, sinh PROPOSAL), `generate-docs` 1.0.0 (mới: Charter, BRD, TRACEABILITY), `design-docs` 2.0.0 (thay `brd-to-docs`, BACKLOG theo use case), `init-project` 1.2.0 (chỉ dựng nền); sơ đồ workflow 5 chặng; đóng gói lại `dist/`, bỏ gói `brd-analyst`, `brd-to-docs` |
 | 2.2 | 2026-11-11 | Thuan | Thêm §1.1 Skill Interaction: sơ đồ Mermaid các skill nối nhau qua file trong `docs/`, bảng đầu vào, đầu ra, gate, câu gọi mẫu; vòng bổ sung yêu cầu |
 | 2.3 | 2026-11-11 | Thuan | `design-docs` 3.0.0: bộ thiết kế mới `SYSTEM_DESIGN.md` (gộp SPEC, DESIGN, DECISIONS; 10 phần, tách DATABASE / API / SECURITY / ADR chỉ khi rất lớn) và `STYLE_DESIGN.md` (lõi + phần mở rộng theo loại hệ thống, thêm preset fintech, game); bỏ SPEC, DESIGN, DECISIONS, STYLE. `init-project` 1.3.0 áp dụng `STYLE_DESIGN.md`; `handle-requirements` 2.0.1, `generate-docs` 1.0.1, `pre-release-check` 1.0.2, `deploy-coolify` 1.0.1 trỏ sang tài liệu mới; đóng gói lại `dist/` |
+| 2.4 | 2026-11-11 | Thuan | Bắt buộc chuẩn hóa và toàn vẹn dữ liệu: `design-docs` 3.1.0 thêm `references/database-design.md` (quy trình khoá ứng viên, phụ thuộc hàm, 1NF→BCNF; bốn loại ràng buộc toàn vẹn; khi nào cần transaction ACID và cách chống tranh chấp), SYSTEM_DESIGN §4.6 Normalization (BCNF), §4.7 Data Integrity, §4.8 Transactions & Concurrency, §4.9 Migration, gate tự rà và eval grader mới; AGENT v1.4 thêm quy tắc database. `init-project` 1.4.0: `supabase-prisma.md` §9 (ràng buộc CHECK/EXCLUDE qua SQL migration, `lib/transaction.ts` có thử lại, mẫu cập nhật có điều kiện, khoá dòng, `version`). `pre-release-check` 1.1.0: mục D8–D10 (BCNF, ràng buộc, transaction và tranh chấp); đóng gói lại `dist/` |

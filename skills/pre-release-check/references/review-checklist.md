@@ -51,6 +51,9 @@ Chuẩn đối chiếu: FDVC-D05 (Auth & Data), FDVC-D06 §7 (go-live), skill `i
 | D5 | Migration đầy đủ, đã commit; file SQL mới không có `DROP` / đổi kiểu cột làm mất dữ liệu mà chưa có kế hoạch expand/contract | S06 + đọc migration trong phạm vi | Cao | S06 |
 | D6 | Seed chỉ có dữ liệu thử, không chạy ở Production | S15 + đọc `docker/entrypoint.sh` không gọi seed | Thấp (Cao nếu seed chạy ở Production) | S15 |
 | D7 | Thao tác nhạy cảm (duyệt, xoá, đổi quyền, sửa số tiền) có ghi `AuditLog` | Đọc action tương ứng | Trung bình | — |
+| D8 | Schema giữ chuẩn hóa **BCNF** (3NF trở lên) theo `SYSTEM_DESIGN.md` §4.6: không cột danh sách / cột lặp / JSON chứa dữ liệu cần lọc; không cột chép từ bảng khác trừ `snapshot` đã ghi; giá trị suy ra được lưu lại (tổng, số dư, tồn) có ADR và được cập nhật cùng transaction với dữ liệu nguồn | Đọc `prisma/schema.prisma`, đối chiếu §4.6, §8.3 | Trung bình (Cao nếu số dư, tồn, tiền có thể lệch nguồn) | — |
+| D9 | Toàn vẹn dữ liệu do database giữ theo §4.7: mọi quan hệ có `@relation` (FK) với `onDelete` đúng (không `Cascade` trên bảng có lịch sử); khoá nghiệp vụ có `@unique` / `@@unique`; `CHECK`, `EXCLUDE`, unique một phần có trong file SQL migration | Đọc schema và `prisma/migrations/*/migration.sql`; tìm cột `*Id` không có `@relation` | Trung bình (Cao nếu thiếu FK / unique làm dữ liệu trùng, mồ côi) | — |
+| D10 | Thao tác ghi nhiều bảng hoặc kiểm-rồi-ghi chạy trong `db.$transaction` với cách chống tranh chấp ở §4.8 (cập nhật có điều kiện, `FOR UPDATE`, `version`, `Serializable` + thử lại); không có mẫu `findUnique` → kiểm → `update` ngoài transaction cho số dư, tồn, trạng thái; không gọi email / HTTP / upload trong transaction | Đọc server action của các dòng §4.8 và mọi chỗ cập nhật số lượng, tiền, trạng thái; thử nghĩ: hai người bấm "Duyệt" cùng lúc thì sao | Cao | — |
 
 ## E. Integrations (nếu có)
 
@@ -80,6 +83,7 @@ Sinh danh sách bước thử cụ thể cho người dùng, theo AC ở BRD Ph�
 - Mỗi trang và nút chính: làm gì, kết quả đúng trông thế nào.
 - Mỗi vai trò: đăng nhập bằng tài khoản thử của vai trò đó, thử xem / sửa dữ liệu của người khác (phải bị chặn).
 - Dữ liệu khó: ô trống, chuỗi rất dài, tiếng Việt có dấu, số rất lớn, bấm "Lưu" hai lần liền.
+- Hai người cùng lúc: hai tài khoản mở cùng một phiếu / đơn, cùng bấm duyệt hoặc cùng trừ một số dư, tồn kho — chỉ một thao tác thành công, số liệu không lệch.
 - Điện thoại: mở trên điện thoại, kiểm tra bố cục.
 - Có tệp: tải lên sai loại, quá dung lượng, tên tệp có dấu.
 

@@ -6,7 +6,7 @@ owner: "[Product Owner]"
 created: "[YYYY-MM-DD]"
 updated: "[YYYY-MM-DD]"
 language: "[vi]"
-template: "FDVC-T01 v1.3 — Thuan, 2026-11-11"
+template: "FDVC-T01 v1.4 — Thuan, 2026-11-11"
 ---
 
 # AGENT RULES
@@ -99,6 +99,9 @@ Câu không rõ ý thì hỏi lại một câu kèm 2–3 lựa chọn, không �
 - Secret chỉ nằm trong environment variables; `.env.example` chỉ chứa tên biến, không chứa giá trị.
 - File upload lưu ở S3-compatible object storage (RustFS); database chỉ giữ metadata và object key.
 - Mọi thay đổi schema đi qua migration.
+- Bảng mới hoặc cột mới phải giữ database ở **BCNF** (3NF trở lên) theo `SYSTEM_DESIGN.md` §4.6: không cột danh sách, không cột chép từ bảng khác (trừ `snapshot` đã ghi), không lưu giá trị suy ra (tổng, số dư, tồn) khi chưa có ADR. Thêm dòng §4.6 cho bảng mới.
+- Toàn vẹn dữ liệu do database giữ (§4.7): mọi quan hệ có foreign key, mọi khoá nghiệp vụ có `UNIQUE`, quy tắc diễn đạt được bằng `CHECK` / `EXCLUDE` thì viết vào migration; validation ở code không thay thế ràng buộc database.
+- Thao tác ghi nhiều bảng hoặc kiểm-rồi-ghi (số dư, tồn kho, tiền, chuyển trạng thái) chạy trong một transaction với cách chống tranh chấp ghi ở §4.8 (cập nhật có điều kiện, `FOR UPDATE`, `version`, hoặc `Serializable` + thử lại); không gọi email, HTTP, upload trong transaction. Thao tác mới loại này thêm dòng §4.8.
 - Mỗi màn hình có loading state, empty state, error state; error message viết bằng ngôn ngữ của end user.
 - Hiển thị đúng tiếng Việt có dấu (UTF-8); UI đa ngôn ngữ thì dùng i18n, không hard-code string hiển thị.
 - Idempotency cho thao tác ghi: chống ghi trùng khi người dùng bấm submit nhiều lần.

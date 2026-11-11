@@ -106,7 +106,7 @@ enum UserStatus {
 }
 ```
 
-Đổi tên và số role theo `docs/SYSTEM_DESIGN.md` §3.2 (giữ tên tiếng Anh viết hoa trong code, nhãn tiếng Việt ở giao diện). Khi vibecode từng use case, thêm model theo bảng trong `SYSTEM_DESIGN.md` §4.3: tên model số ít PascalCase, mọi bảng có `createdAt`, `updatedAt`; bảng có dữ liệu nghiệp vụ quan trọng thêm `createdById`.
+Đổi tên và số role theo `docs/SYSTEM_DESIGN.md` §3.2 (giữ tên tiếng Anh viết hoa trong code, nhãn tiếng Việt ở giao diện). Khi vibecode từng use case, thêm model theo bảng trong `SYSTEM_DESIGN.md` §4.3: tên model số ít PascalCase, mọi bảng có `createdAt`, `updatedAt`; bảng có dữ liệu nghiệp vụ quan trọng thêm `createdById`. Model mới phải giữ chuẩn hóa BCNF, ràng buộc toàn vẹn và transaction theo §9 dưới đây.
 
 Thêm vào `.gitignore`: `/lib/generated/prisma`.
 
@@ -168,3 +168,117 @@ User muốn giữ dữ liệu đã nhập lúc thử: hỏi rõ, rồi sau khi m
 1. Sao lưu database Production trước (`pg_dump`).
 2. Migration nguy hiểm (đổi tên, xoá cột, đổi kiểu) làm theo **expand/contract**: thêm cột mới → chuyển code sang cột mới → deploy → ổn định → xoá cột cũ ở migration sau.
 3. Deploy: entrypoint áp migration trước, code mới chạy sau. Migration lỗi → container dừng (`set -e`), bản cũ vẫn phục vụ; sửa migration rồi deploy lại.
+
+## 9. Chuẩn hóa, toàn vẹn dữ liệu, transaction (khi thêm bảng nghiệp vụ)
+
+Chuẩn bắt buộc ở `docs/SYSTEM_DESIGN.md` §4.6–4.8 (FDVC-S06 §IV.4a–4c); quy tắc cho AI agent đã có ở `AGENT.md` §8. `init-project` chỉ tạo model `User`, `lib/errors.ts` và `lib/transaction.ts` (§9.3); các mục còn lại áp dụng khi vibecode từng use case.
+
+### 9.1 Chuẩn hóa (BCNF)
+
+- Mỗi bảng một thực thể; khoá nghiệp vụ khai báo `@unique` / `@@unique` ngoài `id`.
+- Không cột danh sách (`String` chứa `"a,b,c"`), không `String[]` / `Json` cho dữ liệu cần lọc hoặc ràng buộc → bảng con.
+- Không chép cột từ bảng khác (`productName` trên dòng phiếu) trừ khi §4.3 ghi là `snapshot`.
+- Giá trị suy ra (tổng, số dư, tồn) chỉ lưu khi §8.3 có ADR; cập nhật trong cùng transaction với dữ liệu nguồn.
+
+### 9.2 Ràng buộc toàn vẹn
+
+```prisma
+model StockIssueLine {
+  id        String     @id @default(uuid()) @db.Uuid
+  issueId   String     @db.Uuid
+  issue     StockIssue @relation(fields: [issueId], references: [id], onDelete: Cascade)  // thành phần của phiếu
+  productId String     @db.Uuid
+  product   Product    @relation(fields: [productId], references: [id], onDelete: Restrict)
+  quantity  Int        /// CHECK (quantity > 0) — trong migration SQL
+  @@unique([issueId, productId])
+  @@map("stock_issue_lines")
+}
+```
+
+Prisma không khai báo được `CHECK`, `EXCLUDE`, unique một phần, generated column: tạo migration rỗng rồi thêm SQL bằng tay.
+
+```bash
+pnpm db:migrate:dev --create-only --name add-stock-constraints
+```
+
+```sql
+ALTER TABLE stock_issue_lines ADD CONSTRAINT stock_issue_lines_quantity_chk CHECK (quantity > 0);
+CREATE UNIQUE INDEX products_code_active_key ON products (code) WHERE deleted_at IS NULL;
+-- Không trùng khoảng ngày (cần extension btree_gist)
+CREATE EXTENSION IF NOT EXISTS btree_gist;
+ALTER TABLE leave_requests ADD CONSTRAINT leave_requests_no_overlap
+  EXCLUDE USING gist (user_id WITH =, daterange(from_date, to_date, '[]') WITH &&)
+  WHERE (status <> 'REJECTED');
+```
+
+Rồi chạy `pnpm db:migrate:dev` để áp. Ghi chú ràng buộc bằng comment `///` trên field để người đọc schema biết. Bắt lỗi ràng buộc trong action: Prisma `P2002` (unique) → `CONFLICT`; lỗi check / exclusion (`23514`, `23P01`) → mã lỗi nghiệp vụ ở §5.6.
+
+### 9.3 Transaction và chống tranh chấp
+
+`lib/errors.ts` và `lib/transaction.ts` (init-project tạo sẵn):
+
+```ts
+// lib/errors.ts — lỗi nghiệp vụ mang mã ở SYSTEM_DESIGN §5.6; ném trong transaction là rollback
+export class AppError extends Error {
+  constructor(public readonly code: string, message?: string) {
+    super(message ?? code)
+    this.name = "AppError"
+  }
+}
+```
+
+```ts
+// lib/transaction.ts
+import "server-only"
+import { Prisma } from "@/lib/generated/prisma/client"
+import { db } from "@/lib/db"
+
+type Tx = Prisma.TransactionClient
+
+/** Chạy fn trong một transaction; Serializable thì tự thử lại khi xung đột tuần tự hoá (P2034). */
+export async function withTransaction<T>(
+  fn: (tx: Tx) => Promise<T>,
+  opts: { isolationLevel?: Prisma.TransactionIsolationLevel; retries?: number } = {},
+): Promise<T> {
+  const { isolationLevel = Prisma.TransactionIsolationLevel.ReadCommitted, retries = 3 } = opts
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await db.$transaction(fn, { isolationLevel, maxWait: 5_000, timeout: 10_000 })
+    } catch (e) {
+      const retryable = e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2034"
+      if (!retryable || attempt >= retries) throw e
+    }
+  }
+}
+```
+
+Mẫu theo §4.8 của SYSTEM_DESIGN:
+
+```ts
+// Chuyển trạng thái có guard: cập nhật có điều kiện, 0 dòng → INVALID_STATE
+await withTransaction(async (tx) => {
+  const { count } = await tx.stockIssue.updateMany({
+    where: { id, status: "PENDING" },
+    data: { status: "APPROVED", approvedById: user.id },
+  })
+  if (count === 0) throw new AppError("INVALID_STATE")
+
+  // Trừ tồn: khoá dòng theo thứ tự cố định rồi kiểm lại BR, hoặc cập nhật có điều kiện
+  const lines = await tx.stockIssueLine.findMany({ where: { issueId: id }, orderBy: { productId: "asc" } })
+  for (const line of lines) {
+    const { count: ok } = await tx.stockBalance.updateMany({
+      where: { productId: line.productId, quantity: { gte: line.quantity } },
+      data: { quantity: { decrement: line.quantity } },
+    })
+    if (ok === 0) throw new AppError("STOCK_INSUFFICIENT")  // rollback toàn bộ
+  }
+  await tx.auditLog.create({ data: { action: "STOCK_ISSUE_APPROVED", entityId: id, actorId: user.id } })
+})
+// Gửi thông báo SAU khi commit, không gọi bên ngoài trong transaction
+```
+
+- Cần đọc rồi mới quyết định trên nhiều dòng: khoá bằng `` await tx.$queryRaw`SELECT id FROM stock_balances WHERE product_id = ANY(${ids}::uuid[]) ORDER BY product_id FOR UPDATE` `` (tagged template, không `$queryRawUnsafe`).
+- Invariant trên tập dòng không khoá được (tổng hạn mức): `withTransaction(fn, { isolationLevel: Prisma.TransactionIsolationLevel.Serializable })`.
+- Sửa form lâu: thêm cột `version Int @default(0)`, cập nhật bằng `updateMany({ where: { id, version }, data: { ..., version: { increment: 1 } } })`, 0 dòng → `CONFLICT` "Dữ liệu đã được người khác cập nhật".
+- Idempotency: cột `idempotencyKey String? @unique`; trùng (`P2002`) thì trả kết quả của bản ghi cũ.
+- Test: mỗi dòng §4.8 có một integration test chạy hai lời gọi song song (`Promise.all`) và kiểm chỉ một thành công, số liệu không lệch.

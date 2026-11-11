@@ -76,7 +76,7 @@ fanaro-erp/
 │   ├── ui/                      shadcn/ui (sinh bằng CLI, ít sửa tay)
 │   └── data-table/  app-sidebar.tsx  status-badge.tsx …
 ├── lib/                         hạ tầng dùng chung: db, env, auth, oidc, session, rbac, scope,
-│                                audit, storage, notify, numbering, errors
+│                                audit, storage, notify, numbering, errors, transaction
 ├── hooks/                       React hook dùng chung
 ├── prisma/                      schema.prisma, migrations/, seed.ts
 ├── proxy.ts                     chặn trang khi chưa đăng nhập (Next.js 16 thay middleware.ts)

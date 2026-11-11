@@ -3,7 +3,7 @@ title: System Design — Đặc tả thiết kế hệ thống (chuẩn)
 doc_id: FDVC-S06
 audience: Technical Supporter, Tech Lead, developer, QA, AI agent
 author: Thuan
-version: 1.0
+version: 1.1
 created: 2026-11-11
 updated: 2026-11-11
 status: Released
@@ -48,6 +48,7 @@ BRD v1.0 Baseline (FDVC-S04) + PROJECT_CHARTER + TRACEABILITY
 6. **Quyết định khó đảo ngược thành ADR.** Data model, authentication, cost, security, dependency lớn: ghi ADR, giữ Proposed tới khi được duyệt.
 7. **Không secret.** Chỉ ghi tên biến môi trường, không ghi giá trị.
 8. **Thuật ngữ chuẩn.** Heading tiếng Anh theo thuật ngữ ngành (Appendix A); nội dung viết theo ngôn ngữ của BRD; tên tác nhân, trạng thái, thuật ngữ nghiệp vụ dùng đúng chữ BRD.
+9. **Dữ liệu chuẩn hóa, toàn vẹn, nhất quán.** Mọi bảng nghiệp vụ đạt BCNF; ràng buộc database giữ toàn vẹn thay vì chỉ tin code; thao tác cần ACID chạy trong transaction có chống tranh chấp. Dữ liệu sai lệch là lỗi khó sửa nhất sau khi phát hành.
 
 ## III. Structure — Cấu trúc 10 phần
 
@@ -56,7 +57,7 @@ BRD v1.0 Baseline (FDVC-S04) + PROJECT_CHARTER + TRACEABILITY
 | 1. System Architecture | Hệ thống gồm những khối nào, chạy trên công nghệ và hạ tầng nào, mã nguồn tổ chức ra sao | BRD 1.2, 1.5, 2.1.2, 4.2; chuẩn công ty |
 | 2. Domain & Functional Design | Mỗi module làm gì, mỗi chức năng được xử lý thế nào, trạng thái và quy tắc được giữ ở đâu | BRD Phần 2, Phần 3 |
 | 3. Security & Authorization Design | Ai đăng nhập thế nào, được làm gì, thấy dữ liệu nào, bảo vệ dữ liệu ra sao | BRD 2.1.1, 2.3.5, 4.2, NFR Security |
-| 4. Database Design | Dữ liệu lưu ở bảng nào, quan hệ, ràng buộc, index, migration | BRD 2.3.3, 2.3.6, 4.3; §2.5–2.6 |
+| 4. Database Design | Dữ liệu lưu ở bảng nào, quan hệ, dạng chuẩn (BCNF), ràng buộc toàn vẹn, transaction, index, migration | BRD 2.3.3, 2.3.6, 4.3; §2.5–2.6 |
 | 5. API Design | Thao tác nào gọi endpoint / action nào, kiểm tra gì, lỗi trả về ra sao | §2.3, §3.3 |
 | 6. Engineering Standards | Quy chuẩn riêng của dự án so với chuẩn công ty | Chuẩn công ty, `AGENT.md` §8, FDVC-T09 |
 | 7. Design Traceability | Mỗi yêu cầu nối với thành phần thiết kế nào | §2–§5, `STYLE_DESIGN.md` §2 |
@@ -104,9 +105,52 @@ BRD v1.0 Baseline (FDVC-S04) + PROJECT_CHARTER + TRACEABILITY
 - **4.3 Database Schema:** mỗi bảng một bảng con: column, type, null, key / constraint, description — đây đồng thời là data dictionary mức cột.
 - **4.4 Data Dictionary:** chỉ ghi ý nghĩa nghiệp vụ của giá trị mã hoá (enum, mã danh mục, đơn vị, định dạng), không lặp mô tả cột.
 - **4.5 Indexing Strategy:** index cho truy vấn danh sách chính và để đạt NFR Performance; mỗi index ghi nó phục vụ truy vấn nào.
-- **4.6 Data Integrity & Migration:** FK, unique, xoá mềm, lịch sử (BRD 2.3.6); quy tắc migration; seed; dữ liệu cũ, sao lưu, lưu trữ (BRD 4.3).
+- **4.6 Normalization:** **bắt buộc mọi bảng nghiệp vụ đạt BCNF** (Boyce–Codd Normal Form), do đó đạt 1NF, 2NF, 3NF. Mỗi bảng một dòng: khoá ứng viên nghiệp vụ (ngoài `id`), phụ thuộc hàm chính, dạng chuẩn đạt được, ngoại lệ. Cách kiểm ở §IV.4a.
+- **4.7 Data Integrity:** toàn vẹn thực thể, tham chiếu, miền giá trị và nghiệp vụ được **database giữ** bằng ràng buộc (PK, FK, NOT NULL, UNIQUE, CHECK, EXCLUDE); chính sách xoá; xoá mềm, lịch sử (BRD 2.3.6). Cách làm ở §IV.4b.
+- **4.8 Transactions & Concurrency:** mỗi thao tác ghi nhiều bảng hoặc kiểm-rồi-ghi một dòng: bảng ghi, mức cô lập và cách chống tranh chấp, mã lỗi khi xung đột. Bảo đảm ACID theo §IV.4c.
+- **4.9 Migration & Data Lifecycle:** quy tắc migration (ràng buộc Prisma không khai báo được viết SQL trong migration); seed; dữ liệu cũ, sao lưu, lưu trữ (BRD 4.3).
 
 *Lưu ý:* đây là thiết kế đích. `init-project` chỉ tạo bảng người dùng; mỗi bảng nghiệp vụ được tạo cùng use case dùng nó, kèm migration riêng.
+
+#### 4a. Chuẩn hóa — bắt buộc 3NF và BCNF
+
+Quy trình: liệt kê thuộc tính (BRD 2.3.3) → xác định khoá ứng viên nghiệp vụ và khai báo `UNIQUE` → viết phụ thuộc hàm (FD) từ business rule ("mỗi X chỉ có một Y" là `X → Y`) → kiểm lần lượt các dạng chuẩn → tách bảng → kiểm tách không mất thông tin (lossless join) và giữ phụ thuộc.
+
+| Dạng chuẩn | Điều kiện | Vi phạm hay gặp |
+|---|---|---|
+| 1NF | Giá trị nguyên tố, không nhóm lặp | Cột danh sách `"A01,A02"`; cột `phone1, phone2`; JSON chứa dữ liệu cần lọc hoặc ràng buộc |
+| 2NF | 1NF + không phụ thuộc một phần vào khoá ghép | `order_items(order_id, product_id, product_name)` |
+| 3NF | 2NF + không phụ thuộc bắc cầu qua thuộc tính không khoá | `employees(department_id, department_name)` |
+| BCNF | Mọi FD không tầm thường `X → Y` có `X` là siêu khoá | Bảng có nhiều khoá ứng viên chồng lấn, ví dụ `(student, subject, teacher)` với `teacher → subject` |
+
+- Khoá chính thay thế `id` không làm bảng tự đạt chuẩn; phân tích trên thuộc tính nghiệp vụ.
+- Tách tới BCNF làm mất một FD thì FD đó trở thành invariant ở §2.7 với nơi kiểm soát cụ thể (transaction hoặc trigger).
+- **Không phải vi phạm:** giá trị lưu đúng như lúc giao dịch (giá bán trên dòng đơn, địa chỉ trên hoá đơn) — ghi `snapshot` ở §4.3.
+- **Phi chuẩn hóa có chủ đích** (lưu tổng, số dư, tồn kho, bộ đếm, cột chép để đọc nhanh): mặc định tính khi đọc (truy vấn, view, generated column); chỉ lưu khi có lý do đo được hoặc cần khoá theo giá trị đó, và **bắt buộc ADR ở §8.3** ghi nguồn sự thật, cập nhật trong cùng transaction, cách đối soát.
+
+#### 4b. Toàn vẹn dữ liệu — database là hàng rào cuối
+
+Quy tắc nào database diễn đạt được thì khai báo thành ràng buộc database; validation ở client và server là cho trải nghiệm, không thay thế ràng buộc.
+
+| Loại | Thiết kế |
+|---|---|
+| Entity integrity | PK mọi bảng; `UNIQUE` cho mọi khoá nghiệp vụ; xoá mềm dùng unique một phần `WHERE deleted_at IS NULL` |
+| Referential integrity | Mọi quan hệ có FK; mặc định `ON DELETE RESTRICT`; `CASCADE` chỉ cho quan hệ thành phần, không trên bảng có lịch sử; tránh khoá ngoại đa hình (trừ `audit_logs`) |
+| Domain integrity | Kiểu đúng (tiền `numeric` hoặc số nguyên, không `float`; `date` / `timestamptz`; enum trạng thái); `NOT NULL`; `CHECK` cho khoảng giá trị (số lượng > 0, từ ngày ≤ đến ngày) |
+| Business integrity | BR ở §2.7 ghi ràng buộc giữ nó: `UNIQUE` nhiều cột, `CHECK`, `EXCLUDE` (không trùng khoảng thời gian), trigger; quy tắc nhiều dòng không diễn đạt được thì kiểm trong transaction (§4c) |
+
+#### 4c. Transaction và ACID — khi cần thiết
+
+**Bắt buộc transaction** khi thao tác ghi nhiều dòng hoặc nhiều bảng phải cùng thành công, khi **kiểm rồi ghi** (kiểm số dư rồi trừ, kiểm trùng rồi tạo, kiểm trạng thái rồi chuyển), và khi động tới tiền, số dư, tồn kho, hạn mức, số chứng từ liên tục. Không cần cho thao tác ghi một dòng mà ràng buộc 4b đã giữ đủ quy tắc, hay truy vấn chỉ đọc.
+
+| Tính chất | Thiết kế phải bảo đảm |
+|---|---|
+| Atomicity | Mọi bước ghi trong một transaction; lỗi thì rollback toàn bộ; không gọi bên ngoài (email, HTTP, upload) trong transaction — làm sau commit hoặc qua bảng outbox |
+| Consistency | Ràng buộc 4b và invariant §2.7 được kiểm bên trong transaction |
+| Isolation | Mỗi thao tác kiểm-rồi-ghi chọn một cách chống tranh chấp: cập nhật có điều kiện (`WHERE status = 'PENDING'`), khoá dòng `SELECT … FOR UPDATE` theo thứ tự cố định, khoá lạc quan (cột `version`), hoặc `SERIALIZABLE` kèm thử lại khi lỗi tuần tự hoá. Mặc định `READ COMMITTED` của PostgreSQL không tự chống *lost update*, *write skew* |
+| Durability | Chỉ báo thành công sau commit; giữ cấu hình ghi bền mặc định; sao lưu theo §4.9 |
+
+Idempotency (§5.2) được giữ bằng cột `idempotency_key` có `UNIQUE`. Transaction ngắn, có timeout, không chờ người dùng.
 
 ### 5. API Design
 
@@ -172,7 +216,7 @@ Mục không áp dụng ghi `Không áp dụng — [lý do]`. Cả một phần 
 | 3 Security | `SECURITY_DESIGN.md` | Yêu cầu tuân thủ riêng (thanh toán, dữ liệu y tế, đánh giá bảo mật bên ngoài) hoặc trên 8 role |
 | 8 Decisions | `decisions/ADR-xxx.md` | Trên 15 ADR, hoặc nhiều nhóm cùng ra quyết định |
 
-File tách giữ **nguyên số mục** (DATABASE_DESIGN vẫn là 4.1…4.6) để mọi tham chiếu `§4.3` vẫn đúng; frontmatter thêm `parent: SYSTEM_DESIGN.md`; phần gốc giữ heading, tóm tắt 3–5 dòng và đường dẫn; ghi `doc_mode: split: [phần]` ở frontmatter, §10 và `GUIDE.md` §4.
+File tách giữ **nguyên số mục** (DATABASE_DESIGN vẫn là 4.1…4.9) để mọi tham chiếu `§4.3` vẫn đúng; frontmatter thêm `parent: SYSTEM_DESIGN.md`; phần gốc giữ heading, tóm tắt 3–5 dòng và đường dẫn; ghi `doc_mode: split: [phần]` ở frontmatter, §10 và `GUIDE.md` §4.
 
 ## VII. Review & Approval — Rà soát và phê duyệt
 
@@ -182,6 +226,7 @@ File tách giữ **nguyên số mục** (DATABASE_DESIGN vẫn là 4.1…4.6) đ
 
 - [ ] Mỗi FR Phase 1 có thẻ §2.3 và dòng §7.1 đủ API, bảng, quyền, màn hình; mỗi AC Phase 1 nằm ở đúng FR.
 - [ ] Mỗi BR có nơi kiểm soát phía server ở §2.7; BR về trạng thái có ở §2.5.
+- [ ] Mọi bảng nghiệp vụ đạt BCNF (§4.6); bảng không đạt và giá trị suy ra được lưu lại có ADR §8.3. Mọi quan hệ có FK, mọi khoá nghiệp vụ có `UNIQUE`, BR diễn đạt được bằng ràng buộc có ở §4.7. Mọi thao tác ghi nhiều bảng hoặc kiểm-rồi-ghi có transaction và cách chống tranh chấp ở §4.8.
 - [ ] Mỗi tác nhân BRD có role, có cột trong ma trận §3.3, đúng phạm vi dữ liệu §3.4; không quyền nào rộng hơn BRD 2.3.5.
 - [ ] Mỗi NFR và mỗi mục BRD có nội dung có dòng ở §7.2.
 - [ ] Ngoài phạm vi và Phase sau của BRD 1.5 có ở §1.1.
@@ -248,6 +293,15 @@ Người yêu cầu không cần đọc SYSTEM_DESIGN; họ duyệt `STYLE_DESIG
 | Least privilege | Mỗi vai trò chỉ có đúng quyền cần dùng |
 | Idempotency | Gọi lặp cùng một thao tác chỉ tạo một kết quả |
 | ERD | Sơ đồ thực thể – quan hệ của cơ sở dữ liệu |
+| Functional dependency (FD) | Phụ thuộc hàm `X → Y`: biết giá trị `X` thì xác định duy nhất `Y` |
+| Candidate key, Superkey | Khoá ứng viên: tập thuộc tính tối thiểu xác định duy nhất một dòng; siêu khoá: tập thuộc tính chứa một khoá ứng viên |
+| 3NF, BCNF | Dạng chuẩn 3: không phụ thuộc bắc cầu vào khoá; dạng chuẩn Boyce–Codd: vế trái mọi FD không tầm thường là siêu khoá |
+| Denormalization | Phi chuẩn hóa có chủ đích: lưu dữ liệu dư thừa hoặc suy ra được, phải có ADR và cơ chế giữ nhất quán |
+| Snapshot | Giá trị lưu đúng như tại thời điểm giao dịch, không phải dữ liệu dư thừa |
+| ACID | Atomicity, Consistency, Isolation, Durability — bốn tính chất của transaction |
+| Isolation level | Mức cô lập transaction: `READ COMMITTED` (mặc định PostgreSQL), `REPEATABLE READ`, `SERIALIZABLE` |
+| Lost update, Write skew | Lỗi tranh chấp: hai transaction ghi đè nhau; hai transaction cùng kiểm điều kiện rồi cùng ghi làm vi phạm invariant |
+| Optimistic / pessimistic locking | Khoá lạc quan (cột `version`, phát hiện xung đột khi ghi) / khoá bi quan (`SELECT … FOR UPDATE`) |
 | ADR (Architecture Decision Record) | Bản ghi một quyết định thiết kế kèm bối cảnh, lý do, phương án bị loại |
 
 ## Appendix B. References
@@ -256,10 +310,14 @@ Người yêu cầu không cần đọc SYSTEM_DESIGN; họ duyệt `STYLE_DESIG
 - C4 model (Simon Brown) cho sơ đồ ngữ cảnh và thành phần; arc42 cho cấu trúc tài liệu kiến trúc.
 - Michael Nygard, *Documenting Architecture Decisions* (2011) — định dạng ADR.
 - OWASP Application Security Verification Standard (ASVS) — tham chiếu cho §3.
+- E. F. Codd, *Further Normalization of the Data Base Relational Model* (1971); Codd, *Recent Investigations in Relational Data Base Systems* (1974) — 3NF, BCNF; tham chiếu cho §4.6.
+- PostgreSQL Documentation — *Constraints*, *Transaction Isolation*, *Explicit Locking*; tham chiếu cho §4.7–4.8.
+- Skill `design-docs`, `references/database-design.md` — hướng dẫn chi tiết và ví dụ cho §4.6–4.8.
 - FDVC-S04 BRD, FDVC-S05 Traceability, FDVC-S07 Style Design, FDVC-D05 Auth & Data, FDVC-T09 Folder Structure.
 
 ## Changelog
 
 | Version | Date | Author | Changes |
 |---|---|---|---|
+| 1.1 | 2026-11-11 | Thuan | §4 bắt buộc chuẩn hóa BCNF (do đó 3NF), toàn vẹn dữ liệu do database giữ, transaction ACID có cách chống tranh chấp: thêm 4.6 Normalization, 4.7 Data Integrity, 4.8 Transactions & Concurrency, 4.9 Migration & Data Lifecycle, mục §IV.4a–4c; gate §VII thêm dòng database; thuật ngữ FD, khoá ứng viên, BCNF, ACID, mức cô lập |
 | 1.0 | 2026-11-11 | Thuan | Bản phát hành đầu tiên: chuẩn System Design 10 phần (thay SPEC, DESIGN, DECISIONS), nguyên tắc trích ID thay vì chép BRD, ID thiết kế `MOD`/`API`/`PER`/`SCR`/`ADR`, co giãn S/M/L và ngưỡng tách file, gate duyệt chặng 3, duy trì khi triển khai, ví dụ quy mô S, thuật ngữ |

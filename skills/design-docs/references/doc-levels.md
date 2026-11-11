@@ -42,7 +42,7 @@ Nói cho người dùng một câu về mức đã chọn, ví dụ: *"Dự án 
 | 1 Architecture | Sơ đồ ngữ cảnh, bảng stack chuẩn công ty; 1.4 hai môi trường | + sơ đồ thành phần | + Staging, deployment chi tiết |
 | 2 Domain & Functional | Một module; thẻ FR cho mọi FR Phase 1, mỗi thẻ 5 dòng; sequence diagram cho UC chính; state diagram nếu có trạng thái | Mọi UC có FR P0 có sequence diagram; domain events | Lặp 2.3–2.7 theo module; tích hợp giữa module |
 | 3 Security | Ma trận quyền, scope, chính sách mỗi dòng một câu | Đủ | Đủ, phân loại dữ liệu, audit chi tiết |
-| 4 Database | ERD, bảng chính, index cho truy vấn chính | Đủ | Đủ; nhóm bảng theo module |
+| 4 Database | ERD, bảng chính, index cho truy vấn chính; 4.6–4.8 (chuẩn hóa, ràng buộc, transaction) bắt buộc nhưng viết ngắn (database-design §7) | Đủ | Đủ; nhóm bảng theo module |
 | 5 API | Bảng action/endpoint cho thao tác ghi của FR P0; mã lỗi chuẩn | Mọi FR Phase 1 | Đủ, versioning cho API ngoài |
 | 6 Standards | Một dòng mỗi mục "theo chuẩn công ty" + điểm riêng | Như S, thêm điểm riêng | Đủ |
 | 7 Traceability | 7.1 mỗi FR một dòng; 7.2 các mục BRD có nội dung | Như S | Nhóm theo module |
@@ -72,7 +72,7 @@ Cũng tách khi Technical Supporter yêu cầu. Gần ngưỡng nhưng chưa t�
 
 **Cách tách:**
 
-1. File tách giữ **nguyên số mục** của phần gốc (`DATABASE_DESIGN.md` vẫn là 4.1…4.6), để mọi tham chiếu `§4.3` vẫn đúng khi đổi tên file.
+1. File tách giữ **nguyên số mục** của phần gốc (`DATABASE_DESIGN.md` vẫn là 4.1…4.9), để mọi tham chiếu `§4.3` vẫn đúng khi đổi tên file.
 2. Frontmatter của file tách giống `SYSTEM_DESIGN.md`, `doc` = tên file, thêm `parent: SYSTEM_DESIGN.md`.
 3. Trong `SYSTEM_DESIGN.md`, phần đã tách giữ heading cấp `##`, một đoạn tóm tắt 3–5 dòng và đường dẫn. Các heading con chuyển sang file tách.
 4. `decisions/`: §8 giữ bảng index (ID, Decision, Category, Status, file); mỗi ADR một file `decisions/ADR-xxx-ten-ngan.md` theo mẫu ADR ở §8.

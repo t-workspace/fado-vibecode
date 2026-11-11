@@ -3,7 +3,7 @@ title: Templates
 doc_id: FDVC-T00
 audience: User vibecode, Technical Supporter, AI agent
 author: Thuan
-version: 3.0
+version: 3.1
 created: 2026-11-05
 updated: 2026-11-11
 status: Released
@@ -38,7 +38,7 @@ Các dòng bắt đầu bằng `> Gợi ý:` là hướng dẫn điền, xoá đ
 |---|---|---|---|---|
 | `AGENT.md` | FDVC-T01 | Required | Required | Required |
 | `GUIDE.md` | FDVC-T02 | Required | Required | Required |
-| `SYSTEM_DESIGN.md` | FDVC-T04 v2.0 | Đủ 10 phần, nội dung ngắn | Full | Full, §2 theo module; Supporter approve |
+| `SYSTEM_DESIGN.md` | FDVC-T04 v2.1 | Đủ 10 phần, nội dung ngắn; §4.6–4.8 (BCNF, ràng buộc, ACID) bắt buộc | Full | Full, §2 theo module; Supporter approve |
 | `STYLE_DESIGN.md` | FDVC-T07 v2.0 | §1–8 ngắn + một phần mở rộng §9 | Full | Full, nhiều phần mở rộng |
 | `BACKLOG.md` | FDVC-T05 | Full (Lite chỉ cho dự án cá nhân) | Full | Full |
 
@@ -81,3 +81,4 @@ Các ID `BO`, `UC`, `FR`, `BR`, `NFR`, `AC` sinh ra từ BRD (chuẩn FDVC-S04) 
 | 2.2 | 2026-11-11 | Thuan | Shared identifiers theo chuẩn BRD FDVC-S03: `FR-xxx`, `UC-xxx`, `BR-xxx`, thêm `BO-xx`, `NFR-xxx`, `AC-xxx`; template SPEC, DESIGN, BACKLOG, GUIDE đổi ví dụ ID tương ứng |
 | 2.3 | 2026-11-11 | Thuan | Dự án đã có BRD v1.0 dùng skill `design-docs`; template GUIDE, AGENT, BACKLOG v1.2 (đọc TRACEABILITY, vibecode bằng hội thoại theo use case, epic theo use case) |
 | 3.0 | 2026-11-11 | Thuan | Bộ thiết kế mới theo `design-docs` 3.0.0: `SYSTEM_DESIGN.md` (FDVC-T04 v2.0, gộp SPEC, DESIGN, DECISIONS), `STYLE_DESIGN.md` (FDVC-T07 v2.0, thay STYLE); ngừng dùng FDVC-T03 SPEC, FDVC-T06 DECISIONS; thêm ID thiết kế `MOD`, `API`, `PER`, `SCR`, `ADR`; AGENT v1.3, GUIDE v1.3, BACKLOG v1.3 trỏ sang tài liệu mới |
+| 3.1 | 2026-11-11 | Thuan | `SYSTEM_DESIGN.md` FDVC-T04 v2.1 theo `design-docs` 3.1.0: §4 thêm 4.6 Normalization (bắt buộc BCNF), 4.7 Data Integrity, 4.8 Transactions & Concurrency (ACID), 4.9 Migration & Data Lifecycle; §6.5 thêm quy tắc chuẩn hóa, ràng buộc, transaction. AGENT v1.4 thêm quy tắc database cho AI agent |

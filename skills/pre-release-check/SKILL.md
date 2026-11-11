@@ -2,7 +2,7 @@
 name: pre-release-check
 description: Kiểm tra trước khi phát hành (pre-deploy) cho dự án vibecode nội bộ Fado — review code và check bảo mật theo chuẩn công ty (Next.js 16, Prisma, Fado SSO, RustFS, Coolify), chạy lint/typecheck/test/build/audit, rà quyền truy cập từng API theo vai trò, bí mật trong code, file .env, migration, cách lưu tệp, rồi kết luận Phát hành được / Phát hành có điều kiện / Chưa phát hành bằng lời dễ hiểu và lưu báo cáo vào docs/releases/. Dùng skill này BẤT CỨ KHI NÀO người dùng nói "kiểm tra trước khi phát hành", "trước khi deploy", "sẵn sàng đưa lên chưa", "review code", "check bảo mật", "security check", "go-live", "release check", "rà soát lần cuối", chạy mẫu P-10, hoặc Technical Supporter làm Phase 5.1 Pre-deploy — kể cả khi họ không nói tên skill. Cũng dùng trước mỗi lần phát hành lại sau khi sửa. Không dùng để deploy (dùng deploy-coolify), để sửa lỗi hàng loạt khi chưa có báo cáo, hay cho sản phẩm có người dùng ngoài công ty (ngoài phạm vi FDVC).
 metadata:
-  version: "1.0.2"
+  version: "1.1.0"
   author: Thuan
   source: fado-vibecode FDVC-D01 §3.5, FDVC-D05, FDVC-D06 §7, FDVC-R01 P-10
 ---
@@ -69,7 +69,7 @@ Không chạy `prisma migrate dev`, `db push`, `db seed` hay bất cứ lệnh n
 
 1. **Phân quyền** (nhóm B): với mỗi route handler, server action, trang có dữ liệu — ai gọi được, có gọi `requireUser()` / `requireRole()` không, truy vấn có lọc theo phạm vi dữ liệu của vai trò (`SYSTEM_DESIGN.md` §3.3–3.4 / BRD 2.3.5, BRD cũ 4.3) không. Thử nghĩ như nhân viên tò mò: đổi `id` trên đường link có xem được đơn của người khác không.
 2. **Bí mật và cấu hình** (nhóm A).
-3. **Dữ liệu đầu vào và tệp** (nhóm C, D).
+3. **Dữ liệu đầu vào, toàn vẹn dữ liệu và tệp** (nhóm C, D): schema có giữ BCNF và đủ ràng buộc như `SYSTEM_DESIGN.md` §4.6–4.7 không; thao tác ghi nhiều bảng hoặc kiểm-rồi-ghi (tiền, số dư, tồn kho, duyệt) có chạy trong transaction và chống được hai người bấm cùng lúc như §4.8 không.
 4. **Tích hợp** (nhóm E), nếu có.
 5. **Sẵn sàng triển khai** (nhóm F) và **chất lượng sản phẩm** (nhóm G).
 

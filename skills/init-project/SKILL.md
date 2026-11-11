@@ -2,7 +2,7 @@
 name: init-project
 description: Dựng nền tảng cho dự án vibecode theo chuẩn công ty — Next.js mới nhất ngay trong thư mục dự án (create-next-app + shadcn/ui, font Inter, icon lucide), áp dụng docs/STYLE_DESIGN.md (chưa có thì chọn preset theo loại hình ERP, CRM, dashboard, landing page… và ghi file này), khung giao diện có menu theo use case; dự án nội bộ thì gắn sẵn Fado SSO, khung phân quyền, Supabase + Prisma (chỉ bảng người dùng), đóng gói sẵn cho deploy-coolify. Chỉ làm phần nền; chức năng nghiệp vụ làm sau theo từng use case trong docs/BACKLOG.md. Dùng BẤT CỨ KHI NÀO người dùng muốn tạo, khởi tạo, dựng, scaffold, init một trang web, web app, phần mềm, công cụ nội bộ hay dự án mới, hoặc nói "bắt đầu code", "dựng khung", "tạo project" sau khi đã có BRD / SYSTEM_DESIGN — kể cả khi không nói chữ Next.js. Thay thế init-web cho dự án vibecode. Không dùng để thêm tính năng vào dự án đã dựng hay để deploy.
 metadata:
-  version: "1.3.1"
+  version: "1.4.0"
   author: Thuan
   replaces: init-web
   verified-with: "create-next-app 16.4.5, shadcn latest (base-nova), prisma 7.10.1, tailwindcss 4.3 — 2026-11-09"
@@ -86,7 +86,7 @@ Làm theo [references/supabase-prisma.md](references/supabase-prisma.md): Supaba
 
 Trước khi cài, hỏi user đã có kho dữ liệu Supabase chưa (đã có và lấy được địa chỉ kết nối / có tài khoản nhưng chưa biết lấy / chưa có gì) và hướng dẫn từng bước bấm vào đâu theo file tham chiếu. Trấn an: *"Bạn không cần hiểu dòng này, chỉ cần gửi lại cho mình."*
 
-Chỉ tạo bảng **người dùng** (và bảng vai trò nếu `SYSTEM_DESIGN.md` §3.2 cần), migration đầu tiên, seed một user thử cho từng role. **Không tạo bảng nghiệp vụ** của `SYSTEM_DESIGN.md` §4: mỗi bảng được tạo cùng use case dùng nó trong lúc vibecode, kèm migration riêng, để mô hình dữ liệu được kiểm chứng bằng chức năng thật.
+Chỉ tạo bảng **người dùng** (và bảng vai trò nếu `SYSTEM_DESIGN.md` §3.2 cần), migration đầu tiên, seed một user thử cho từng role, và hai tiện ích `lib/errors.ts`, `lib/transaction.ts` (supabase-prisma §9.3) để mọi use case sau dùng chung một cách chạy transaction ACID có thử lại. **Không tạo bảng nghiệp vụ** của `SYSTEM_DESIGN.md` §4: mỗi bảng được tạo cùng use case dùng nó trong lúc vibecode, kèm migration riêng, để mô hình dữ liệu được kiểm chứng bằng chức năng thật.
 
 ### Bước 5 — Đăng nhập & phân quyền (internal)
 
@@ -118,6 +118,6 @@ Nói với user theo lợi ích: *"Mình đang thêm các bước kiểm tra t�
 | [references/scaffold.md](references/scaffold.md) | Bước 2: dựng ngay trong thư mục dự án, shadcn/ui, font, CLAUDE.md |
 | [references/style-presets.md](references/style-presets.md) | Bước 3, khi chưa có `STYLE_DESIGN.md`: preset theo loại hình, bảng màu (bản sao từ skill `design-docs`) |
 | [assets/STYLE_DESIGN.md](assets/STYLE_DESIGN.md) | Bước 3, khi chưa có `STYLE_DESIGN.md`: khung file (bản sao FDVC-T07) |
-| [references/supabase-prisma.md](references/supabase-prisma.md) | Bước 4: Supabase, Prisma 7, migration, chuyển sang Coolify |
+| [references/supabase-prisma.md](references/supabase-prisma.md) | Bước 4: Supabase, Prisma 7, migration, chuyển sang Coolify; §9 chuẩn hóa BCNF, ràng buộc toàn vẹn, transaction ACID (`lib/transaction.ts`) |
 | [references/fado-sso.md](references/fado-sso.md) | Bước 5: Fado SSO, proxy, RBAC |
 | [references/enterprise-baseline.md](references/enterprise-baseline.md) | Bước 6: chất lượng, bảo mật, Docker, CI |

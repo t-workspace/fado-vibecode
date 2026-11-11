@@ -12,7 +12,7 @@ source_brd: "BRD.md v[1.0] — duyệt [YYYY-MM-DD] bởi [người duyệt]"
 created: "[YYYY-MM-DD]"
 updated: "[YYYY-MM-DD]"
 language: "[vi]"
-template: "FDVC-T04 v2.0 — Thuan, 2026-11-11"
+template: "FDVC-T04 v2.1 — Thuan, 2026-11-11"
 standard: FDVC-S06
 ---
 
@@ -128,7 +128,7 @@ flowchart LR
 |---|---|
 | Entry point | [SCR-002 → API-001 `submitLeave`] |
 | Input | [Trường, ràng buộc — BRD 2.3.3; schema `[tênSchema]`] |
-| Processing logic | [1. `requireRole(...)` · 2. validate · 3. kiểm BR-001 trong transaction · 4. ghi `[bảng]` trạng thái `[STATE]` · 5. phát `[DomainEvent]`] |
+| Processing logic | [1. `requireRole(...)` · 2. validate · 3. mở transaction (§4.8): kiểm BR-001 · 4. ghi `[bảng]` trạng thái `[STATE]` · 5. commit · 6. phát `[DomainEvent]` sau commit] |
 | Output | [Kết quả trên màn hình, thông báo, dữ liệu sau khi ghi] |
 | Expected behavior | AC-001, AC-002 |
 
@@ -184,8 +184,8 @@ stateDiagram-v2
 
 | Rule | Type | Enforced at | Error / response |
 |---|---|---|---|
-| BR-001 [Tên quy tắc] | Business rule | [Server action API-001, trong transaction] | [`LEAVE_BALANCE_EXCEEDED` — "Không đủ ngày phép (còn X ngày)"] |
-| [from_date ≤ to_date] | Validation rule | [Schema zod, client và server] | [Lỗi tại trường] |
+| BR-001 [Tên quy tắc] | Business rule | [Server action API-001, trong transaction, khoá dòng số dư (§4.8)] | [`LEAVE_BALANCE_EXCEEDED` — "Không đủ ngày phép (còn X ngày)"] |
+| [from_date ≤ to_date] | Validation rule | [Schema zod, client và server; `CHECK` ở database (§4.7)] | [Lỗi tại trường] |
 | [Mỗi đơn thuộc đúng một user] | Data integrity | [FK `user_id` NOT NULL] | — |
 | [Không sửa đơn đã duyệt] | Constraint | [Guard trạng thái ở action cập nhật] | [`INVALID_STATE`] |
 
@@ -248,7 +248,7 @@ Mọi truy vấn danh sách và chi tiết đi qua hàm dùng chung `scopeWhere(
 
 ## 4. DATABASE DESIGN — THIẾT KẾ CƠ SỞ DỮ LIỆU
 
-> Gợi ý: chỉ tách sang `DATABASE_DESIGN.md` khi đạt ngưỡng tách của skill; khi tách, phần này giữ tóm tắt một đoạn và đường dẫn, file tách giữ nguyên số mục 4.x.
+> Gợi ý: bắt buộc chuẩn hóa BCNF (§4.6), toàn vẹn dữ liệu do database giữ (§4.7) và transaction ACID cho thao tác cần nó (§4.8), ở mọi quy mô. Chỉ tách sang `DATABASE_DESIGN.md` khi đạt ngưỡng tách của skill; khi tách, phần này giữ tóm tắt một đoạn và đường dẫn, file tách giữ nguyên số mục 4.x.
 
 ### 4.1 Database Architecture
 
@@ -286,10 +286,44 @@ erDiagram
 |---|---|---|
 | [`leave_requests`] | [(user_id, status)] | [Danh sách "đơn của tôi" — NFR-001] |
 
-### 4.6 Data Integrity & Migration
+### 4.6 Normalization — chuẩn hóa (3NF, BCNF)
 
-- **Integrity:** [FK `onDelete: Restrict`; xoá mềm bằng `deleted_at` khi BRD 2.3.6 yêu cầu lưu lịch sử; unique …]
-- **Migration:** mọi thay đổi schema qua Prisma migration; mỗi use case thêm migration của nó; không sửa migration đã chạy trên Production.
+> Gợi ý: bắt buộc mọi bảng nghiệp vụ đạt **BCNF** (do đó đạt 3NF). Ghi khoá ứng viên nghiệp vụ (ngoài `id`) và phụ thuộc hàm chính; cột `id` không làm bảng tự đạt chuẩn. Giá trị lưu đúng như lúc giao dịch (giá bán, địa chỉ trên hoá đơn) ghi `snapshot`, không phải vi phạm. Giá trị suy ra được lưu lại (tổng, số dư, tồn) là phi chuẩn hóa có chủ đích: bắt buộc ADR ở §8.3.
+
+Mọi bảng nghiệp vụ đạt BCNF; ngoại lệ liệt kê ở cột Note kèm ADR.
+
+| Table | Candidate keys | Key functional dependencies | Normal form | Note |
+|---|---|---|---|---|
+| [`leave_requests`] | [`id`] | [`id → user_id, type, from_date, to_date, status`] | BCNF | |
+| [`leave_balances`] | [`id`; `(user_id, year)`] | [`(user_id, year) → remaining_days`] | [BCNF] | [Giá trị suy ra, lưu để khoá khi trừ — ADR-005] |
+
+### 4.7 Data Integrity — toàn vẹn dữ liệu
+
+> Gợi ý: quy tắc nào database diễn đạt được thì khai báo thành ràng buộc database, không chỉ kiểm ở code. Chỉ ghi ràng buộc ngoài PK/FK `Restrict` mặc định.
+
+| Type | Table | Constraint | Rule (BR / BRD) |
+|---|---|---|---|
+| Entity | [`leave_types`] | [`UNIQUE (code) WHERE deleted_at IS NULL`] | [Mã loại nghỉ duy nhất — BRD 2.3.3] |
+| Referential | [`leave_requests.user_id`] | [FK → `users.id` `ON DELETE RESTRICT`] | [Không xoá người dùng còn đơn] |
+| Domain | [`leave_requests`] | [`CHECK (from_date <= to_date)`] | [Validation 2.3.3] |
+| Business | [`leave_requests`] | [`EXCLUDE USING gist (user_id WITH =, daterange(from_date, to_date, '[]') WITH &&) WHERE status <> 'REJECTED'`] | [BR-002 không trùng ngày] |
+
+- **Delete policy:** [Mặc định `Restrict`; `Cascade` chỉ cho quan hệ thành phần: …; xoá mềm bằng `deleted_at` khi BRD 2.3.6 yêu cầu lưu lịch sử]
+
+### 4.8 Transactions & Concurrency — giao dịch và ACID
+
+> Gợi ý: mỗi thao tác ghi nhiều dòng / nhiều bảng, hoặc kiểm-rồi-ghi (kiểm số dư rồi trừ, kiểm trùng rồi tạo, kiểm trạng thái rồi chuyển) một dòng. Không gọi bên ngoài (email, HTTP, upload) trong transaction. Thao tác ghi một dòng mà ràng buộc §4.7 đã giữ đủ thì không cần liệt kê.
+
+| Operation | API / FR | Tables written | Isolation & concurrency control | On conflict |
+|---|---|---|---|---|
+| [Duyệt đơn nghỉ] | [API-002 / FR-002] | [`leave_requests`, `leave_balances`, `audit_logs`] | [READ COMMITTED; cập nhật có điều kiện `status = 'PENDING'`; `SELECT … FOR UPDATE` dòng `leave_balances`; kiểm lại BR-001] | [`INVALID_STATE` / `LEAVE_BALANCE_EXCEEDED`, rollback toàn bộ] |
+
+- **Durability:** chỉ báo thành công sau khi commit; giữ cấu hình ghi bền mặc định của PostgreSQL.
+- **Idempotency:** [`idempotency_key` UNIQUE trên `[bảng]` cho API-001]
+
+### 4.9 Migration & Data Lifecycle
+
+- **Migration:** mọi thay đổi schema qua Prisma migration; ràng buộc Prisma không khai báo được (CHECK, EXCLUDE, unique một phần) viết SQL trong migration; mỗi use case thêm migration của nó; không sửa migration đã chạy trên Production.
 - **Seed & legacy data:** seed một user thử cho mỗi role ở môi trường dev; dữ liệu cũ [BRD 4.3: không có / import từ …].
 - **Backup & retention:** [Theo BRD 4.3 / sao lưu PostgreSQL hằng ngày trên Coolify]
 
@@ -333,7 +367,7 @@ erDiagram
 | `UNAUTHENTICATED` | 401 | Chưa đăng nhập, phiên hết hạn | Chuyển tới trang đăng nhập |
 | `FORBIDDEN` | 403 | Không đủ quyền | "Bạn không có quyền thực hiện thao tác này" |
 | `NOT_FOUND` | 404 | Không có hoặc ngoài phạm vi dữ liệu | "Không tìm thấy" |
-| `CONFLICT`, `INVALID_STATE` | 409 | Trùng dữ liệu, sai trạng thái | [Câu cụ thể theo quy tắc] |
+| `CONFLICT`, `INVALID_STATE` | 409 | Trùng dữ liệu (vi phạm `UNIQUE` / `EXCLUDE`), sai trạng thái, bản ghi đã bị người khác sửa (`version` lệch) | [Câu cụ thể theo quy tắc] |
 | `INTERNAL_ERROR` | 500 | Lỗi không lường trước | "Có lỗi, vui lòng thử lại"; chi tiết chỉ ghi log |
 
 ### 5.7 API Versioning
@@ -372,7 +406,10 @@ TypeScript strict, không dùng `any`; ESLint theo cấu hình Next.js; mặc đ
 
 ### 6.5 Database Design Rules
 
-Mọi bảng có `id` (uuid), `created_at`, `updated_at`; bảng nghiệp vụ quan trọng có `created_by_id`; tiền lưu số nguyên đơn vị đồng hoặc `numeric`, không dùng số thực; thời gian lưu `timestamptz` (UTC), hiển thị giờ Việt Nam; mọi thay đổi schema qua migration. [Điểm riêng]
+- **Chuẩn hóa:** mọi bảng nghiệp vụ đạt BCNF (§4.6); không cột danh sách, cột lặp, JSON chứa dữ liệu cần lọc; không chép cột từ bảng khác trừ `snapshot`; lưu giá trị suy ra phải có ADR.
+- **Toàn vẹn:** mọi quan hệ có FK (mặc định `Restrict`); mọi khoá nghiệp vụ có `UNIQUE`; quy tắc diễn đạt được bằng `CHECK` / `EXCLUDE` thì khai báo ở database, không chỉ kiểm ở code.
+- **Transaction:** thao tác ghi nhiều bảng hoặc kiểm-rồi-ghi chạy trong một transaction có cách chống tranh chấp (§4.8); không gọi bên ngoài trong transaction; transaction ngắn, có timeout.
+- Mọi bảng có `id` (uuid), `created_at`, `updated_at`; bảng nghiệp vụ quan trọng có `created_by_id`; tiền lưu số nguyên đơn vị đồng hoặc `numeric`, không dùng số thực; thời gian lưu `timestamptz` (UTC), hiển thị giờ Việt Nam; mọi thay đổi schema qua migration. [Điểm riêng]
 
 ### 6.6 API Design Rules
 
@@ -416,7 +453,7 @@ Thêm dependency phải có lý do và ghi vào ADR-001; ưu tiên thư viện �
 | 1.5 | Phạm vi, ngoài phạm vi | §1.1 | |
 | 2.1.1, 2.3.5 | Tác nhân, phân quyền | §2.2, §3 | |
 | 2.1.2 | Hệ thống bên ngoài | §2.8 | [Không áp dụng: BRD ghi không tích hợp] |
-| 2.3.2, 2.3.6 | Trạng thái, quy tắc dữ liệu | §2.5, §4.6 | |
+| 2.3.2, 2.3.6 | Trạng thái, quy tắc dữ liệu | §2.5, §4.7, §4.9 | |
 | Phần 4 | NFR-001… | [§4.5, §3.5, §6.8] | |
 | 4.2 | Ba quyết định nền tảng | §8 ADR-002…ADR-004 | |
 
@@ -464,7 +501,7 @@ Mẫu một ADR:
 
 ### 8.3 Database Decisions
 
-[ADR về lưu dữ liệu, mô hình dữ liệu, xoá mềm]
+[ADR về lưu dữ liệu, mô hình dữ liệu, xoá mềm; mỗi bảng không đạt BCNF hoặc mỗi giá trị suy ra được lưu lại (số dư, tồn, tổng) một ADR: nguồn sự thật, cập nhật trong cùng transaction, cách đối soát]
 
 ### 8.4 API Decisions
 

@@ -124,7 +124,7 @@ Không thêm component chưa dùng tới; thêm dần khi tính năng cần.
 ├── components/ui/           component shadcn (không sửa tay trừ khi cần)
 ├── components/              component dùng chung của dự án (app-sidebar, page-header…)
 ├── features/<tính-năng>/    component + server action + validate theo từng tính năng
-├── lib/                     utils, db, auth, rbac, env
+├── lib/                     utils, db, transaction, errors, auth, rbac, env
 ├── prisma/                  schema.prisma, migrations/, seed.ts
 ├── proxy.ts                 chặn trang khi chưa đăng nhập
 ├── prisma.config.ts
