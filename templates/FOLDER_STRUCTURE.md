@@ -3,7 +3,7 @@ title: Folder Structure — Mẫu cấu trúc dự án tham khảo
 doc_id: FDVC-T09
 audience: User vibecode, Technical Supporter, developer (đọc tham khảo)
 author: Thuan
-version: 1.0
+version: 1.1
 created: 2026-11-09
 updated: 2026-11-09
 status: Released — bổ sung mẫu mới khi có dự án mới
@@ -56,7 +56,7 @@ Gợi ý mặc định: **bắt đầu bằng A** (hoặc B nếu là dự án c
 ```
 fanaro-erp/
 ├── CLAUDE.md  AGENTS.md         quy tắc cho AI (CLAUDE.md trỏ tới AGENTS.md + quy tắc dự án)
-├── docs/                        BRD, SPEC, DESIGN, BACKLOG, DECISIONS, GUIDE, STYLE (FDVC-T00)
+├── docs/                        BRD, SYSTEM_DESIGN, STYLE_DESIGN, BACKLOG, TRACEABILITY, GUIDE, AGENT (FDVC-T00)
 ├── app/                         chỉ routing + giao diện từng trang
 │   ├── (app)/                   route group: các trang sau đăng nhập, dùng chung layout + sidebar
 │   │   ├── orders/ inventory/ expenses/ approvals/ master-data/ admin/ …
@@ -89,7 +89,7 @@ fanaro-erp/
 **Nguyên tắc chia:**
 
 - **`app/` mỏng, `features/` dày.** Trang chỉ gọi `queries` để lấy dữ liệu và gắn `actions` vào form. Logic nghiệp vụ không nằm trong `page.tsx`.
-- **Một module nghiệp vụ = một thư mục `features/<module>/`**, cùng tên với nhóm chức năng trong SPEC. Muốn biết luật "duyệt chi phí" nằm đâu thì mở `features/expenses/`.
+- **Một module nghiệp vụ = một thư mục `features/<module>/`**, cùng tên với module trong `SYSTEM_DESIGN.md` §2.1. Muốn biết luật "duyệt chi phí" nằm đâu thì mở `features/expenses/`.
 - **`lib/` là hạ tầng, không chứa nghiệp vụ** của module cụ thể. Quyền luôn kiểm tra ở server (`requireRole`, `scopeWhere` trong `lib/`); ẩn nút trên giao diện chỉ là phụ.
 - **Route group `(app)`** gom các trang cần đăng nhập dưới một layout; thư mục trong ngoặc không xuất hiện trên URL.
 
@@ -103,7 +103,7 @@ fanaro-erp/
 
 ```
 flashly/
-├── docs/                        SPEC, BACKLOG, ghi chú tích hợp (CLERK.md)
+├── docs/                        SYSTEM_DESIGN, BACKLOG, ghi chú tích hợp (CLERK.md)
 ├── app/
 │   ├── (marketing)/             trang giới thiệu công khai
 │   ├── (auth)/                  sign-in, sign-up — layout riêng
@@ -414,7 +414,7 @@ Nâng cấp khi **có lý do cụ thể** (client mới, đội mới, luật ng
 - **`docs/` ở gốc mỗi dự án** (hoặc gốc monorepo): tài liệu nghiệp vụ và thiết kế đi cùng code (FDVC-T00).
 - **`CLAUDE.md` / `AGENTS.md`** ở gốc: quy tắc cho AI, trỏ tới `docs/`.
 - **`.env.example`** chỉ có tên biến; `.env*` thật nằm trong `.gitignore`.
-- **Tên thư mục nghiệp vụ trùng tên module trong SPEC** (`orders`, `inventory`…), viết thường, gạch ngang.
+- **Tên thư mục nghiệp vụ trùng tên module trong `SYSTEM_DESIGN.md` §2.1** (`orders`, `inventory`…), viết thường, gạch ngang.
 - **Test đặt gần code** (`*.test.ts`, `*.spec.ts`) cho unit; e2e để riêng (`tests/e2e/`, `apps/*-e2e/`).
 - **Code sinh tự động** (`components/ui/` của shadcn, `generated/prisma/`) không sửa tay.
 - **Migration database** luôn nằm trong repo (`prisma/migrations/`, `db/migration/`) và đi qua review.
@@ -434,3 +434,4 @@ Tài liệu sẽ được bổ sung khi có dự án mới đáng tham khảo. M
 | Version | Date | Author | Changes |
 |---|---|---|---|
 | 1.0 | 2026-11-09 | Thuan | Bản đầu tiên: sáu mẫu (fanaro-erp, flashly, gms-core, market-ai, gms-finder, gms), khái niệm DDD và monorepo (Turborepo, Nx) |
+| 1.1 | 2026-11-11 | Thuan | Thư mục `docs/` của mẫu A, B theo bộ tài liệu mới (`SYSTEM_DESIGN`, `STYLE_DESIGN`); tên module lấy từ `SYSTEM_DESIGN.md` §2.1 |

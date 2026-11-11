@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: small-leave-baseline
 expected_outcome: |
-  Sinh tài liệu mức Internal small-to-medium cho dự án S: SPEC, DESIGN, BACKLOG (chia theo use case), GUIDE, AGENT ngắn gọn, không tạo DECISIONS.md, tạo TRACEABILITY.md có cột Design và Task, mang nguyên nhãn [Giả định] của BRD, và chỉ ra bước tiếp theo là init-project.
+  Sinh tài liệu thiết kế cho dự án S: SYSTEM_DESIGN một file giữ đủ 10 phần nhưng viết ngắn, STYLE_DESIGN theo preset quy trình duyệt, BACKLOG chia theo use case, GUIDE, AGENT; không tạo SPEC, DESIGN, DECISIONS hay file tách; tạo TRACEABILITY.md có cột Design và Task, mang nguyên nhãn [Giả định] của BRD, và chỉ ra bước tiếp theo là init-project.
 context:
   scaffold_script: place-files.sh

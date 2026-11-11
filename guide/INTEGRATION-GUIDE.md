@@ -3,7 +3,7 @@ title: Integration Guide — Fado SSO, RustFS, Third-party
 doc_id: FDVC-G04
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.1
+version: 1.2
 created: 2026-11-09
 updated: 2026-11-09
 status: Draft
@@ -39,7 +39,7 @@ related: [FDVC-G03 PROJECT-INIT, FDVC-D05 AUTH-AND-DATA, FDVC-D06 BUILD-AND-DEPL
 4. **Không tin dữ liệu từ bên ngoài:** kiểm tra chữ ký, kiểm tra số tiền, kiểm tra định dạng trước khi lưu.
 5. **Gọi lặp không gây hại (idempotent):** cùng một thông báo gửi tới hai lần thì chỉ xử lý một lần.
 6. **Có nhật ký:** ghi lại mỗi lần gửi / nhận (thời điểm, mã giao dịch, kết quả), không ghi khoá bí mật hay thông tin cá nhân.
-7. **Ghi vào hồ sơ:** mỗi tích hợp có một mục trong `docs/DESIGN.md` (mẫu ở mục 3.4) và một dòng quyết định trong `docs/DECISIONS.md`.
+7. **Ghi vào hồ sơ:** mỗi tích hợp có một dòng ở `docs/SYSTEM_DESIGN.md` §2.8 Module Integration (phiếu đầy đủ ở mục 3.4 dán ngay dưới bảng) và một ADR ở §8.
 
 ---
 
@@ -81,7 +81,7 @@ ADMIN_EMAILS="<email của bạn>"
 
 ### 1.4 Giao việc cho AI
 
-> *"Tích hợp đăng nhập Fado SSO cho dự án nội bộ theo chuẩn skill init-project: luồng OIDC có PKCE ở `app/api/auth/` (login, callback, logout), session cookie httpOnly, `proxy.ts` chặn trang khi chưa đăng nhập, hàm `requireUser()` và `requireRole()` kiểm tra ở server. Vai trò lấy theo `docs/SPEC.md`. Email trong ADMIN_EMAILS là ADMIN, người mới mặc định [vai trò thấp nhất]. Tạo dữ liệu thử mỗi vai trò một tài khoản."*
+> *"Tích hợp đăng nhập Fado SSO cho dự án nội bộ theo chuẩn skill init-project: luồng OIDC có PKCE ở `app/api/auth/` (login, callback, logout), session cookie httpOnly, `proxy.ts` chặn trang khi chưa đăng nhập, hàm `requireUser()` và `requireRole()` kiểm tra ở server. Vai trò lấy theo `docs/SYSTEM_DESIGN.md` §3. Email trong ADMIN_EMAILS là ADMIN, người mới mặc định [vai trò thấp nhất]. Tạo dữ liệu thử mỗi vai trò một tài khoản."*
 
 Các file AI sẽ tạo: `app/api/auth/login|callback|logout/route.ts`, `lib/auth.ts`, `proxy.ts`, trang `/forbidden`, bảng `User` có `ssoSub`, `role`, `status`.
 
@@ -121,7 +121,7 @@ RustFS là kho lưu tệp của công ty, tương thích chuẩn **S3** (giống
 ### 2.2 Chuẩn bị
 
 - **Thông tin kết nối RustFS** cho Local: [điền: bucket RustFS dùng thử do Supporter cấp, hoặc cách Supporter chỉ định]. Bản thật do `deploy-coolify` tạo khi triển khai.
-- **Quyết định nghiệp vụ** (ghi vào `docs/SPEC.md`): loại tệp nào được phép (ảnh, PDF, Excel…), dung lượng tối đa mỗi tệp, ai được xem / tải / xoá, tệp có công khai không (ví dụ ảnh sản phẩm trên trang giới thiệu) hay riêng tư (chứng từ, hợp đồng).
+- **Quyết định nghiệp vụ** (đã chốt ở `docs/BRD.md` 4.2, thiết kế chi tiết ở `docs/SYSTEM_DESIGN.md`): loại tệp nào được phép (ảnh, PDF, Excel…), dung lượng tối đa mỗi tệp, ai được xem / tải / xoá, tệp có công khai không (ví dụ ảnh sản phẩm trên trang giới thiệu) hay riêng tư (chứng từ, hợp đồng).
 
 ### 2.3 Biến môi trường (`.env`)
 
@@ -243,7 +243,7 @@ PAYMENT_RETURN_URL="http://localhost:3000/payment/result"
 
 ### 3.4 API khác — mở rộng
 
-Với mọi hệ thống khác (vận chuyển, ngân hàng, Zalo OA, email/SMS, hệ thống nội bộ…), trước khi giao cho AI hãy điền **phiếu tích hợp** dưới đây và lưu vào `docs/DESIGN.md`:
+Với mọi hệ thống khác (vận chuyển, ngân hàng, Zalo OA, email/SMS, hệ thống nội bộ…), trước khi giao cho AI hãy điền **phiếu tích hợp** dưới đây và lưu vào `docs/SYSTEM_DESIGN.md` §2.8:
 
 ```markdown
 ### Integration: <Tên hệ thống>
@@ -261,7 +261,7 @@ Với mọi hệ thống khác (vận chuyển, ngân hàng, Zalo OA, email/SMS,
 
 **Giao việc cho AI:**
 
-> *"Đọc mục Integration: <tên> trong docs/DESIGN.md. Chưa viết mã, đề xuất phương án tích hợp trước: các file sẽ tạo, biến môi trường cần thêm, cách xử lý lỗi và gọi trùng. Toàn bộ lời gọi ra ngoài đặt trong `lib/integrations/<tên>.ts`, chỉ chạy ở server, có timeout và ghi nhật ký."*
+> *"Đọc phiếu tích hợp <tên> ở docs/SYSTEM_DESIGN.md §2.8. Chưa viết mã, đề xuất phương án tích hợp trước: các file sẽ tạo, biến môi trường cần thêm, cách xử lý lỗi và gọi trùng. Toàn bộ lời gọi ra ngoài đặt trong `lib/integrations/<tên>.ts`, chỉ chạy ở server, có timeout và ghi nhật ký."*
 
 Đọc phương án, hỏi Supporter nếu có điểm chưa rõ, rồi mới cho AI làm.
 
@@ -274,7 +274,7 @@ Với mọi hệ thống khác (vận chuyển, ngân hàng, Zalo OA, email/SMS,
 - [ ] Fado SSO: đã đăng ký client riêng với địa chỉ callback của tên miền thật.
 - [ ] RustFS: đã thử tải lên / tải về trên bản thật.
 - [ ] Bên thứ ba: đã đăng ký địa chỉ IPN / webhook của tên miền thật; đã chạy thử một giao dịch nhỏ thật.
-- [ ] Mỗi tích hợp có mục trong `docs/DESIGN.md` và quyết định trong `docs/DECISIONS.md`.
+- [ ] Mỗi tích hợp có dòng ở `docs/SYSTEM_DESIGN.md` §2.8 và ADR ở §8.
 - [ ] Tích hợp mức 🔴 đã được Technical Supporter rà soát và đồng ý.
 
 ---
@@ -285,3 +285,4 @@ Với mọi hệ thống khác (vận chuyển, ngân hàng, Zalo OA, email/SMS,
 |---|---|---|---|
 | 1.0 | 2026-11-09 | Thuan | Bản đầu tiên: Fado SSO, RustFS, MISA, thanh toán online, API mở rộng |
 | 1.1 | 2026-11-09 | Thuan | Thanh toán: trang cho khách tự thanh toán vẫn lập BRD (P-15), đội phát triển làm phần cho khách |
+| 1.2 | 2026-11-11 | Thuan | Phiếu tích hợp và quyết định ghi vào `SYSTEM_DESIGN.md` §2.8, §8 (thay DESIGN, DECISIONS) |

@@ -3,12 +3,12 @@ title: Requirements Engineering — Ứng xử với yêu cầu
 doc_id: FDVC-S01
 audience: Product Manager, Business Analyst, Tech Lead, QA
 author: Thuan
-version: 1.2
+version: 1.3
 created: 2026-11-10
 updated: 2026-11-11
 status: Released
 language: vi
-related: [FDVC-S02 Proposal, FDVC-S03 Project Charter, FDVC-S04 BRD, FDVC-S05 Traceability, FDVC-D01 Delivery Workflow, FDVC-D02 Requirements Elicitation, FDVC-T03 SPEC]
+related: [FDVC-S02 Proposal, FDVC-S03 Project Charter, FDVC-S04 BRD, FDVC-S05 Traceability, FDVC-D01 Delivery Workflow, FDVC-D02 Requirements Elicitation, FDVC-T04 System Design]
 ---
 
 # REQUIREMENTS ENGINEERING — ỨNG XỬ VỚI YÊU CẦU
@@ -72,8 +72,8 @@ Bảy bước RE được hiện thực bằng năm chặng làm việc, mỗi c
 |---|---|---|---|---|
 | 1. Requirements & Proposal | 1 Elicitation, 2 Feasibility | `handle-requirements` | `PROPOSAL.md` (FDVC-S02) | Technical Supporter thẩm định |
 | 2. Agreement | 3 Commitment | `generate-docs` | `PROJECT_CHARTER.md` (FDVC-S03), `BRD.md` (FDVC-S04), `TRACEABILITY.md` (FDVC-S05) | Người yêu cầu + Technical Supporter phê duyệt |
-| 3. Design | 4 Specification | `design-docs` | `SPEC.md`, `DESIGN.md`, `BACKLOG.md`, `DECISIONS.md`, `GUIDE.md`, `AGENT.md` | Technical Supporter rà kỹ thuật, người yêu cầu xác nhận |
-| 4. Implementation | 4 Specification (mức component), 5 Validation | `init-project`, rồi vibecode theo `BACKLOG.md` | Mã nguồn, `STYLE.md`; cập nhật `BACKLOG.md`, `TRACEABILITY.md` | Người yêu cầu nghiệm thu từng chức năng |
+| 3. Design | 4 Specification | `design-docs` | `SYSTEM_DESIGN.md`, `STYLE_DESIGN.md`, `BACKLOG.md`, `GUIDE.md`, `AGENT.md` | Technical Supporter duyệt thiết kế, người yêu cầu duyệt giao diện |
+| 4. Implementation | 4 Specification (mức component), 5 Validation | `init-project`, rồi vibecode theo `BACKLOG.md` | Mã nguồn; cập nhật `SYSTEM_DESIGN.md`, `BACKLOG.md`, `TRACEABILITY.md` | Người yêu cầu nghiệm thu từng chức năng |
 | 5. Release & Evolution | 5 Validation, 6 Change Control, 7 Operation | `pre-release-check`, `deploy-coolify` | `releases/`, AS-BUILT; yêu cầu mới quay về chặng 1 dưới dạng phiên bản mới của `PROPOSAL.md` | Người yêu cầu + Technical Supporter |
 
 Ba nguyên tắc của giai đoạn tiền dự án (chặng 1–2) lấy từ cách lập hồ sơ dự thầu (proposal):
@@ -262,3 +262,4 @@ Nền tảng RM và RD của CMMI vẫn là khung tư duy đúng cho Requirement
 | 1.0 | 2026-11-10 | Thuan | Bản đầu tiên: RE kế thừa CMMI RM/RD, cải tiến theo Agile/DevOps/AI, quy trình 7 bước, mức can thiệp AI, rủi ro, lộ trình và KPI |
 | 1.1 | 2026-11-10 | Thuan | Thêm §V Feasibility Decision Rules: Gate 0 pháp lý (ngưng duy nhất khi vi phạm pháp luật, quân sự, bí mật nhà nước…), MOV, SWOT, thu hồi vốn, cách triển khai; đánh số lại §VI–IX |
 | 1.2 | 2026-11-11 | Thuan | Thêm §IV.1 áp dụng vào chương trình vibecode (5 chặng, skill và tài liệu mỗi chặng, ba nguyên tắc của proposal). §V viết lại: đánh giá theo từng yêu cầu trên năm khía cạnh kinh tế, vận hành, kỹ thuật, kế hoạch, chính trị – xã hội, xét từ hai phía tổ chức thụ hưởng và dự án; kết luận Khả thi / Khả thi có điều kiện / Cần điều chỉnh; phương án và đàm phán win-win; cam kết bằng BPP. SWOT được thay bằng đánh giá năm khía cạnh |
+| 1.3 | 2026-11-11 | Thuan | §IV.1 chặng 3 sinh `SYSTEM_DESIGN.md`, `STYLE_DESIGN.md` (thay SPEC, DESIGN, DECISIONS, STYLE) |

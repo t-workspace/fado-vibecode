@@ -3,7 +3,7 @@ title: Project Initialization — Next.js, shadcn/ui, Prisma, Supabase
 doc_id: FDVC-G03
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.1
+version: 1.2
 created: 2026-11-09
 updated: 2026-11-11
 status: Draft
@@ -79,7 +79,7 @@ Chuẩn mặc định của công ty là **font Inter** (hiển thị tiếng Vi
 
 > *"Giao diện sẽ dùng phông chữ Inter và bộ biểu tượng lucide theo chuẩn công ty. Bạn giữ mặc định này, hay công ty / thương hiệu của bạn có phông chữ riêng?"*
 
-Không có yêu cầu riêng → giữ mặc định. Có → ghi vào `docs/STYLE.md` và báo Technical Supporter.
+Không có yêu cầu riêng → giữ mặc định. Có → ghi vào `docs/STYLE_DESIGN.md` và báo Technical Supporter.
 
 ### 2.2 Cài đặt
 
@@ -234,7 +234,7 @@ export default defineConfig({
 });
 ```
 
-**`prisma/schema.prisma`** (bảng `User` tối thiểu; AI thêm bảng theo `docs/SPEC.md`):
+**`prisma/schema.prisma`** (bảng `User` tối thiểu; AI thêm bảng theo `docs/SYSTEM_DESIGN.md` §4 khi làm từng use case):
 
 ```prisma
 generator client {
@@ -309,7 +309,7 @@ Tạo `CLAUDE.md` ở gốc dự án:
 @AGENTS.md
 
 # Project rules
-- Đọc `docs/GUIDE.md` trước khi làm bất cứ việc gì; giao diện theo `docs/STYLE.md`.
+- Đọc `docs/GUIDE.md` trước khi làm bất cứ việc gì; giao diện theo `docs/STYLE_DESIGN.md`.
 - Next.js 16: dùng `proxy.ts`, không tạo `middleware.ts`.
 - Không ghi secret (mật khẩu, token, connection string) vào code hay `docs/`; dùng `.env`.
 - Chỉ dùng Supabase như PostgreSQL; không dùng Supabase Auth/Storage/Realtime.
@@ -383,3 +383,4 @@ git commit -m "chore: init nextjs, shadcn, prisma"
 |---|---|---|---|
 | 1.0 | 2026-11-09 | Thuan | Bản đầu tiên, các lệnh đã chạy thử với create-next-app 16.4.5, prisma 7.10.1 |
 | 1.1 | 2026-11-11 | Thuan | Trỏ sang skill `design-docs` (thay `brd-to-docs`) |
+| 1.2 | 2026-11-11 | Thuan | Phong cách theo `STYLE_DESIGN.md`, bảng dữ liệu theo `SYSTEM_DESIGN.md` §4 |

@@ -20,8 +20,8 @@ Chuẩn đối chiếu: FDVC-D05 (Auth & Data), FDVC-D06 §7 (go-live), skill `i
 | # | Kiểm tra | Cách kiểm tra | Mức | Script |
 |---|---|---|---|---|
 | B1 | Mọi route handler (trừ `api/auth`, `api/health`) và mọi server action gọi `requireUser()` / `requireRole()` **ở server** | S07 + đọc từng file; hàm bọc riêng (wrapper) cũng được nếu thật sự kiểm tra session | Cao | S07 |
-| B2 | Truy vấn danh sách / chi tiết lọc theo phạm vi dữ liệu của vai trò (của mình / của nhóm / toàn bộ) theo SPEC §3 | Đọc `findMany`, `findUnique`, `update`, `delete`: có `where` theo `ownerId` / `teamId` / `scopeWhere(user)` không. Thử nghĩ: đổi `id` trên link thì sao | Cao | — |
-| B3 | Thao tác chỉ dành cho quản lý / admin (duyệt, xoá, đổi quyền, sửa số tiền) kiểm tra đúng vai trò | Đối chiếu bảng quyền SPEC với `requireRole(...)` | Cao | — |
+| B2 | Truy vấn danh sách / chi tiết lọc theo phạm vi dữ liệu của vai trò (của mình / của nhóm / toàn bộ) theo `SYSTEM_DESIGN.md` §3.4 | Đọc `findMany`, `findUnique`, `update`, `delete`: có `where` theo `ownerId` / `teamId` / `scopeWhere(user)` không. Thử nghĩ: đổi `id` trên link thì sao | Cao | — |
+| B3 | Thao tác chỉ dành cho quản lý / admin (duyệt, xoá, đổi quyền, sửa số tiền) kiểm tra đúng vai trò | Đối chiếu ma trận quyền `SYSTEM_DESIGN.md` §3.3 với `requireRole(...)` | Cao | — |
 | B4 | `proxy.ts` chỉ chuyển hướng nhanh; **không** là nơi duy nhất chặn quyền | Có trang / API nào chỉ dựa vào `proxy.ts` mà không kiểm tra ở server | Cao | — |
 | B5 | Dùng `proxy.ts`, không `middleware.ts` (Next.js 16) | S10 | Trung bình | S10 |
 | B6 | Luồng SSO: kiểm tra `state`, `nonce`, verify `id_token` bằng JWKS (issuer, audience); `returnTo` chỉ nhận đường dẫn tương đối | Đọc `app/api/auth/login|callback` | Cao | — |
@@ -75,7 +75,7 @@ Chuẩn đối chiếu: FDVC-D05 (Auth & Data), FDVC-D06 §7 (go-live), skill `i
 
 ## G. Product Quality — bước người dùng tự thử (P-10)
 
-Sinh danh sách bước thử cụ thể cho người dùng, theo SPEC:
+Sinh danh sách bước thử cụ thể cho người dùng, theo AC ở BRD Phần 5 và màn hình ở `STYLE_DESIGN.md` §2:
 
 - Mỗi trang và nút chính: làm gì, kết quả đúng trông thế nào.
 - Mỗi vai trò: đăng nhập bằng tài khoản thử của vai trò đó, thử xem / sửa dữ liệu của người khác (phải bị chặn).

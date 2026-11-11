@@ -2,7 +2,7 @@
 name: deploy-coolify
 description: Đưa dự án vibecode nội bộ Fado lên bản thật qua Coolify của công ty (deploy.fadoai.com), dẫn dắt người không rành kỹ thuật. Chặn khi chưa có báo cáo pre-release-check hay tag vX.Y; đọc mã nguồn init-project (Dockerfile tự migrate, /api/health, Fado SSO, Prisma) để tự suy cấu hình; trình kế hoạch chờ đồng ý; tạo PostgreSQL riêng trên Coolify (không dùng Supabase), deploy key cho repo GitLab riêng tư, đặt biến môi trường bản thật mà không lộ bí mật, gắn tên miền, theo dõi tới khi trang chạy, ghi docs/releases/DEPLOYMENT.md. Dùng BẤT CỨ KHI NÀO người dùng muốn "đưa lên mạng", "deploy", "phát hành", "go live", "cập nhật bản thật", "deploy lại", "rollback", chạy mẫu P-11, hoặc nhắc tới Coolify, tên miền — kể cả khi không nói tên skill. Thay bản deploy-coolify cũ dựa trên init-web. Không dùng để review code (pre-release-check), đẩy code (publish-to-git), hay cho sản phẩm có người dùng ngoài công ty.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: Thuan
   replaces: deploy-coolify bản tổ chức (dựa trên init-web, Drizzle, Supabase)
   source: fado-vibecode FDVC-D01 §3.6, FDVC-D05, FDVC-D06 §4–8, FDVC-R01 P-11
@@ -39,7 +39,7 @@ Cập nhật bản đã có: xem mục **Triển khai lại** cuối file, ngắ
 ### Bước 0 — Bối cảnh và cổng phát hành
 
 1. **Gốc dự án:** thư mục có `package.json` và `docs/`. Không thấy thì hỏi.
-2. **Phạm vi:** đọc `docs/SPEC.md` hoặc `docs/BRD.md`. Có người dùng ngoài công ty (khách hàng, đối tác) → dừng, giải thích ngoài phạm vi FDVC (FDVC-D05 §5), gợi ý gửi TS.
+2. **Phạm vi:** đọc `docs/SYSTEM_DESIGN.md` (`users_scope`, §2.2) hoặc `docs/BRD.md`. Có người dùng ngoài công ty (khách hàng, đối tác) → dừng, giải thích ngoài phạm vi FDVC (FDVC-D05 §5), gợi ý gửi TS.
 3. **Lần đầu hay cập nhật:** có `docs/releases/DEPLOYMENT.md` → đọc lấy tên ứng dụng, mã (uuid) trên Coolify, tên miền, rồi theo mục **Triển khai lại**.
 4. **Cổng phát hành** — tìm `docs/releases/PRE-RELEASE-*.md` mới nhất:
 

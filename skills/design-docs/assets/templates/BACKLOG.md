@@ -5,12 +5,12 @@ owner: "[Product Owner]"
 created: "[YYYY-MM-DD]"
 updated: "[YYYY-MM-DD]"
 language: "[vi]"
-template: "FDVC-T05 v1.2 — Thuan, 2026-11-11"
+template: "FDVC-T05 v1.3 — Thuan, 2026-11-11"
 ---
 
 # BACKLOG — [Tên project]
 
-> Gợi ý: project nhỏ hoặc personal chỉ cần format Lite dưới đây. Thay toàn bộ nội dung file bằng format Lite và bỏ các section còn lại.
+> Gợi ý: dự án cá nhân (một người dùng cho chính mình) có thể dùng format Lite dưới đây khi người dùng muốn. Thay toàn bộ nội dung file bằng format Lite và bỏ các section còn lại.
 >
 > ```markdown
 > ## Done
@@ -25,7 +25,7 @@ template: "FDVC-T05 v1.2 — Thuan, 2026-11-11"
 
 - **Session start:** đọc `GUIDE.md`, kiểm tra git status, đọc §1 và §2.
 - **During session:** cập nhật task status ngay khi bắt đầu và khi xong; điều chưa verify ghi ngay dưới task.
-- **Milestone end:** đạt Definition of Done (`DESIGN.md` §12), commit, cập nhật §1 và §7.
+- **Milestone end:** đạt Definition of Done (`SYSTEM_DESIGN.md` §6.9), commit, cập nhật §1 và §7.
 
 | Convention | Values |
 |---|---|
@@ -49,22 +49,22 @@ template: "FDVC-T05 v1.2 — Thuan, 2026-11-11"
 
 ## 3. Phase 1
 
-Definition of Done chung: `DESIGN.md` §12.
+Definition of Done chung: `SYSTEM_DESIGN.md` §6.9.
 
 ### Epic M0 — Project Setup
 
 | ID | Task | Feature | Priority | Size | Depends on | Status |
 |---|---|---|---|---|---|---|
-| M0-01 | Scaffold project bằng `init-project`, chốt `STYLE.md` | — | P0 | S | — | todo |
-| M0-02 | Setup dev database và initial migration | — | P0 | S | M0-01 | todo |
+| M0-01 | Scaffold project bằng `init-project`, áp dụng `STYLE_DESIGN.md` | — | P0 | S | — | todo |
+| M0-02 | Setup dev database và initial migration (bảng người dùng, `SYSTEM_DESIGN.md` §4) | — | P0 | S | M0-01 | todo |
 
 ### Epic M1 — [UC-001 Tên use case]
 
-> Gợi ý: mỗi epic là một use case (hoặc nhóm use case liên quan). Mỗi task là một lát cắt nghiệm thu được, ghi các AC phải đạt.
+> Gợi ý: mỗi epic là một use case (hoặc nhóm use case liên quan). Mỗi task là một lát cắt nghiệm thu được, ghi các AC phải đạt và thành phần thiết kế (API, SCR) theo `SYSTEM_DESIGN.md` §7.1.
 
 | ID | Task | Feature | Priority | Size | Depends on | Status |
 |---|---|---|---|---|---|---|
-| M1-01 | [Màn hình gửi đơn + chặn vượt ngày phép (AC-001, AC-002; BR-001)] | [FR-001] | P0 | M | M0-02 | todo |
+| M1-01 | [Màn hình gửi đơn + chặn vượt ngày phép (AC-001, AC-002; BR-001; API-001, SCR-002)] | [FR-001] | P0 | M | M0-02 | todo |
 
 ## 4. Phase 2
 
@@ -92,7 +92,7 @@ Definition of Done chung: `DESIGN.md` §12.
 
 | Date | Change | Rationale | Decision |
 |---|---|---|---|
-| [YYYY-MM-DD] | [Mô tả] | [Lý do] | [D-xxx] |
+| [YYYY-MM-DD] | [Mô tả] | [Lý do] | [ADR-xxx] |
 
 ## 9. Open Questions
 

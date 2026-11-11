@@ -3,7 +3,7 @@ title: Hướng dẫn Vibecoding
 doc_id: FDVC-G01
 audience: User vibecode — người làm nghiệp vụ, không cần biết lập trình
 author: Thuan
-version: 1.7
+version: 1.8
 created: 2026-11-05
 updated: 2026-11-11
 status: Ban hành
@@ -138,7 +138,7 @@ flowchart TD
   D2[/"PROJECT_CHARTER.md · BRD.md<br/>TRACEABILITY.md"/]:::doc
   G2{"Bạn đọc, các bên ký"}:::you
   S3["③ design-docs<br/>hỗ trợ kỹ thuật chạy, rà phần kỹ thuật"]:::ai
-  D3[/"SPEC · DESIGN · BACKLOG<br/>chia theo từng chức năng"/]:::doc
+  D3[/"SYSTEM_DESIGN · STYLE_DESIGN · BACKLOG<br/>chia theo từng chức năng"/]:::doc
   S4["④ init-project<br/>khung trang, đăng nhập, menu"]:::ai
   S5["⑤ Làm từng chức năng<br/>'Làm chức năng gửi đơn' · 'Tới đâu rồi?' · 'Tiếp tục'"]:::you
   CH{"Muốn thêm<br/>yêu cầu?"}:::you
@@ -225,16 +225,16 @@ Hỗ trợ kỹ thuật dùng skill `design-docs` sinh hồ sơ thiết kế tro
 
 | File | Nội dung | Việc của bạn |
 |---|---|---|
-| `SPEC.md` | Nghiệp vụ: người dùng, tình huống sử dụng, chức năng, quy tắc | **Xác nhận** đúng nghiệp vụ |
+| `STYLE_DESIGN.md` | Giao diện: phong cách, danh sách màn hình, màu chủ đạo, quy ước hiển thị | **Chọn màu** và xác nhận các màn hình đúng cách bạn làm việc |
 | `BACKLOG.md` | Danh sách việc theo từng tình huống sử dụng: đã làm, đang làm, sẽ làm, việc chờ bạn | Đọc đầu mỗi phiên |
-| `DESIGN.md`, `DECISIONS.md` | Thiết kế kỹ thuật, nhật ký quyết định | Hỗ trợ kỹ thuật rà; bạn trả lời các mục "Cần chủ dự án xác nhận" |
+| `SYSTEM_DESIGN.md` | Thiết kế hệ thống: cách chia phần mềm, ai được làm gì, dữ liệu lưu thế nào, các quyết định kỹ thuật | Hỗ trợ kỹ thuật rà; bạn trả lời các quyết định "cần chủ dự án xác nhận" khi AI hỏi |
 | `AGENT.md`, `GUIDE.md` | Quy tắc làm việc và thứ tự đọc dành cho AI | Không cần sửa |
 
 > Quyết định liên quan đến chi phí, bảo mật hoặc dữ liệu thật: hỏi hỗ trợ kỹ thuật trước khi đồng ý.
 
 ### Bước 4. Dựng nền tảng
 
-1. Yêu cầu AI **dùng skill `init-project`**. Skill chỉ dựng phần nền: khung trang, phong cách giao diện, đăng nhập bằng tài khoản công ty, menu đủ các mục (mục chưa làm hiện "sắp có"). Bạn chọn màu chủ đạo; phong cách được ghi vào `docs/STYLE.md` để mọi lần sửa sau giữ đúng giao diện.
+1. Yêu cầu AI **dùng skill `init-project`**. Skill chỉ dựng phần nền: khung trang, phong cách giao diện, đăng nhập bằng tài khoản công ty, menu đủ các mục (mục chưa làm hiện "sắp có"). Giao diện làm đúng theo `docs/STYLE_DESIGN.md`; nếu bạn chưa chọn màu chủ đạo, AI sẽ hỏi bạn ở bước này. Mọi lần sửa sau giữ đúng giao diện đó.
 2. **Mở bản chạy thử trên máy** (địa chỉ dạng `http://localhost:3000`), đăng nhập thử bằng từng vai trò.
 
 Bước này cố ý không làm chức năng nghiệp vụ: dựng tất cả một lúc sẽ rất lâu, dễ hỏng và khó nghiệm thu. Chức năng làm ở bước 5, từng cái một.
@@ -500,3 +500,4 @@ Mức độ ảnh hưởng: [một người / nhiều người / ngưng hoạt �
 | 1.5 | 2026-11-10 | Thuan | Mục 3: trường hợp dừng duy nhất là việc trái pháp luật; gợi ý chuẩn bị số liệu (giờ công, sai sót, mục tiêu) để AI đánh giá giá trị công cụ |
 | 1.6 | 2026-11-11 | Thuan | Mục 4 theo quy trình mới: nêu nhu cầu bằng lời hoặc gửi yêu cầu có sẵn → bản đề xuất (`handle-requirements`, hỗ trợ kỹ thuật thẩm định) → ký Charter và BRD (`generate-docs`) → thiết kế (`design-docs`, hỗ trợ kỹ thuật đọc phần kỹ thuật) → dựng nền (`init-project`) → làm từng chức năng bằng câu nói tự nhiên → phát hành |
 | 1.7 | 2026-11-11 | Thuan | Mục 4 thêm sơ đồ hoạt động (Mermaid) của sáu bước và vòng bổ sung yêu cầu; bảng "Bắt đầu từ đâu" theo loại đầu vào (ý tưởng, yêu cầu thô, phiếu FDVC-T08, file đang dùng); ví dụ một yêu cầu thô và cách AI phản hồi |
+| 1.8 | 2026-11-11 | Thuan | Mục 3: hồ sơ thiết kế mới `SYSTEM_DESIGN.md`, `STYLE_DESIGN.md` (thay SPEC, DESIGN, DECISIONS, STYLE); bạn duyệt giao diện thay cho xác nhận SPEC |

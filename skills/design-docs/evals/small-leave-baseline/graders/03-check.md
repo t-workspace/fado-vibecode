@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-SPEC.md §6 có F-01 đến F-04 đúng ID, và §7 có BR-01 với ví dụ còn 2 ngày, xin 3 ngày → báo lỗi.
+SYSTEM_DESIGN.md §2.3 có F-01 đến F-04 đúng ID, và §2.7 có BR-01 kèm nơi kiểm soát phía server khi xin quá số ngày còn lại.

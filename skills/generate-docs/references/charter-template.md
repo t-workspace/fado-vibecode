@@ -75,7 +75,7 @@ standard: FDVC-S03
 | Mốc | Chuyển giao | Ngày dự kiến | Điều kiện qua mốc |
 |---|---|---|---|
 | M1 Thống nhất | DL-01 | [...] / [Chưa xác nhận] | Charter, BRD Approved |
-| M2 Thiết kế | SPEC, DESIGN, BACKLOG | [...] | Technical Supporter xác nhận |
+| M2 Thiết kế | SYSTEM_DESIGN, STYLE_DESIGN, BACKLOG | [...] | Technical Supporter xác nhận |
 | M3 Phát hành Phase 1 | DL-02 | [...] | UAT đạt, không còn lỗi mức Cao |
 | M4 Đo kết quả | Báo cáo MOV | [...] | Có số liệu BO-xx |
 

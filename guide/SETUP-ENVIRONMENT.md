@@ -3,7 +3,7 @@ title: Project Folder & Environment Setup
 doc_id: FDVC-G02
 audience: User vibecode — làm một lần trước dự án đầu tiên
 author: Thuan
-version: 1.2
+version: 1.3
 created: 2026-11-09
 updated: 2026-11-11
 status: Draft
@@ -39,7 +39,7 @@ related: [FDVC-G01 HUONG-DAN-VIBECODING, FDVC-G03 PROJECT-INIT, FDVC-K01 Skill C
 
 Thư mục dự án là **việc đầu tiên**, làm trước cả khi viết BRD:
 
-- Skill `handle-requirements` lưu bản đề xuất vào `docs/PROPOSAL.md` **ngay trong thư mục bạn đang mở**; các tài liệu sau (Charter, BRD, SPEC…) cũng nằm trong `docs/` này.
+- Skill `handle-requirements` lưu bản đề xuất vào `docs/PROPOSAL.md` **ngay trong thư mục bạn đang mở**; các tài liệu sau (Charter, BRD, thiết kế hệ thống…) cũng nằm trong `docs/` này.
 - Sau đó mã nguồn được tạo **ngay trong chính thư mục này**, cạnh `docs/`.
 - **Một thư mục = một dự án = một kho GitLab = một ứng dụng trên Coolify.** Tên thư mục cũng là tên dự án ở mọi nơi.
 
@@ -85,7 +85,7 @@ Sau khi khởi tạo mã nguồn ([PROJECT-INIT.md](PROJECT-INIT.md)), thư mụ
 
 ```
 fanaro-erp\
-├── docs\        BRD.md, SPEC.md, DESIGN.md, BACKLOG.md…
+├── docs\        BRD.md, SYSTEM_DESIGN.md, STYLE_DESIGN.md, BACKLOG.md…
 ├── app\         các trang web
 ├── prisma\      cấu trúc dữ liệu
 ├── .env         thông tin kết nối bí mật (không đưa lên git)
@@ -286,3 +286,4 @@ Cộng thêm: đăng nhập được Fado SSO, GitLab công ty và supabase.com.
 | 1.0 | 2026-11-09 | Thuan | Bản đầu tiên: thư mục dự án, cài đặt môi trường, tài khoản |
 | 1.1 | 2026-11-09 | Thuan | Thêm `pre-release-check` vào danh sách skill tối thiểu |
 | 1.2 | 2026-11-11 | Thuan | Skill tối thiểu và ví dụ gọi skill theo quy trình mới (`handle-requirements`; Supporter dùng `generate-docs`, `design-docs`) |
+| 1.3 | 2026-11-11 | Thuan | Tên hồ sơ thiết kế mới trong `docs/`: `SYSTEM_DESIGN.md`, `STYLE_DESIGN.md` |

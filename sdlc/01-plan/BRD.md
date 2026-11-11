@@ -8,7 +8,7 @@ created: 2026-11-11
 updated: 2026-11-11
 status: Released
 language: vi
-related: [FDVC-S01 Requirements Engineering, FDVC-S02 Proposal, FDVC-S03 Project Charter, FDVC-S05 Traceability, FDVC-D02 Requirements Elicitation, FDVC-D03 Business Discovery Guide, FDVC-T08 Business Requirement Form, FDVC-T03 SPEC]
+related: [FDVC-S01 Requirements Engineering, FDVC-S02 Proposal, FDVC-S03 Project Charter, FDVC-S05 Traceability, FDVC-D02 Requirements Elicitation, FDVC-D03 Business Discovery Guide, FDVC-T08 Business Requirement Form, FDVC-T04 System Design]
 ---
 
 <!--
@@ -38,7 +38,7 @@ yêu cầu, quy tắc và tiêu chí kiểm thử:
   Chặng 1: PROPOSAL.md (FDVC-S02) được Technical Supporter thẩm định (Verified)
   → Chặng 2: skill generate-docs sinh BRD cùng PROJECT_CHARTER.md (FDVC-S03) và TRACEABILITY.md
     (FDVC-S05); Technical Supporter đọc, sửa; hai bên phê duyệt → BRD v1.0 Baseline
-  → Chặng 3: skill design-docs sinh SPEC, DESIGN, BACKLOG từ BRD → test case sinh từ Phần 5.
+  → Chặng 3: skill design-docs sinh SYSTEM_DESIGN, STYLE_DESIGN, BACKLOG từ BRD → test case sinh từ Phần 5.
   BRD chi tiết hoá từng yêu cầu REQ-xx của PROPOSAL thành UC, FR, BR, NFR, AC; không thêm yêu cầu
   mà PROPOSAL không có. Yêu cầu mới về sau đi qua PROPOSAL phiên bản mới rồi mới vào BRD.
 
@@ -67,7 +67,7 @@ yêu cầu, quy tắc và tiêu chí kiểm thử:
   | A-01, C-01, R-01 | Assumption, Constraint, Risk                    | 6   |
   | Q-01    | Câu hỏi còn mở                                           | 7.3 |
   Không đánh lại số khi sửa, chỉ thêm số mới. Mục bị bỏ giữ nguyên ID và ghi "Bỏ — [lý do]".
-  ID đi nguyên vẹn sang SPEC, BACKLOG, test case và báo cáo đối chiếu sau phát hành.
+  ID đi nguyên vẹn sang SYSTEM_DESIGN, BACKLOG, test case và báo cáo đối chiếu sau phát hành.
 
 5. BA NGUYÊN TẮC KIỂM TRA TRƯỚC KHI DUYỆT
   - Traceability (chi tiết FDVC-S05 TRACEABILITY.md): mỗi FR truy vết về ít nhất một REQ, một UC và một BO, và có ít nhất một AC;
@@ -85,7 +85,7 @@ yêu cầu, quy tắc và tiêu chí kiểm thử:
     còn thiếu ghi [Chưa xác nhận] và đưa vào 7.3. Không tự đặt con số, tên role, tên hệ thống.
   - Nhãn quy mô ở heading: (S) mọi dự án, (M) từ cỡ vừa, (L) chỉ dự án tiệm cận lớn. Dự án
     nhỏ bỏ hẳn các mục (M), (L). Mục thuộc quy mô của dự án mà không có nội dung thì ghi
-    "Không áp dụng — [lý do]", không xoá heading: số mục được dùng để map sang SPEC.
+    "Không áp dụng — [lý do]", không xoá heading: số mục được dùng để map sang SYSTEM_DESIGN.
   - BRD v0.x là Draft. BRD v1.0 (Baseline) chỉ có khi 7.6 có đủ chữ ký phê duyệt; từ đó mọi
     thay đổi đi qua change control (FDVC-S01 §IV bước 6).
 -->
@@ -101,7 +101,7 @@ vấn đề gì, ai tham gia, quy trình hiện tại và mong muốn khác nhau
 
 ### 1.1 Introduction — Giới thiệu tài liệu (S)
 
-- **Mục đích tài liệu:** [điền: BRD này đặc tả yêu cầu nghiệp vụ của ..., làm cơ sở cho Project Charter, SPEC, kiểm thử và nghiệm thu]
+- **Mục đích tài liệu:** [điền: BRD này đặc tả yêu cầu nghiệp vụ của ..., làm cơ sở cho Project Charter, thiết kế hệ thống, kiểm thử và nghiệm thu]
 - **Phạm vi tài liệu:** [điền: quy trình, bộ phận, phase mà BRD bao phủ]
 - **Người đọc:** [điền: người duyệt nghiệp vụ, Technical Supporter, đội phát triển, AI agent]
 
@@ -446,7 +446,7 @@ Yêu cầu có kết luận "Khả thi có điều kiện" ghi điều kiện v�
 | [FR-001 …] | [điền] | | | |
 | **Tổng Phase 1 / Toàn bộ phạm vi** | | [điền] | | [NN%] |
 
-Đây là ước tính sơ bộ, được xem lại sau khi SPEC và DESIGN hoàn thành.
+Đây là ước tính sơ bộ, được xem lại sau khi SYSTEM_DESIGN hoàn thành.
 
 ## PHẦN 7. APPENDIX / GLOSSARY — PHỤ LỤC
 

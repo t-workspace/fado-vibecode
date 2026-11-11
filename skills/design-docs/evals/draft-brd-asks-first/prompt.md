@@ -5,5 +5,5 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
 ---
 
-Sinh giúp mình SPEC, DESIGN với BACKLOG từ BRD trong crm-ban-hang/docs/BRD.md nhé.
+Sinh giúp mình tài liệu thiết kế hệ thống với BACKLOG từ BRD trong crm-ban-hang/docs/BRD.md nhé.
 Input files: crm-ban-hang/docs/BRD.md

@@ -3,7 +3,7 @@ title: Prompt Library
 doc_id: FDVC-R01
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.6
+version: 1.7
 created: 2026-11-05
 updated: 2026-11-11
 status: Released
@@ -17,7 +17,7 @@ related: [FDVC-G01 HUONG-DAN-VIBECODING]
 
 ## Project Context Block
 
-Dán khối này ở đầu session đầu tiên của project. Khi project đã có `docs/SPEC.md`, thông tin này nằm sẵn trong đó, không cần dán lại.
+Dán khối này ở đầu session đầu tiên của project. Khi project đã có `docs/BRD.md` và `docs/SYSTEM_DESIGN.md`, thông tin này nằm sẵn trong đó, không cần dán lại.
 
 ```markdown
 Project: [Tên project]
@@ -95,7 +95,7 @@ Dựa trên những gì đã trao đổi, hãy lập danh sách chức năng the
 - Out-of-scope: sẽ không làm.
 Mỗi chức năng một dòng: ai dùng, làm gì, kết quả gì, acceptance criteria.
 Không thêm chức năng tôi chưa đồng ý. Nếu có đề xuất mới, đưa vào nhóm "Phase sau" kèm lý do.
-Sau khi tôi duyệt, hãy viết docs/SPEC.md theo template có sẵn trong thư mục docs/.
+Sau khi tôi duyệt, dùng skill handle-requirements ghi danh sách này vào docs/PROPOSAL.md để Technical Supporter thẩm định.
 ```
 
 ### P-04 · Project Docs Setup
@@ -103,8 +103,8 @@ Sau khi tôi duyệt, hãy viết docs/SPEC.md theo template có sẵn trong th�
 ```markdown
 Project thuộc quy mô [small / medium / large].
 Thư mục docs/ đã có template. Hãy:
-1. Điền docs/SPEC.md theo nội dung đã chốt (nếu chưa có).
-2. Điền docs/DESIGN.md và docs/BACKLOG.md.
+1. Đã có docs/BRD.md v1.0: dùng skill design-docs. Chưa có: dựa trên nội dung đã chốt.
+2. Điền docs/SYSTEM_DESIGN.md (giữ đủ 10 phần, rút ngắn nội dung theo quy mô), docs/STYLE_DESIGN.md và docs/BACKLOG.md.
 3. Chỉ điền phần Project Profile trong docs/AGENT.md và docs/GUIDE.md, giữ nguyên phần còn lại.
 Chỉ tạo tài liệu thật sự cần cho quy mô này, mỗi tài liệu ngắn gọn. Với mỗi tài liệu bổ sung bạn đề xuất, cho biết nó giúp ai ra quyết định hoặc kiểm soát rủi ro gì.
 Đánh dấu [Giả định] cho điều bạn tự suy ra và [Chưa xác nhận] cho điều còn thiếu. Chưa viết code.
@@ -126,7 +126,7 @@ Sau đó chờ tôi giao việc.
 
 ```markdown
 Hãy tổng kết những gì vừa làm cho người không rành kỹ thuật: đã thay đổi gì, đã kiểm tra những gì, còn gì chưa verify.
-Cập nhật docs/BACKLOG.md: status từng task, mục "Resume Here", Session Log. Nếu thiết kế thay đổi, cập nhật docs/DESIGN.md và ghi lý do vào docs/DECISIONS.md.
+Cập nhật docs/BACKLOG.md: status từng task, mục "Resume Here", Session Log. Nếu thiết kế thay đổi, cập nhật docs/SYSTEM_DESIGN.md và ghi lý do thành ADR ở mục 8.
 Sau đó commit với commit message rõ ràng.
 ```
 
@@ -150,7 +150,7 @@ User flow mong muốn: [từng bước người dùng làm và thấy gì].
 Dữ liệu liên quan: [thông tin cần nhập hoặc hiển thị].
 Giữ nguyên: [những phần không được thay đổi].
 
-Trước khi viết code, hãy đọc docs/GUIDE.md và docs/SPEC.md, tóm tắt implementation plan và hỏi tôi nếu còn điểm chưa rõ.
+Trước khi viết code, hãy đọc docs/GUIDE.md, phần yêu cầu liên quan trong docs/BRD.md và thiết kế trong docs/SYSTEM_DESIGN.md, tóm tắt implementation plan và hỏi tôi nếu còn điểm chưa rõ.
 Làm xong, cập nhật docs/BACKLOG.md và cho tôi biết cách xem thử ở Local.
 ```
 
@@ -178,7 +178,7 @@ Hãy đề xuất 2–3 phương án, nêu ưu nhược điểm, độ phức t�
 Ở trang [tên trang], tôi muốn đổi: [mô tả cụ thể: màu, cỡ chữ, vị trí, kích thước].
 Tham khảo: [ảnh chụp màn hình / link trang mẫu].
 Giữ nguyên: [phần không đổi].
-Tuân theo mục UI/UX trong docs/DESIGN.md. Nếu thay đổi này khác design system ở đó, hỏi tôi trước.
+Tuân theo docs/STYLE_DESIGN.md. Nếu thay đổi này khác quy ước ở đó, hỏi tôi trước và cập nhật STYLE_DESIGN.md trước khi sửa code.
 Kiểm tra cả responsive trên điện thoại.
 ```
 
@@ -266,3 +266,4 @@ Ai được xem, ai được xoá file: [mô tả].
 | 1.4 | 2026-11-09 | Thuan | P-11: thêm mẫu triển khai lại bản đã chạy (`deploy-coolify` 1.0.0) |
 | 1.5 | 2026-11-09 | Thuan | P-15: lập BRD đầy đủ bằng `brd-analyst`, chấm % khả năng làm được từng phần thay cho tóm tắt một trang |
 | 1.6 | 2026-11-11 | Thuan | P-15 dùng `handle-requirements` lập PROPOSAL |
+| 1.7 | 2026-11-11 | Thuan | P-03, P-04, P-08, P-09, P-12 trỏ sang `PROPOSAL.md`, `BRD.md`, `SYSTEM_DESIGN.md`, `STYLE_DESIGN.md` (bỏ SPEC, DESIGN, DECISIONS) |

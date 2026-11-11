@@ -108,7 +108,7 @@ ro chính của dự án. -->
 | Mốc (milestone) | Chuyển giao | Ngày dự kiến | Điều kiện qua mốc |
 |---|---|---|---|
 | M1 Thống nhất | DL-01 | DD/MM/YYYY | Charter và BRD Approved |
-| M2 Thiết kế | SPEC, DESIGN, BACKLOG | DD/MM/YYYY | Technical Supporter xác nhận |
+| M2 Thiết kế | SYSTEM_DESIGN, STYLE_DESIGN, BACKLOG | DD/MM/YYYY | Technical Supporter xác nhận |
 | M3 Phát hành Phase 1 | DL-02 | DD/MM/YYYY | UAT đạt, không còn lỗi mức Cao |
 | M4 Đo kết quả | Báo cáo MOV | DD/MM/YYYY | Có số liệu BO-xx |
 

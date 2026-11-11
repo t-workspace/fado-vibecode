@@ -66,7 +66,7 @@ Mặc định **không**: dữ liệu ở Supabase là dữ liệu thử. Chỉ 
 
 ## 5. Bước tự thử trên bản thật (Bước 9)
 
-Đưa người dùng danh sách ngắn, theo vai trò trong SPEC:
+Đưa người dùng danh sách ngắn, theo vai trò trong `SYSTEM_DESIGN.md` §3.2 (hoặc BRD 2.1.1):
 
 1. Mở `https://<tên-miền>` → thấy trang đăng nhập công ty, ổ khoá HTTPS trên thanh địa chỉ.
 2. Người trong `ADMIN_EMAILS` đăng nhập → vào được trang quản trị người dùng.

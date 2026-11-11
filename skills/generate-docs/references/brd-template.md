@@ -2,7 +2,7 @@
 
 Cấu trúc BRD 7 phần theo chuẩn FDVC-S04 (`sdlc/01-plan/BRD.md`), co giãn theo ba quy mô. BRD chi tiết hoá từng `REQ-xx` của PROPOSAL đã Verified thành UC, FR, BR, NFR, AC; không thêm yêu cầu mà PROPOSAL không có (nguồn từng mục ở [mapping.md](mapping.md)). Mỗi mục có nhãn: **[S]** có ở mọi quy mô, **[M]** từ cỡ vừa, **[L]** chỉ khi tiệm cận lớn. Mục có nhãn cao hơn quy mô dự án thì **bỏ hẳn** (giữ nguyên số của các mục còn lại để ID không lệch); mục thuộc quy mô mà không có nội dung thì ghi `Không áp dụng — [lý do]`, đừng để trống. Dự án S thường dài 2–4 trang, M 5–10 trang, L 10–18 trang.
 
-Giữ nguyên số mục và heading: chúng được dùng để map sang `SPEC.md` và để đối chiếu với sản phẩm thật sau khi deploy.
+Giữ nguyên số mục và heading: chúng được dùng để map sang `SYSTEM_DESIGN.md` và để đối chiếu với sản phẩm thật sau khi deploy.
 
 ## Mục lục
 - Ba câu hỏi BRD phải trả lời
@@ -66,7 +66,7 @@ standard: FDVC-S04
 ## PHẦN 1. ĐẶC TẢ YÊU CẦU DỰ ÁN
 
 ### 1.1 Introduction — Giới thiệu tài liệu [S]
-- **Mục đích tài liệu:** [Một câu: BRD đặc tả yêu cầu nghiệp vụ của … làm cơ sở cho SPEC, kiểm thử và nghiệm thu]
+- **Mục đích tài liệu:** [Một câu: BRD đặc tả yêu cầu nghiệp vụ của … làm cơ sở cho thiết kế hệ thống, kiểm thử và nghiệm thu]
 - **Phạm vi tài liệu:** [Quy trình, bộ phận, phase BRD bao phủ]
 
 | Mục | Nội dung |

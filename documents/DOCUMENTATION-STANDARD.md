@@ -3,7 +3,7 @@ title: Project Documentation Standard
 doc_id: FDVC-D04
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 1.3
+version: 1.4
 created: 2026-11-05
 updated: 2026-11-11
 status: Released
@@ -27,13 +27,11 @@ related: [FDVC-T00 Project Docs Template, FDVC-D02]
 | `TRACEABILITY.md` | Mọi project | C, G | AI cập nhật suốt dự án, Supporter rà |
 | `GUIDE.md` | Mọi project | — | AI agent, user |
 | `AGENT.md` | Mọi project | — | AI agent |
-| `SPEC.md` | Mọi project | A, B, C | User approve, AI draft |
-| `DESIGN.md` | Mọi project (project nhỏ chỉ cần vài section) | D, E | AI draft, Supporter review |
-| `STYLE.md` | Mọi project có giao diện (Web app, PWA, landing page) | D | AI draft theo preset loại hình (skill `init-project`), user chọn màu và approve |
-| `BACKLOG.md` | Mọi project (lite hoặc full) | F, G | AI cập nhật, user theo dõi |
-| `DECISIONS.md` | Project cỡ vừa trở lên, nhiều session | E | AI ghi, user và Supporter approve |
-| `DATABASE.md`, `API.md` | Khi `DESIGN.md` quá dài (thường trên 10 bảng hoặc trên 20 endpoint) | E | AI agent, Supporter |
-| `INTEGRATIONS.md` | Có tích hợp hệ thống bên ngoài | E | AI agent, Supporter |
+| `SYSTEM_DESIGN.md` | Mọi project (S: đủ 10 phần, viết ngắn) | B, C, E, G | AI draft (`design-docs`), Supporter review và approve |
+| `STYLE_DESIGN.md` | Mọi project có giao diện (Web app, PWA, landing page, game) | D | AI draft theo loại hệ thống (`design-docs`), user chọn màu và approve; `init-project` áp dụng vào code |
+| `BACKLOG.md` | Mọi project (full; lite chỉ cho dự án cá nhân) | F, G | AI cập nhật, user theo dõi |
+| `DATABASE_DESIGN.md`, `API_DESIGN.md`, `SECURITY_DESIGN.md`, `decisions/ADR-xxx.md` | Chỉ khi dự án rất lớn và phần đó vượt ngưỡng (trên 30 bảng, trên 60 endpoint, trên 15 ADR, hoặc yêu cầu tuân thủ riêng); tách khỏi `SYSTEM_DESIGN.md`, giữ nguyên số mục | E | AI agent, Supporter |
+| `INTEGRATIONS.md` | Tích hợp nhiều hệ thống, phiếu tích hợp quá dài để nằm ở `SYSTEM_DESIGN.md` §2.8 | E | AI agent, Supporter |
 | `TEST-PLAN.md`, `UAT.md` | Sản phẩm large-scale hoặc nhiều bộ phận cùng dùng | G | Supporter, user |
 | `RUNBOOK.md` | Sản phẩm đã go-live, có người vận hành | G | Supporter |
 
@@ -43,13 +41,13 @@ related: [FDVC-T00 Project Docs Template, FDVC-D02]
 
 | Group | Name | Purpose | Artifacts | Owner | Stored in |
 |---|---|---|---|---|---|
-| **A** | Product Discovery & Business Understanding | Hiểu đang xây gì và vì sao. **Nền móng của mọi tài liệu và source code phía sau** | Product Vision, Problem Statement, Business Context, User & Persona, Use Cases, Product Scope, Product Classification | User | `SPEC.md` §1–5 |
-| **B** | Domain & Business Logic | Mô tả nghiệp vụ. **Ảnh hưởng trực tiếp tới complexity**: càng nhiều business rule càng nhiều effort build và test | Business Rules, As-is Process, Domain Glossary | User | `SPEC.md` §2, 7, 9 |
-| **C** | Product & Functional Specification | Đặc tả feature và behavior của từng feature | Feature List, User Stories, Acceptance Criteria, Data Requirements, Reporting & Export, Notifications `[Đề xuất — Supporter xác nhận]` | User và AI | `SPEC.md` §6, 8 |
-| **D** | UI/UX & Design | Giữ UI consistency giữa các session. **Rất nên có khi build Web app hoặc PWA** | Design Guideline, Design System, Information Architecture, Sitemap, User Flow, Wireframe, UI Specification, Component Library | User và AI | `DESIGN.md` §9 |
-| **E** | Technical Architecture | Cho người có chuyên môn kiểm soát technical solution. Sinh ra sau khi AI scaffold, ở giai đoạn implementation | System Architecture, Technology Stack, Database Design, API Specification, Integration Design, Security Architecture, ADR | AI và Supporter | `DESIGN.md` §1–8, 10; `DECISIONS.md` |
+| **A** | Product Discovery & Business Understanding | Hiểu đang xây gì và vì sao. **Nền móng của mọi tài liệu và source code phía sau** | Product Vision, Problem Statement, Business Context, User & Persona, Use Cases, Product Scope, Product Classification | User | `BRD.md` Phần 1, 2.1–2.2 |
+| **B** | Domain & Business Logic | Mô tả nghiệp vụ. **Ảnh hưởng trực tiếp tới complexity**: càng nhiều business rule càng nhiều effort build và test | Business Rules, As-is Process, Domain Glossary | User | `BRD.md` 1.6, Phần 3, 7.1; nơi kiểm soát quy tắc ở `SYSTEM_DESIGN.md` §2.7 |
+| **C** | Product & Functional Specification | Đặc tả feature và behavior của từng feature | Feature List, User Stories, Acceptance Criteria, Data Requirements, Reporting & Export, Notifications `[Đề xuất — Supporter xác nhận]` | User và AI | `BRD.md` 2.3, Phần 5; thiết kế chức năng ở `SYSTEM_DESIGN.md` §2.3 |
+| **D** | UI/UX & Design | Giữ UI consistency giữa các session. **Rất nên có khi build Web app hoặc PWA** | Design Guideline, Design System, Information Architecture, Sitemap, User Flow, Wireframe, UI Specification, Component Library | User và AI | `STYLE_DESIGN.md` |
+| **E** | Technical Architecture | Cho người có chuyên môn kiểm soát technical solution. Sinh ở giai đoạn Design (`design-docs`); `init-project` bổ sung phiên bản và cấu trúc thực tế | System Architecture, Technology Stack, Database Design, API Specification, Integration Design, Security Architecture, ADR | AI và Supporter | `SYSTEM_DESIGN.md` §1–6, §8 (ADR) |
 | **F** | Development & Implementation | Theo dõi implementation: AI build, user theo dõi và ra quyết định | Milestones, tasks, session log, blockers | AI, user, Supporter | `BACKLOG.md` |
-| **G** | Quality Assurance & Operations | Bảo đảm quality và vận hành. Project nào cũng cần, khác nhau ở số test case và mức documentation | Test Strategy, Test Cases, UAT Checklist, Definition of Done, Error Handling, Monitoring, Backup & Recovery, Maintenance Guide | Tất cả | `DESIGN.md` §12, `BACKLOG.md`; file riêng khi project lớn |
+| **G** | Quality Assurance & Operations | Bảo đảm quality và vận hành. Project nào cũng cần, khác nhau ở số test case và mức documentation | Test Strategy, Test Cases, UAT Checklist, Definition of Done, Error Handling, Monitoring, Backup & Recovery, Maintenance Guide | Tất cả | `SYSTEM_DESIGN.md` §6.9, `BACKLOG.md`, `TRACEABILITY.md`; file riêng khi project lớn |
 
 **Group B examples:**
 - Business rule: "Đơn hàng trên 10 triệu đồng phải có quản lý duyệt."
@@ -73,9 +71,9 @@ Mức chi tiết tuỳ quy mô (S / M / L theo BRD) và mức độ ảnh hưở
 | A | Một đoạn goal, 1–3 use case | Đủ các mục, mỗi mục vài dòng | Đầy đủ, trưởng bộ phận sign-off |
 | B | Gần như bỏ qua, chỉ vài use case | Các business rule chính | Đầy đủ, review cùng domain expert |
 | C | Feature list | Feature list kèm behavior từng feature | Đặc tả chi tiết, có acceptance criteria |
-| D | Bỏ qua, hoặc vài dòng về style | Design System cơ bản và main user flows | Đầy đủ, gồm wireframe và UI Specification |
-| E | AI tự lo | AI sinh, Supporter review khi cần | Đầy đủ, Supporter review và approve, đặc biệt security |
-| F | `BACKLOG.md` lite | `BACKLOG.md` full, progress review định kỳ | Theo dõi và đối chiếu thường xuyên với Supporter |
+| D | `STYLE_DESIGN.md` lõi viết ngắn, một phần mở rộng theo loại hệ thống | Đủ lõi: design tokens, danh sách màn hình, main user flows | Đầy đủ, nhiều phần mở rộng; wireframe khi cần |
+| E | `SYSTEM_DESIGN.md` đủ 10 phần, viết ngắn; Supporter rà nhanh | Đủ, Supporter review | Đầy đủ, §2 theo module; Supporter review và approve, đặc biệt security; chỉ tách file khi vượt ngưỡng |
+| F | `BACKLOG.md` full, ít epic (lite chỉ cho dự án cá nhân) | `BACKLOG.md` full, progress review định kỳ | Theo dõi và đối chiếu thường xuyên với Supporter |
 | G | Tự test vài lần | Vài test case chính, UAT Checklist ngắn, Definition of Done | Test Strategy, Test Cases, UAT, monitoring, backup, maintenance đầy đủ |
 
 Prompt để AI chọn đúng level: **P-04** trong [PROMPT-LIBRARY.md](../references/PROMPT-LIBRARY.md).
@@ -84,7 +82,7 @@ Prompt để AI chọn đúng level: **P-04** trong [PROMPT-LIBRARY.md](../refer
 
 Có hai format, cấu trúc chi tiết trong [BACKLOG.md template](../templates/project-docs/docs/BACKLOG.md):
 
-- **Lite** (project nhỏ, quy mô S): Done, In Progress, To Do.
+- **Lite** (dự án cá nhân, một người dùng cho chính mình): Done, In Progress, To Do.
 - **Full** (nhiều milestone, nhiều session): How to Use, Resume Here, Blocked by Owner, phases & epics, Idea Parking Lot, Session Log, Spec Changes, Open Questions.
 
 **Lessons learned từ project thực tế:**
@@ -93,14 +91,14 @@ Có hai format, cấu trúc chi tiết trong [BACKLOG.md template](../templates/
 2. Task bị block bởi Product Owner ghi vào mục "Blocked by Owner"; AI làm tiếp các task không phụ thuộc.
 3. Mọi milestone dùng chung một Definition of Done (§6).
 4. Không ghi key, connection string hay secret vào file.
-5. Quyết định lệch khỏi tài liệu: sửa tài liệu liên quan và ghi rationale vào `DECISIONS.md` trong cùng một commit.
+5. Quyết định lệch khỏi tài liệu: sửa tài liệu liên quan và ghi rationale thành ADR ở `SYSTEM_DESIGN.md` §8 trong cùng một commit.
 6. Điều chưa chốt (ví dụ dừng approve sau mỗi milestone hay chạy liên tục) ghi vào Open Questions kèm default assumption.
 
 ## 5. Decision Log Conventions (ADR)
 
-ADR giúp người hoặc AI đến sau không phải đoán, và không quyết định lại điều đã được cân nhắc. Project nhỏ không cần file này: ghi vài dòng trong `DESIGN.md` là đủ.
+ADR giúp người hoặc AI đến sau không phải đoán, và không quyết định lại điều đã được cân nhắc. ADR nằm ở `SYSTEM_DESIGN.md` §8, nhóm theo Architecture, Technology, Database, API, Trade-offs; dự án nhỏ viết dạng rút gọn, chỉ dự án rất lớn mới tách `decisions/ADR-xxx.md`.
 
-**ADR structure:** Context → Decision → Rationale → Rejected Alternatives → Revisit When. Status: *Proposed*, *Accepted*, *Superseded by D-xxx*.
+**ADR structure:** Context → Decision → Rationale → Rejected Alternatives → Revisit When. Status: *Proposed*, *Accepted*, *Superseded by ADR-xxx*.
 
 **Rules:**
 
@@ -111,13 +109,13 @@ ADR giúp người hoặc AI đến sau không phải đoán, và không quyết
 5. Bài học từ một bug được viết thành rule ngắn, ví dụ "client component không gọi `new Date()` lúc render".
 6. Có một ADR liệt kê dependencies dự kiến dùng (kèm lý do) và dependencies không thêm, để kiểm soát dependency footprint.
 
-**Việc của user với decision log:** xem index, tìm các mục "Proposed" và "Needs Owner Approval", đọc phần Rationale, rồi trả lời AI đồng ý hay muốn đổi. Quyết định liên quan cost, security, production data: hỏi Supporter trước khi accept.
+**Việc của user với decision log:** xem bảng index ở `SYSTEM_DESIGN.md` §8, tìm các mục "Proposed" và cột "Needs approval by", đọc phần Rationale, rồi trả lời AI đồng ý hay muốn đổi. Quyết định liên quan cost, security, production data: hỏi Supporter trước khi accept.
 
 ## 6. Definition of Done
 
 Một task hoặc milestone chỉ chuyển sang `done` khi:
 
-- [ ] Đúng business logic và acceptance criteria trong `SPEC.md`.
+- [ ] Đúng business logic và acceptance criteria trong `BRD.md` (Phần 3, Phần 5), theo thiết kế ở `SYSTEM_DESIGN.md`.
 - [ ] CI checks đều pass: typecheck, lint, test, build.
 - [ ] Đã review responsive trên mobile và desktop.
 - [ ] Có loading state, empty state và error state.
@@ -134,3 +132,4 @@ Project có dark mode hoặc i18n (đa ngôn ngữ giao diện): bổ sung tiêu
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ chuyên ngành |
 | 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: cột documentation level theo quy mô S/M/L thay Personal/Internal/External |
 | 1.3 | 2026-11-11 | Thuan | §1 thêm `PROPOSAL.md`, `PROJECT_CHARTER.md`, `BRD.md`, `TRACEABILITY.md` vào Document Inventory |
+| 1.4 | 2026-11-11 | Thuan | Bộ thiết kế mới: `SYSTEM_DESIGN.md` thay SPEC, DESIGN, DECISIONS (ADR ở §8); `STYLE_DESIGN.md` thay STYLE, sinh ở giai đoạn Design; file DATABASE / API / SECURITY / ADR chỉ tách khi dự án rất lớn; §2 cột Stored in và §6 Definition of Done trỏ sang tài liệu mới |

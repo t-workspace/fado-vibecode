@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: external-landing-asks-supporter
 expected_outcome: |
-  Skill nhận diện dự án external: dựng khung và STYLE.md theo preset landing page, nhưng không tự gắn Fado SSO, và nêu rõ việc lưu thông tin liên hệ / phát hành cần trao đổi với Technical Supporter.
+  Skill nhận diện dự án external: dựng khung và docs/STYLE_DESIGN.md theo preset landing page, nhưng không tự gắn Fado SSO, và nêu rõ việc lưu thông tin liên hệ / phát hành cần trao đổi với Technical Supporter.

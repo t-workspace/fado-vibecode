@@ -32,7 +32,7 @@ Template đã có ESLint, Prettier (`.prettierrc`), TypeScript strict. Bổ sung
 
 ## 3. Trang lỗi, trạng thái, health
 
-- `app/error.tsx`, `app/global-error.tsx`, `app/not-found.tsx`, `app/loading.tsx`, `app/forbidden/page.tsx` — chữ tiếng Việt thân thiện, theo `docs/STYLE.md`.
+- `app/error.tsx`, `app/global-error.tsx`, `app/not-found.tsx`, `app/loading.tsx`, `app/forbidden/page.tsx` — chữ tiếng Việt thân thiện, theo `docs/STYLE_DESIGN.md` §6–7.
 - `app/api/health/route.ts` trả `{ status: "ok" }` và thử `SELECT 1` qua Prisma khi có database. Coolify dùng route này để kiểm tra ứng dụng sống.
 
 ## 4. Bảo mật

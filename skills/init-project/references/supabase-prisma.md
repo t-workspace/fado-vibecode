@@ -106,7 +106,7 @@ enum UserStatus {
 }
 ```
 
-Đổi tên và số role theo `docs/SPEC.md` §3 (giữ tên tiếng Anh viết hoa trong code, nhãn tiếng Việt ở giao diện). Thêm model theo thực thể trong SPEC §8: tên model số ít PascalCase, mọi bảng có `createdAt`, `updatedAt`; bảng có dữ liệu nghiệp vụ quan trọng thêm `createdById`.
+Đổi tên và số role theo `docs/SYSTEM_DESIGN.md` §3.2 (giữ tên tiếng Anh viết hoa trong code, nhãn tiếng Việt ở giao diện). Khi vibecode từng use case, thêm model theo bảng trong `SYSTEM_DESIGN.md` §4.3: tên model số ít PascalCase, mọi bảng có `createdAt`, `updatedAt`; bảng có dữ liệu nghiệp vụ quan trọng thêm `createdById`.
 
 Thêm vào `.gitignore`: `/lib/generated/prisma`.
 

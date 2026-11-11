@@ -221,7 +221,7 @@ sao, khi nào coi là xong. -->
 |---|---|---|---|
 | 1. Proposal | PROPOSAL Verified | Technical Supporter, người yêu cầu | PROPOSAL §4 |
 | 2. Agreement | Charter và BRD được phê duyệt | Người duyệt, Technical Supporter | Charter phần phê duyệt, BRD §7.6 |
-| 3. Design | Technical Supporter xác nhận thiết kế; người yêu cầu xác nhận SPEC | Technical Supporter, người yêu cầu | `GUIDE.md` Document Register |
+| 3. Design | Technical Supporter duyệt `SYSTEM_DESIGN.md`; người yêu cầu duyệt `STYLE_DESIGN.md` | Technical Supporter, người yêu cầu | `GUIDE.md` Document Register |
 | 4. Implementation | Mọi chức năng P0 đạt acceptance criteria | Người yêu cầu | `BACKLOG.md`, `TRACEABILITY.md` |
 | 5. Release | UAT đạt, phát hành, AS-BUILT được xác nhận | Người yêu cầu, Technical Supporter | `releases/AS-BUILT-vX.Y.md` |
 

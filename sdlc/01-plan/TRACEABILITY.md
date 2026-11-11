@@ -3,12 +3,12 @@ title: Traceability — Truy vết yêu cầu
 doc_id: FDVC-S05
 audience: Product Manager, Business Analyst, Tech Lead, QA, Technical Supporter, AI agent
 author: Thuan
-version: 1.1
+version: 1.2
 created: 2026-11-11
 updated: 2026-11-11
 status: Released
 language: vi
-related: [FDVC-S01 Requirements Engineering, FDVC-S02 Proposal, FDVC-S04 BRD, FDVC-D01 Delivery Workflow, FDVC-T03 SPEC]
+related: [FDVC-S01 Requirements Engineering, FDVC-S02 Proposal, FDVC-S04 BRD, FDVC-D01 Delivery Workflow, FDVC-T04 System Design]
 ---
 
 # TRACEABILITY — TRUY VẾT YÊU CẦU
@@ -22,7 +22,7 @@ Tài liệu chuẩn hoá cách **truy vết (traceability)** yêu cầu xuyên s
 | PROPOSAL §2.2 Requirement Tracking (FDVC-S02) | REQ → phiên bản, trạng thái | skill `handle-requirements` |
 | BRD §7.4 Traceability Matrix (FDVC-S04) | REQ → BO → UC → FR → BR → AC → NFR, ảnh chụp tại phiên bản BRD | skill `generate-docs` |
 | **`docs/TRACEABILITY.md` của dự án** (ma trận sống, §IX.5) | REQ → … → Design → Task → Code → Test → Status, kèm lịch sử thay đổi | `generate-docs` tạo; `design-docs`, AI agent khi vibecode, AS-BUILT cập nhật |
-| SPEC Appendix A — BRD Coverage | Mục BRD → nơi nằm trong `docs/` | skill `design-docs` |
+| `SYSTEM_DESIGN.md` §7 Design Traceability | §7.1: FR → BR, API, bảng, quyền, màn hình, AC; §7.2 BRD Coverage: mục BRD → phần thiết kế | skill `design-docs` |
 | `AS-BUILT-vX.Y.md` (FDVC-D01 Phase 5.2) | RTM: BRD baseline → sản phẩm thật đã build | AI, Technical Supporter duyệt |
 
 **Vì sao cần truy vết:**
@@ -50,19 +50,19 @@ Tài liệu chuẩn hoá cách **truy vết (traceability)** yêu cầu xuyên s
 
 ```
 Requirements → Stakeholder needs → User / System requirements → Component specification → Source code → Test → Release
-  (PROPOSAL)       (BRD Phần 1)        (BRD Phần 2–5, SPEC)          (DESIGN)              (repo)     (test)  (AS-BUILT)
+  (PROPOSAL)       (BRD Phần 1)        (BRD Phần 2–5)                (SYSTEM_DESIGN)       (repo)     (test)  (AS-BUILT)
 ```
 
 | Mức | Đặc tả (statement) | Tài liệu | ID |
 |---|---|---|---|
 | 0. Requirements | Yêu cầu gốc của người yêu cầu, có phiên bản | PROPOSAL §1.2, §2.2 | `REQ-xx` |
 | 1. Stakeholder needs | Mục tiêu, vấn đề, gap | PROPOSAL §1.1; BRD 1.3, 1.7, 1.9 | `BO-xx`, `PP-xx`, `G-xx` |
-| 2. User requirements | Use case, user story | BRD 2.2, SPEC §5 | `UC-xxx`, `US-xxx` |
-| 3. System requirements | Chức năng, quy tắc, phi chức năng | BRD 2.3, Phần 3, Phần 4; SPEC §6, §7, §10 | `FR-xxx`, `BR-xxx`, `NFR-xxx` |
-| 4. Acceptance | Tiêu chí nghiệm thu | BRD Phần 5; SPEC §6 | `AC-xxx` |
-| 5. Component specification | Bảng dữ liệu, API / server action, màn hình, quyết định | DESIGN §4–§9; DECISIONS | Tên bảng, route, `D-xxx` |
+| 2. User requirements | Use case, user story | BRD 2.2 | `UC-xxx`, `US-xxx` |
+| 3. System requirements | Chức năng, quy tắc, phi chức năng | BRD 2.3, Phần 3, Phần 4 | `FR-xxx`, `BR-xxx`, `NFR-xxx` |
+| 4. Acceptance | Tiêu chí nghiệm thu | BRD Phần 5 | `AC-xxx` |
+| 5. Component specification | Module, luồng xử lý, bảng dữ liệu, API / server action, quyền, màn hình, quyết định | SYSTEM_DESIGN §2–§5, §8; STYLE_DESIGN §2 | `MOD-xx`, tên bảng, `API-xxx`, `PER-xxx`, `SCR-xxx`, `ADR-xxx` |
 | 6. Implementation | Task, file, commit, pull request | BACKLOG; repo | `Mx-yy`, commit, PR |
-| 7. Verification | Test case, kết quả test | DESIGN §12; test file | `TC-AC-xxx` hoặc tên test chứa `AC-xxx` |
+| 7. Verification | Test case, kết quả test | SYSTEM_DESIGN §6.9; test file | `TC-AC-xxx` hoặc tên test chứa `AC-xxx` |
 | 8. Release | Trạng thái so với baseline | `AS-BUILT-vX.Y.md` | Status RTM |
 
 ### III.2 Dò vết cho chức năng và cho chất lượng
@@ -76,33 +76,33 @@ Requirements → Stakeholder needs → User / System requirements → Component 
 | Đặc tính | Câu hỏi | Ý nghĩa | Kiểm tra trong RTM |
 |---|---|---|---|
 | **Impact (tác động)** | Nếu một đặc tả ở mức trên bị thay đổi (phát sinh, sửa, huỷ), những đặc tả nào ở mức chi tiết phải thay đổi theo? | Chỉ ra đúng phạm vi bị tác động khi yêu cầu đổi, để không sửa thừa phần không liên quan và không bỏ sót phần liên quan | Lọc RTM theo ID bị đổi, lấy mọi dòng chứa ID đó ở các cột bên phải |
-| **Derivation (dẫn xuất)** | Đặc tả chi tiết (mức giải pháp) sinh ra từ đặc tả nào ở mức trên (mức yêu cầu), và vì sao nó nằm ở mức này? | Đặt mỗi đặc tả vào đúng mức và đúng tài liệu (quy tắc nghiệp vụ ở BRD, tên bảng ở DESIGN, không trộn) | Mỗi ô ở cột bên phải có ít nhất một ID nguồn ở cột bên trái |
+| **Derivation (dẫn xuất)** | Đặc tả chi tiết (mức giải pháp) sinh ra từ đặc tả nào ở mức trên (mức yêu cầu), và vì sao nó nằm ở mức này? | Đặt mỗi đặc tả vào đúng mức và đúng tài liệu (quy tắc nghiệp vụ ở BRD, tên bảng ở SYSTEM_DESIGN, không trộn) | Mỗi ô ở cột bên phải có ít nhất một ID nguồn ở cột bên trái |
 | **Coverage (toàn diện)** | Các đặc tả ở mức chi tiết đã thoả mãn đầy đủ mọi yêu cầu ở mức trên chưa? | Phát hiện thiếu sót: yêu cầu chưa có giải pháp, chưa có test | Không có ô trống ở các cột bắt buộc; mỗi ID nguồn xuất hiện ở ít nhất một dòng |
 
 Ba đặc tính trả lời ba câu hỏi quản lý: **đổi cái này ảnh hưởng gì** (impact), **cái này từ đâu ra** (derivation), **đã đủ chưa** (coverage).
 
 ## V. Trace Directions — Các kiểu dò vết
 
-Khi xem xét một tài liệu ở mức giữa, ví dụ đặc tả hệ thống (SPEC), có bốn hướng dò:
+Khi xem xét một tài liệu ở mức giữa, ví dụ đặc tả yêu cầu hệ thống (BRD Phần 2–5), có bốn hướng dò:
 
 ```
    Stakeholder needs (BRD Phần 1)
         │  ▲
    (2)  │  │ (4)
         ▼  │
-   System requirements (SPEC)   ← tài liệu đang xem xét
+   System requirements (BRD Phần 2–5)   ← tài liệu đang xem xét
         │  ▲
    (1)  │  │ (3)
         ▼  │
-   Component specification (DESIGN)
+   Component specification (SYSTEM_DESIGN)
 ```
 
 | # | Hướng | Câu hỏi khi dò | Phát hiện |
 |---|---|---|---|
-| 1 | **Forward to** (xuôi xuống mức dưới) | Mọi ý trong SPEC đã được đưa vào DESIGN chưa? | Yêu cầu chưa có giải pháp |
-| 2 | **Forward from** (xuôi từ mức trên) | Mọi ý mà BRD đòi hỏi đã có trong SPEC chưa? | Yêu cầu bị rơi khi chuyển tài liệu |
-| 3 | **Backward from** (ngược từ mức dưới) | Các ý trong DESIGN có đòi hỏi SPEC phải có ý nào để SPEC đúng và đủ? | SPEC thiếu yêu cầu mà giải pháp ngầm giả định |
-| 4 | **Backward to** (ngược về mức trên) | Mỗi ý trong SPEC có dẫn chứng ở BRD không? | Yêu cầu dư thừa, AI hoặc người tự thêm |
+| 1 | **Forward to** (xuôi xuống mức dưới) | Mọi ý trong đặc tả hệ thống đã được đưa vào SYSTEM_DESIGN chưa? | Yêu cầu chưa có giải pháp |
+| 2 | **Forward from** (xuôi từ mức trên) | Mọi ý mà stakeholder needs (BRD Phần 1, REQ) đòi hỏi đã có trong đặc tả hệ thống chưa? | Yêu cầu bị rơi khi chuyển tài liệu |
+| 3 | **Backward from** (ngược từ mức dưới) | Các ý trong SYSTEM_DESIGN có đòi hỏi đặc tả hệ thống phải có ý nào để nó đúng và đủ? | Đặc tả thiếu yêu cầu mà giải pháp ngầm giả định |
+| 4 | **Backward to** (ngược về mức trên) | Mỗi ý trong đặc tả hệ thống có dẫn chứng ở mức trên (BRD Phần 1, REQ) không? | Yêu cầu dư thừa, AI hoặc người tự thêm |
 
 Forward bảo đảm **đủ**; backward bảo đảm **đúng và không thừa**. Một lần review phải dò cả hai chiều.
 
@@ -115,13 +115,13 @@ Forward bảo đảm **đủ**; backward bảo đảm **đúng và không thừa
 | **Satisfiability** | Làm thoả mãn gốc | Bảng `leave_requests` và action `submitLeave` thoả mãn FR-001; AC-002 kiểm chứng BR-001 | Hợp lệ, là loại vết chính của RTM |
 | **Evolution** | Cập nhật, hiệu chỉnh gốc | BR-003 v1.1 đổi ngưỡng duyệt 10 triệu → 20 triệu theo CR-02 | Hợp lệ khi có change request và ghi version |
 | **Contribution** | Đóng góp thêm cho gốc | NFR-006 "tối đa 3 bước" góp phần đạt BO-01 | Hợp lệ |
-| **Rationalisation** | Giải thích thêm cho vết | D-004 giải thích vì sao FR-007 dùng xuất Excel thay vì tích hợp tự động | Hợp lệ, nên ghi ở DECISIONS |
+| **Rationalisation** | Giải thích thêm cho vết | ADR-004 giải thích vì sao FR-007 dùng xuất Excel thay vì tích hợp tự động | Hợp lệ, ghi ở `SYSTEM_DESIGN.md` §8 |
 | **Overlap** | Trùng lặp với gốc hoặc với đặc tả khác | FR-004 và FR-009 cùng mô tả "xuất danh sách nghỉ tháng" | Cần gộp hoặc phân rõ |
 | **Conflict** | Mâu thuẫn với gốc | BR-002 "không sửa đơn đã duyệt" trong khi UC-003 cho HR sửa đơn đã duyệt | Phải giải quyết trước khi duyệt |
 
 ## VII. Tracing Situations — Các tình huống khi dò vết
 
-Xem xét vết từ tài liệu **nguồn** (ví dụ SPEC) sang tài liệu **đích** (ví dụ DESIGN, phải nhất quán với SPEC):
+Xem xét vết từ tài liệu **nguồn** (ví dụ BRD) sang tài liệu **đích** (ví dụ SYSTEM_DESIGN, phải nhất quán với BRD):
 
 ```
    Nguồn            Đích
@@ -184,14 +184,14 @@ Mỗi FR một dòng (FR có nhiều AC thì nhiều dòng). Các cột được
 
 | REQ | BO | UC | FR | BR | NFR | AC | Design | Task | Code / PR | Test | Kết quả | Status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| REQ-01 | BO-01 | UC-001 | FR-001 | BR-001 | NFR-001 | AC-001 | `leave_requests`; action `submitLeave` | M1-01 | `features/leave/actions.ts`; PR !12 | `submit-leave.test.ts › AC-001` | Pass | Đúng BRD |
+| REQ-01 | BO-01 | UC-001 | FR-001 | BR-001 | NFR-001 | AC-001 | `API-001`, `leave_requests`, `PER-001`, `SCR-002` | M1-01 | `features/leave/actions.ts`; PR !12 | `submit-leave.test.ts › AC-001` | Pass | Đúng BRD |
 | REQ-01 | BO-01 | UC-001 | FR-001 | BR-001 | — | AC-002 | như trên | M1-01 | như trên | `submit-leave.test.ts › AC-002` | Pass | Đúng BRD |
 
 | Giai đoạn | Cột điền | Người điền | Gate |
 |---|---|---|---|
 | Proposal (FDVC-S02) | REQ | `handle-requirements` | PROPOSAL Verified: mọi REQ có phương án và kết luận khả thi |
 | Agreement: BRD (FDVC-S04) | BO, UC, FR, BR, NFR, AC | `generate-docs` | BRD v1.0: mọi REQ trong phạm vi có FR / NFR; mọi FR có REQ, UC, BO, AC |
-| Design | Design, Task | `design-docs` | SPEC Appendix A map đủ mọi mục BRD |
+| Design | Design, Task | `design-docs` | `SYSTEM_DESIGN.md` §7 phủ đủ mọi FR Phase 1 và mọi mục BRD có nội dung |
 | Implementation | Code / PR | AI agent | Mỗi PR ghi ID FR / AC trong tiêu đề hoặc mô tả |
 | Verification | Test, Kết quả | AI agent, QA | Mọi AC của FR P0 có test và Pass |
 | Release | Status | AI, Technical Supporter | AS-BUILT: mỗi dòng có Status trong 5 giá trị của FDVC-D01 (`Đúng BRD`, `Thay đổi`, `Bỏ`, `Phát sinh mới`, `Hoãn`) |
@@ -225,7 +225,7 @@ Ma trận truy vết là công cụ chính để đánh giá một yêu cầu m�
 | 4. Phân tích tác động | Dò RTM tìm BO, UC, FR, BR, NFR, bảng dữ liệu, màn hình bị chạm; xác định kiểu vết (Dependency, Overlap, Conflict); ước lượng thêm công sức và ảnh hưởng tới mốc | `TRACEABILITY.md` §3 | `handle-requirements`, Technical Supporter |
 | 5. Thẩm định và phê duyệt | Technical Supporter thẩm định PROPOSAL mới; đổi phạm vi, mốc hoặc nguồn lực thì phê duyệt lại Charter | `PROPOSAL.md`, `PROJECT_CHARTER.md` | Technical Supporter, Sponsor |
 | 6. Cập nhật đặc tả | Thêm UC, FR, BR, AC mới (ID tiếp nối), tăng phiên bản BRD (1.0 → 1.1), thêm dòng RTM | `BRD.md`, `TRACEABILITY.md` | `generate-docs` |
-| 7. Thiết kế và làm | Cập nhật SPEC, DESIGN, BACKLOG; vibecode; điền cột Design, Task, Code, Test | `SPEC.md`, `BACKLOG.md`, `TRACEABILITY.md` | `design-docs`, AI agent |
+| 7. Thiết kế và làm | Cập nhật SYSTEM_DESIGN, STYLE_DESIGN, BACKLOG; vibecode; điền cột Design, Task, Code, Test | `SYSTEM_DESIGN.md`, `BACKLOG.md`, `TRACEABILITY.md` | `design-docs`, AI agent |
 
 Trạng thái của một REQ mới trong RTM đi theo thứ tự: `Đề xuất` → `Đã thống nhất` → `Đã thiết kế` → `Đang làm` → `Đạt`. Không có bước nào được nhảy qua: yêu cầu chưa có dòng RTM thì chưa được code.
 
@@ -248,8 +248,8 @@ Mỗi dự án có một ma trận sống, do `generate-docs` tạo cùng BRD v�
 |---|---|---|---|
 | Thẩm định PROPOSAL | Backward to vấn đề | Mỗi REQ giải quyết ít nhất một PP / BO; mỗi PP có REQ | PROPOSAL Verified |
 | Duyệt BRD | Forward from PROPOSAL, backward to Phần 1 | Mỗi REQ trong phạm vi có FR / NFR; mỗi PP có gap; mỗi FR có REQ, BO, UC; mỗi BR có FR; mỗi FR có AC | BRD §7.4 không có ô trống |
-| Sinh SPEC, DESIGN | Forward from BRD, forward to DESIGN | Mọi ID BRD có trong SPEC; mỗi FR P0 có bảng, API, màn hình | SPEC Appendix A |
-| Mỗi phiên vibecode | Backward to SPEC | Code mới phải gắn FR / AC; ý tưởng ngoài phạm vi vào BACKLOG Idea Parking Lot | Commit, PR có ID |
+| Sinh SYSTEM_DESIGN | Forward from BRD, forward to SYSTEM_DESIGN | Mỗi FR Phase 1 có thẻ thiết kế và dòng §7.1 đủ API, bảng, quyền, màn hình; mỗi mục BRD có nội dung có dòng §7.2 | `SYSTEM_DESIGN.md` §7 |
+| Mỗi phiên vibecode | Backward to BRD, SYSTEM_DESIGN | Code mới phải gắn FR / AC; ý tưởng ngoài phạm vi vào BACKLOG Idea Parking Lot | Commit, PR có ID |
 | Trước phát hành | Coverage mức test | Mọi AC của FR P0 có test Pass; NFR có phép đo | Kết quả test theo AC |
 | Phát hành | Hai chiều, so với baseline | Lập RTM đầy đủ, ma trận ngược, status từng dòng | `AS-BUILT-vX.Y.md` |
 | Có change request hoặc yêu cầu mới | Impact | Lọc RTM theo ID đổi, lập bảng IX.3; yêu cầu mới làm theo IX.4 | CR được duyệt kèm phạm vi |
@@ -259,7 +259,7 @@ Mỗi dự án có một ma trận sống, do `generate-docs` tạo cùng BRD v�
 - [ ] Không có thành phần đích nào thiếu ID nguồn (backward, không dư thừa).
 - [ ] Không có cặp nguồn – đích mâu thuẫn chưa giải quyết; mâu thuẫn đã ghi `Q-xx`.
 - [ ] Không có hai đặc tả trùng ý; đặc tả đã gộp ghi "Bỏ — gộp vào …".
-- [ ] Vết *Evolution* có CR và version; vết *Rationalisation* có `D-xxx`.
+- [ ] Vết *Evolution* có CR và version; vết *Rationalisation* có `ADR-xxx`.
 - [ ] ID giữ nguyên qua mọi tài liệu, không đánh số lại.
 
 ## XI. Automation & AI — Tự động hoá và AI hỗ trợ
@@ -267,7 +267,7 @@ Mỗi dự án có một ma trận sống, do `generate-docs` tạo cùng BRD v�
 Truy vết bằng tay nhanh lỗi thời. Giữ cho vết tự sinh được bằng quy ước, rồi để AI lập và rà ma trận:
 
 - **ID trong mọi sản phẩm:** tiêu đề PR và commit ghi ID (`feat(leave): FR-001 gửi đơn nghỉ`); tên test chứa ID AC (`it("AC-002 vượt ngày phép bị chặn")`); comment trên hàm kiểm soát BR ghi ID (`// BR-001`).
-- **AI lập RTM:** đọc BRD, SPEC, BACKLOG, tìm ID trong repo và tên test, điền ma trận, đánh dấu ô trống (thiếu vết), thành phần không có ID (không dẫn chứng), và chỗ nội dung lệch nhau (mâu thuẫn).
+- **AI lập RTM:** đọc BRD, SYSTEM_DESIGN, BACKLOG, tìm ID trong repo và tên test, điền ma trận, đánh dấu ô trống (thiếu vết), thành phần không có ID (không dẫn chứng), và chỗ nội dung lệch nhau (mâu thuẫn).
 - **Người quyết định:** AI chỉ phát hiện và đề xuất. Gỡ chức năng, chấp nhận thay đổi hay chọn bên đúng khi mâu thuẫn là quyền của Product Owner và Technical Supporter (FDVC-S01 §VI).
 
 ## Appendix: References
@@ -284,3 +284,4 @@ Truy vết bằng tay nhanh lỗi thời. Giữ cho vết tự sinh được b�
 |---|---|---|---|
 | 1.0 | 2026-11-11 | Thuan | Bản phát hành đầu tiên: khái niệm vết và dò vết, các mức đặc tả, ba đặc tính impact / derivation / coverage, bốn hướng dò, tám kiểu vết, năm tình huống, ví dụ Open Account, mẫu RTM xuôi, ngược và impact analysis, quy trình theo giai đoạn |
 | 1.1 | 2026-11-11 | Thuan | Thêm mức REQ (PROPOSAL) ở đầu chuỗi vết và cột REQ trong RTM; IX.4 quy trình khi bổ sung yêu cầu mới; IX.5 cấu trúc file `docs/TRACEABILITY.md` của dự án; gắn với skill `handle-requirements`, `generate-docs`, `design-docs` |
+| 1.2 | 2026-11-11 | Thuan | Mức component specification trỏ sang `SYSTEM_DESIGN.md` (ID `MOD`, `API`, `PER`, `SCR`, `ADR`) và `STYLE_DESIGN.md`; bỏ SPEC ở mức system requirements (đọc thẳng BRD Phần 2–5); gate Design dựa trên `SYSTEM_DESIGN.md` §7 thay cho SPEC Appendix A |

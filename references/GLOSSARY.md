@@ -3,7 +3,7 @@ title: Vibecoding Glossary
 doc_id: FDVC-R02
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 1.4
+version: 1.5
 created: 2026-11-05
 updated: 2026-11-11
 status: Released
@@ -34,9 +34,10 @@ Bạn không cần nhớ hết, chỉ cần tra ở đây khi gặp thuật ng�
 | MOV (Measurable Organizational Value) | Giá trị đo được dự án mang lại, ví dụ "giờ tổng hợp báo cáo: 2 ngày → 2 giờ" |
 | Năm khía cạnh khả thi | Kinh tế (lợi ích có xứng chi phí), vận hành (dùng được trong công việc thật), kỹ thuật (làm được với công nghệ hiện có), kế hoạch (kịp thời gian, đủ người), chính trị – xã hội (không gây hại, đúng luật); xét từ phía người dùng và phía người làm |
 | BRD (Business Requirements Document) | Tài liệu yêu cầu nghiệp vụ: doanh nghiệp cần gì và vì sao |
-| SPEC (Product Specification) | Tài liệu đặc tả sản phẩm: ai dùng, làm gì, quy tắc nghiệp vụ |
+| System Design (`SYSTEM_DESIGN.md`) | Tài liệu thiết kế hệ thống: phần mềm chia thành những phần nào, ai được làm gì, dữ liệu lưu thế nào, các quyết định kỹ thuật. Thay cho SPEC, DESIGN, DECISIONS cũ |
+| Style Design (`STYLE_DESIGN.md`) | Tài liệu giao diện: phong cách, danh sách màn hình, màu, cách hiển thị; AI đọc trước mọi thay đổi giao diện |
 | Backlog | Danh sách việc cần làm và tiến độ của dự án |
-| ADR (Architecture Decision Record) | Nhật ký quyết định kỹ thuật: đã chọn gì, vì sao, đã loại phương án nào |
+| ADR (Architecture Decision Record) | Bản ghi quyết định thiết kế (`ADR-xxx`, ở `SYSTEM_DESIGN.md` §8): đã chọn gì, vì sao, đã loại phương án nào |
 | UAT (User Acceptance Testing) | Nghiệm thu bởi người dùng: người dùng thật thử và xác nhận sản phẩm đạt yêu cầu |
 | Definition of Done (DoD) | Bộ điều kiện để một việc được coi là hoàn thành |
 | Stakeholder, Actor | Bên liên quan: người hoặc bộ phận có quyền lợi, quyền quyết định với dự án. Tác nhân: người dùng hoặc hệ thống trực tiếp thao tác với phần mềm |

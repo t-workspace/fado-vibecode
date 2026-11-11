@@ -3,7 +3,7 @@ title: Build & Deployment Guide
 doc_id: FDVC-D06
 audience: Technical Supporter (internal, không gửi cho user)
 author: Thuan
-version: 1.3
+version: 1.4
 created: 2026-11-05
 updated: 2026-11-09
 status: Released
@@ -19,7 +19,7 @@ related: [FDVC-G01 bước 6, FDVC-D05, FDVC-K01 skill deploy-coolify]
 
 | Product type | Tech stack | Distribution | Notes |
 |---|---|---|---|
-| **Web app, PWA** (default) | Next.js (App Router) + shadcn (Base UI, Tailwind 4, font Inter, icon lucide), pnpm, PostgreSQL, Prisma 7. Authentication: Fado SSO (FDVC-D05). RustFS khi có file storage | Coolify qua skill `deploy-coolify` | Scaffold bằng skill `init-project` (thay `init-web`); phong cách giao diện chốt trong `docs/STYLE.md` |
+| **Web app, PWA** (default) | Next.js (App Router) + shadcn (Base UI, Tailwind 4, font Inter, icon lucide), pnpm, PostgreSQL, Prisma 7. Authentication: Fado SSO (FDVC-D05). RustFS khi có file storage | Coolify qua skill `deploy-coolify` | Scaffold bằng skill `init-project` (thay `init-web`); phong cách giao diện chốt trong `docs/STYLE_DESIGN.md` (skill `design-docs`) |
 | Desktop app | Electron hoặc framework desktop khác | Installer gửi người dùng | Chỉ khi bắt buộc: cần packaging, auto-update, test trên từng OS |
 | Mobile app | React Native hoặc Flutter | App Store, Google Play | Cần developer account, test device, thời gian app review. Luôn cân nhắc PWA trước |
 | Tool | Script Node.js hoặc Python | Chạy local, hoặc scheduled job (cron) | Thường không cần UI |
@@ -60,7 +60,7 @@ Production luôn dùng PostgreSQL riêng trên Coolify, không dùng Supabase.
 Xác định ngay từ đầu project sản phẩm có upload hình ảnh, tài liệu, chứng từ hay không, vì quyết định này ảnh hưởng tới architecture và deployment.
 
 - **Có file upload:** dùng skill tích hợp S3-compatible object storage ngay từ lúc build. File nằm trong RustFS; database chỉ giữ metadata và object key.
-- **Không có file upload:** ghi rõ trong `SPEC.md` "sản phẩm không lưu hình ảnh và tệp" để AI không tự thêm.
+- **Không có file upload:** BRD 4.2 ghi "Lưu ảnh, tệp: Không" và `SYSTEM_DESIGN.md` ghi "sản phẩm không lưu hình ảnh và tệp" (§1.3, ADR lưu tệp) để AI không tự thêm.
 - **Cấm** lưu file dạng binary/BLOB thẳng vào database: database phình to, performance giảm, khó migrate sang Production.
 
 Khi deploy, bước code analysis phải xác định tình huống:
@@ -115,3 +115,4 @@ Bổ sung cho self-check checklist của user (FDVC-G01 bước 6):
 | 1.1 | 2026-11-05 | Thuan | Đổi tên file, heading tiếng Anh, chuẩn hoá thuật ngữ chuyên ngành |
 | 1.2 | 2026-11-09 | Thuan | Chuyển sang cấu trúc FDVC (mã tài liệu, đường dẫn mới); chỉ phục vụ nội bộ Fado: bỏ Vercel, Clerk/Better Auth, Neon; dev database chỉ Supabase |
 | 1.3 | 2026-11-09 | Thuan | §6 theo skill `deploy-coolify` 1.0.0: bước 0 gate pre-release, SSO client bản thật, bước 7 ghi `DEPLOYMENT.md` |
+| 1.4 | 2026-11-11 | Thuan | Trỏ phong cách giao diện sang `STYLE_DESIGN.md`, quyết định lưu tệp sang BRD 4.2 và `SYSTEM_DESIGN.md` |

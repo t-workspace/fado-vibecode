@@ -1,8 +1,8 @@
 ---
 name: generate-docs
-description: Sinh bộ tài liệu thống nhất của dự án vibecode từ một PROPOSAL đã được Technical Supporter thẩm định (docs/PROPOSAL.md Verified) — gồm docs/PROJECT_CHARTER.md (tôn chỉ dự án 9 mục: vấn đề, mục tiêu, yêu cầu, phương pháp, giả định, chuyển giao, lợi ích, nguồn lực, vai trò), docs/BRD.md (đặc tả yêu cầu nghiệp vụ 7 phần: use case, functional requirements, business rules, NFR, acceptance criteria Given–When–Then) và docs/TRACEABILITY.md (ma trận truy vết sống từ REQ tới AC, dùng để đánh giá tác động khi bổ sung yêu cầu). Tự co giãn theo quy mô S / M / L, giữ nguyên mọi ID của PROPOSAL, liệt kê điểm cần duyệt để Technical Supporter đọc lướt, sửa và phê duyệt. Dùng skill này BẤT CỨ KHI NÀO Technical Supporter hoặc người dùng nói "proposal duyệt rồi", "lập charter và BRD", "sinh BRD từ proposal", "làm tài liệu thống nhất", "tạo project charter", "chuẩn bị tài liệu để ký", hoặc PROPOSAL vừa có phiên bản mới (bổ sung yêu cầu) cần cập nhật BRD, Charter và ma trận truy vết — kể cả khi họ không nói tên file. Cũng dùng khi người duyệt báo đã phê duyệt để chốt trạng thái Approved / Baseline. Không dùng để khai thác yêu cầu (dùng handle-requirements), sinh SPEC/DESIGN/BACKLOG (dùng design-docs) hay viết code.
+description: Sinh bộ tài liệu thống nhất của dự án vibecode từ một PROPOSAL đã được Technical Supporter thẩm định (docs/PROPOSAL.md Verified) — gồm docs/PROJECT_CHARTER.md (tôn chỉ dự án 9 mục — vấn đề, mục tiêu, yêu cầu, phương pháp, giả định, chuyển giao, lợi ích, nguồn lực, vai trò), docs/BRD.md (đặc tả yêu cầu nghiệp vụ 7 phần — use case, functional requirements, business rules, NFR, acceptance criteria Given–When–Then) và docs/TRACEABILITY.md (ma trận truy vết sống từ REQ tới AC, dùng để đánh giá tác động khi bổ sung yêu cầu). Tự co giãn theo quy mô S / M / L, giữ nguyên mọi ID của PROPOSAL, liệt kê điểm cần duyệt để Technical Supporter đọc lướt, sửa và phê duyệt. Dùng skill này BẤT CỨ KHI NÀO Technical Supporter hoặc người dùng nói "proposal duyệt rồi", "lập charter và BRD", "sinh BRD từ proposal", "làm tài liệu thống nhất", "tạo project charter", "chuẩn bị tài liệu để ký", hoặc PROPOSAL vừa có phiên bản mới (bổ sung yêu cầu) cần cập nhật BRD, Charter và ma trận truy vết — kể cả khi họ không nói tên file. Cũng dùng khi người duyệt báo đã phê duyệt để chốt trạng thái Approved / Baseline. Không dùng để khai thác yêu cầu (dùng handle-requirements), sinh SYSTEM_DESIGN/STYLE_DESIGN/BACKLOG (dùng design-docs) hay viết code.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: Thuan
   source: fado-vibecode FDVC-S01 §IV.1, FDVC-S02 Proposal, FDVC-S03 Project Charter, FDVC-S04 BRD, FDVC-S05 Traceability
 ---
@@ -93,7 +93,7 @@ Báo ngắn, theo thứ tự:
 1. Ba file đã ghi, quy mô, số REQ / UC / FR / BR / AC.
 2. **Danh sách cần duyệt** theo [references/mapping.md](references/mapping.md) §6: quyết định khi phân rã, ô `[Chưa xác nhận]` của Charter, giả định và câu hỏi mới, AC phụ thuộc số liệu chưa có. Đây là phần Technical Supporter cần đọc kỹ; phần còn lại đọc lướt.
 3. **Cách duyệt:** Supporter sửa trực tiếp trong file hoặc nói bạn sửa; người yêu cầu đọc Charter §1–3, §6 và BRD Phần 2, 5 (đúng nghiệp vụ chưa); Sponsor phê duyệt Charter.
-4. **Bước tiếp theo:** phê duyệt xong, báo lại để chốt trạng thái (Bước 8), rồi dùng skill `design-docs` sinh SPEC, DESIGN, BACKLOG.
+4. **Bước tiếp theo:** phê duyệt xong, báo lại để chốt trạng thái (Bước 8), rồi dùng skill `design-docs` sinh SYSTEM_DESIGN, STYLE_DESIGN, BACKLOG.
 
 Khi được gọi lại để sửa theo góp ý: áp từng góp ý, giữ ID, tăng phiên bản Draft (`0.2`…), ghi lịch sử. Góp ý mâu thuẫn giữa các bên thì nêu ra để họ chốt.
 

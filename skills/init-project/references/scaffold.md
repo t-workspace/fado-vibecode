@@ -4,7 +4,7 @@
 
 ## 1. Lệnh dựng — ngay trong thư mục dự án
 
-Thư mục dự án (`<tên-dự-án>/`) đã được user tạo trước và thường đã có `docs/` (PROPOSAL, PROJECT_CHARTER, BRD, TRACEABILITY từ `handle-requirements` và `generate-docs`; SPEC, DESIGN, BACKLOG từ `design-docs`). **Dựng code ngay trong thư mục đó**, cạnh `docs/`:
+Thư mục dự án (`<tên-dự-án>/`) đã được user tạo trước và thường đã có `docs/` (PROPOSAL, PROJECT_CHARTER, BRD, TRACEABILITY từ `handle-requirements` và `generate-docs`; SYSTEM_DESIGN, STYLE_DESIGN, BACKLOG từ `design-docs`). **Dựng code ngay trong thư mục đó**, cạnh `docs/`:
 
 ```bash
 cd <tên-dự-án>
@@ -21,7 +21,7 @@ Kiểm tra nhanh: `pnpm dev` → `http://localhost:3000` hiện trang mặc đ�
 
 ## 2. shadcn/ui
 
-Trước khi cài, xác nhận với user bằng lời đời thường: *"Giao diện dùng phông chữ Inter và bộ biểu tượng lucide theo chuẩn công ty. Bạn giữ mặc định này, hay có phông chữ thương hiệu riêng?"* Có yêu cầu riêng thì ghi vào `docs/STYLE.md` và báo Technical Supporter; không thì giữ mặc định.
+Trước khi cài, xác nhận với user bằng lời đời thường: *"Giao diện dùng phông chữ Inter và bộ biểu tượng lucide theo chuẩn công ty. Bạn giữ mặc định này, hay có phông chữ thương hiệu riêng?"* Có yêu cầu riêng thì ghi vào `docs/STYLE_DESIGN.md` §3.2 và báo Technical Supporter; không thì giữ mặc định.
 
 ```bash
 pnpm dlx shadcn@latest init -d
@@ -31,7 +31,7 @@ pnpm dlx shadcn@latest init -d
 
 Muốn dùng Radix thay Base UI (`-b radix`) chỉ khi Technical Supporter yêu cầu; mặc định giữ Base UI để component thống nhất giữa các dự án.
 
-**Chế độ tối** (nếu preset ở `style-presets.md` cần): `pnpm add next-themes`, tạo `components/theme-provider.tsx` theo hướng dẫn dark mode cho Next.js của shadcn, bọc `children` trong `app/layout.tsx` và thêm `suppressHydrationWarning` vào `<html>`.
+**Chế độ tối** (nếu `STYLE_DESIGN.md` §3.1 chọn có): `pnpm add next-themes`, tạo `components/theme-provider.tsx` theo hướng dẫn dark mode cho Next.js của shadcn, bọc `children` trong `app/layout.tsx` và thêm `suppressHydrationWarning` vào `<html>`.
 
 ## 3. Font Inter, icon lucide, tiếng Việt
 
@@ -68,14 +68,14 @@ const fontMono = Geist_Mono({
 @AGENTS.md
 
 # Project rules
-- Đọc `docs/GUIDE.md` trước khi làm bất cứ việc gì; giao diện theo `docs/STYLE.md`.
+- Đọc `docs/GUIDE.md` trước khi làm bất cứ việc gì; giao diện theo `docs/STYLE_DESIGN.md`.
 - Không ghi secret (mật khẩu, token, connection string) vào code hay `docs/`; dùng `.env`.
 - Next.js 16: dùng `proxy.ts`, không tạo `middleware.ts`.
 - Không xoá khối `nextjs-agent-rules` trong `AGENTS.md` (Next.js tự sinh lại).
 - Mọi thay đổi cấu trúc dữ liệu đi qua Prisma migration.
 ```
 
-**`docs/`** — nếu dự án chưa có bộ hồ sơ, copy từ `templates/project-docs/docs/` của Fado Vibecode Playbook (Technical Supporter cung cấp) hoặc tạo tối thiểu `GUIDE.md`, `SPEC.md`, `DESIGN.md`, `BACKLOG.md`, `STYLE.md`. Không ghi đè file đã có.
+**`docs/`** — nếu dự án chưa có bộ hồ sơ, copy từ `templates/project-docs/docs/` của Fado Vibecode Playbook (Technical Supporter cung cấp) hoặc tạo tối thiểu `GUIDE.md`, `AGENT.md`, `BACKLOG.md`, `STYLE_DESIGN.md`. Không ghi đè file đã có.
 
 **`.dockerignore`**:
 
@@ -101,7 +101,7 @@ docs
 
 ## 5. Component theo preset
 
-Sau khi chốt phong cách (SKILL.md Bước 3), thêm component preset liệt kê, ví dụ dự án quản lý:
+Sau khi chốt phong cách (SKILL.md Bước 3), thêm các component ở `STYLE_DESIGN.md` §5 (hoặc preset liệt kê), ví dụ dự án quản lý:
 
 ```bash
 pnpm dlx shadcn@latest add sidebar breadcrumb table card badge dialog sheet dropdown-menu form input select textarea sonner skeleton tabs
@@ -114,7 +114,7 @@ Không thêm component chưa dùng tới; thêm dần khi tính năng cần.
 ```
 <tên-dự-án>/
 ├── CLAUDE.md  AGENTS.md  README.md
-├── docs/                    BRD, SPEC, DESIGN, STYLE, BACKLOG, DECISIONS…
+├── docs/                    BRD, SYSTEM_DESIGN, STYLE_DESIGN, BACKLOG, TRACEABILITY…
 ├── app/
 │   ├── (auth)/              trang không cần đăng nhập (nếu có)
 │   ├── (app)/               trang sau đăng nhập, dùng chung app shell
@@ -132,4 +132,4 @@ Không thêm component chưa dùng tới; thêm dần khi tính năng cần.
 └── .env (không lên git)  .env.example
 ```
 
-Ghi cấu trúc thực tế vào `docs/DESIGN.md` §3 sau khi dựng xong.
+Ghi cấu trúc thực tế vào `docs/SYSTEM_DESIGN.md` §1.5 sau khi dựng xong.

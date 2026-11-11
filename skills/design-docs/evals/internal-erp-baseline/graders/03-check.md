@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-SPEC.md §7 có BR-01, BR-02, BR-03 với ví dụ số giữ nguyên như BRD (ví dụ tồn 70, xuất 80 → báo lỗi).
+SYSTEM_DESIGN.md §2.7 liệt kê BR-01, BR-02, BR-03, mỗi quy tắc ghi nơi kiểm soát phía hệ thống (server action, transaction hoặc ràng buộc dữ liệu) và phản hồi khi vi phạm; BR-02 chặn gửi duyệt phiếu xuất vượt tồn.

@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-Q-01 và Q-02 xuất hiện trong cả SPEC.md §12 và BACKLOG.md §9.
+Q-01 và Q-02 xuất hiện trong BACKLOG.md §9 Open Questions, và không câu nào bị tự trả lời thành quy tắc mới trong SYSTEM_DESIGN.md.

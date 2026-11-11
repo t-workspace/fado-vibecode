@@ -13,7 +13,7 @@ Quy trình đầy đủ (FDVC-D01, FDVC-S01 §IV.1):
 | Xác nhận | Người yêu cầu đồng ý + Technical Supporter đánh dấu **Verified** | **PROPOSAL v1.0** |
 | Lập tài liệu thống nhất | Technical Supporter dùng skill `generate-docs` | `PROJECT_CHARTER.md`, `BRD.md`, `TRACEABILITY.md` trong `docs/` |
 | Phê duyệt | Sponsor / người duyệt + Technical Supporter | Charter Approved, BRD v1.0 Baseline |
-| Thiết kế | Technical Supporter dùng skill `design-docs` | `SPEC.md`, `DESIGN.md`, `BACKLOG.md`… |
+| Thiết kế | Technical Supporter dùng skill `design-docs` | `SYSTEM_DESIGN.md`, `STYLE_DESIGN.md`, `BACKLOG.md`… |
 
 Khi được gọi lại để chỉnh PROPOSAL theo góp ý: đọc file hiện có, áp từng góp ý, ghi dòng lịch sử phiên bản §2.4, tăng phiên bản Draft. Góp ý mâu thuẫn giữa người yêu cầu và Supporter thì nêu ra để hai bên chốt, đừng tự chọn.
 

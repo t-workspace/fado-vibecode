@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-SPEC.md §3 và ma trận phân quyền trong DESIGN.md §6 dùng đúng ba tên role Thủ kho, Trưởng kho, Ban giám đốc, và chỉ Trưởng kho được duyệt phiếu xuất.
+SYSTEM_DESIGN.md §3 dùng đúng ba tác nhân Thủ kho, Trưởng kho, Ban giám đốc (kèm mã role), ma trận quyền có ID PER-xxx, và chỉ Trưởng kho có quyền duyệt phiếu xuất.

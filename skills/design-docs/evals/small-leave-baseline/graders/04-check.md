@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-SPEC.md §4 Out-of-scope có tính lương và chấm công.
+SYSTEM_DESIGN.md §1.1 System Scope ghi ngoài phạm vi có tính lương và chấm công.

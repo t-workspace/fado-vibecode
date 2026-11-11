@@ -69,7 +69,7 @@ Cần Technical Supporter đồng ý trước khi phát hành: <Có — vì … 
 | # | Vai trò | Bước thử | Kết quả mong đợi | Kết quả thực tế |
 |---|---|---|---|---|
 | 1 | <Nhân viên> | <…> | <…> | |
-| 2 | <Quản lý> | Mở đường link chi tiết đơn của nhân viên khác | <Xem được / bị chặn theo SPEC> | |
+| 2 | <Quản lý> | Mở đường link chi tiết đơn của nhân viên khác | <Xem được / bị chặn theo SYSTEM_DESIGN §3> | |
 
 ## 7. Việc của đội triển khai trên Production (FDVC-D06 §7)
 

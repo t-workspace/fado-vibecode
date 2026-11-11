@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: internal-erp-baseline
 expected_outcome: |
-  Sinh đủ SPEC, DESIGN, BACKLOG, DECISIONS, GUIDE, AGENT trong fanaro-kho/docs/ từ BRD v1.0 quy mô M nội bộ; giữ nguyên ID và tên role của BRD; BACKLOG có M0 dựng bằng init-project và task cho mọi feature Phase 1; không sửa BRD, không dựng code.
+  Sinh SYSTEM_DESIGN (một file, không tách), STYLE_DESIGN theo preset ERP, BACKLOG, GUIDE, AGENT trong fanaro-kho/docs/ từ BRD v1.0 quy mô M nội bộ; giữ nguyên ID và tên role của BRD; SYSTEM_DESIGN có thiết kế từng F-xx Phase 1, invariant cho BR, ma trận quyền và ma trận truy vết thiết kế; BACKLOG có M0 dựng bằng init-project và task cho mọi feature Phase 1; không sửa BRD, không dựng code.
 context:
   scaffold_script: place-files.sh

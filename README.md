@@ -3,7 +3,7 @@ title: Fado Vibecode Playbook — Document Map
 doc_id: FDVC-00
 audience: All (User vibecode, Technical Supporter, AI agent)
 author: Thuan
-version: 3.0
+version: 3.1
 created: 2026-11-05
 updated: 2026-11-11
 status: Released
@@ -18,7 +18,7 @@ Bộ hướng dẫn, quy trình, skill và mẫu tài liệu giúp **nhân viên
 >
 > **Đánh giá dự án:** lý do duy nhất để ngưng là **vi phạm pháp luật** (quân sự, bí mật nhà nước, lừa đảo, dữ liệu cá nhân trái phép…), kiểm tra ngay từ đầu. Mọi yêu cầu còn lại, dù scope lớn, đều được lập PROPOSAL: mỗi yêu cầu có phương án, đánh giá khả thi theo năm khía cạnh (kinh tế, vận hành, kỹ thuật, kế hoạch, chính trị – xã hội) từ hai phía, và **% khả năng làm được bằng vibecode**, kèm phần nào cần Supporter hoặc đội phát triển (FDVC-S01 §V, FDVC-D02 §5).
 >
-> **Quy trình:** `handle-requirements` → `PROPOSAL.md` (Supporter thẩm định) → `generate-docs` → `PROJECT_CHARTER.md`, `BRD.md`, `TRACEABILITY.md` (phê duyệt) → `design-docs` → SPEC, DESIGN, BACKLOG (Supporter rà kỹ thuật) → `init-project` (nền tảng) → vibecode từng use case → `pre-release-check`, `deploy-coolify` (FDVC-D01).
+> **Quy trình:** `handle-requirements` → `PROPOSAL.md` (Supporter thẩm định) → `generate-docs` → `PROJECT_CHARTER.md`, `BRD.md`, `TRACEABILITY.md` (phê duyệt) → `design-docs` → `SYSTEM_DESIGN.md`, `STYLE_DESIGN.md`, `BACKLOG.md` (Supporter rà kỹ thuật, user duyệt giao diện) → `init-project` (nền tảng) → vibecode từng use case → `pre-release-check`, `deploy-coolify` (FDVC-D01).
 
 ## 1. Folder Structure
 
@@ -60,7 +60,7 @@ fado-vibecode/
 │   ├── README.md                         FDVC-K01 Skill catalog, cách cài skill
 │   ├── handle-requirements/              Source: ứng xử với yêu cầu, sinh docs/PROPOSAL.md (thay brd-analyst)
 │   ├── generate-docs/                    Source: PROPOSAL → PROJECT_CHARTER, BRD, TRACEABILITY
-│   ├── design-docs/                      Source: BRD → SPEC, DESIGN, BACKLOG… (thay brd-to-docs)
+│   ├── design-docs/                      Source: BRD → SYSTEM_DESIGN, STYLE_DESIGN, BACKLOG… (thay brd-to-docs)
 │   ├── init-project/                     Source: khởi tạo dự án (thay init-web)
 │   ├── pre-release-check/                Source: review code + check bảo mật trước khi phát hành
 │   ├── deploy-coolify/                   Source: deploy lên Coolify (Production), triển khai lại, rollback
@@ -81,11 +81,9 @@ fado-vibecode/
     └── project-docs/docs/
         ├── AGENT.md                      FDVC-T01 Agent rules
         ├── GUIDE.md                      FDVC-T02 Reading guide
-        ├── SPEC.md                       FDVC-T03 Product specification
-        ├── DESIGN.md                     FDVC-T04 Technical & UI/UX design
+        ├── SYSTEM_DESIGN.md              FDVC-T04 System design specification (kiến trúc, nghiệp vụ, bảo mật, database, API, ADR)
         ├── BACKLOG.md                    FDVC-T05 Backlog & progress tracking
-        ├── DECISIONS.md                  FDVC-T06 Decision log (ADR) — dự án cỡ vừa trở lên
-        └── STYLE.md                      FDVC-T07 Style guide theo loại hình sản phẩm
+        └── STYLE_DESIGN.md               FDVC-T07 UI/UX & style design theo loại hệ thống
 ```
 
 ## 3. Reading Path
@@ -158,3 +156,4 @@ fado-vibecode/
 | 2.6 | 2026-11-11 | Thuan | Thêm FDVC-S03 mẫu BRD chuẩn 7 phần (Đặc tả yêu cầu dự án, Business Requirements, Business Rules, NFR, Acceptance Criteria Given – When – Then, Assumptions & Constraints, Appendix) với ID `BO/UC/FR/BR/NFR/AC` và ma trận truy vết; `brd-analyst` 1.3.0, `brd-to-docs` 1.1.0 theo chuẩn mới |
 | 2.7 | 2026-11-11 | Thuan | Thêm FDVC-S04 Traceability: khái niệm vết, ba đặc tính impact / derivation / coverage, hướng dò, kiểu vết, tình huống dò vết, ví dụ Open Account, mẫu RTM xuôi, ngược và impact analysis |
 | 3.0 | 2026-11-11 | Thuan | Quy trình mới 5 chặng: `handle-requirements` (thay `brd-analyst`) → PROPOSAL → `generate-docs` (mới) → PROJECT_CHARTER, BRD, TRACEABILITY → `design-docs` (thay `brd-to-docs`) → `init-project` 1.2.0 chỉ dựng nền → vibecode theo use case. Thêm FDVC-S02 Proposal; Charter 9 mục; đổi mã tài liệu sdlc theo thứ tự dùng (Charter S03, BRD S04, Traceability S05) |
+| 3.1 | 2026-11-11 | Thuan | `design-docs` 3.0.0: bộ thiết kế `SYSTEM_DESIGN.md` (gộp SPEC, DESIGN, DECISIONS) và `STYLE_DESIGN.md` (thay STYLE, sinh ở chặng Design); bỏ template FDVC-T03 SPEC, FDVC-T06 DECISIONS |

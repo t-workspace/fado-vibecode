@@ -101,7 +101,7 @@ Dự án thành công khi go-live đúng hạn, không vượt ngân sách, và 
 | Mốc | Chuyển giao | Ngày dự kiến | Điều kiện qua mốc |
 |---|---|---|---|
 | M1 Thống nhất | DL-01 | 13/11/2026 | Charter và BRD Approved |
-| M2 Thiết kế | SPEC, DESIGN, BACKLOG | 20/11/2026 | Technical Supporter xác nhận thiết kế |
+| M2 Thiết kế | SYSTEM_DESIGN, STYLE_DESIGN, BACKLOG | 20/11/2026 | Technical Supporter xác nhận thiết kế |
 | M3 Demo | Tạo đơn, duyệt, trừ phép | 04/12/2026 | HR dùng thử không cần hướng dẫn |
 | M4 UAT | DL-02, DL-03 với HR và 1 phòng thí điểm | 18/12/2026 | Đạt tiêu chí nghiệm thu DL-02, DL-03 |
 | M5 Go-live | DL-02, DL-04 toàn công ty | 04/01/2027 | Pre-release check không còn lỗi mức Cao |

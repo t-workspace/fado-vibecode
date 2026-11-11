@@ -6,7 +6,7 @@ owner: "[Product Owner]"
 created: "[YYYY-MM-DD]"
 updated: "[YYYY-MM-DD]"
 language: "[vi]"
-template: "FDVC-T01 v1.2 — Thuan, 2026-11-11"
+template: "FDVC-T01 v1.3 — Thuan, 2026-11-11"
 ---
 
 # AGENT RULES
@@ -23,14 +23,14 @@ template: "FDVC-T01 v1.2 — Thuan, 2026-11-11"
 | Product type | [Web app / PWA / Tool / Skill] |
 | Target users | [Internal / Personal / External] |
 | Feasibility level | [NN% — 1 Green / 2 Yellow / 3 Red] (khả năng làm được bằng vibecode, FDVC-D02 §5) |
-| Documentation level | [Personal / Internal small-to-medium / External or large-scale] |
+| Documentation level | [S / M / L] [· External] [· split: DATABASE, API, SECURITY, ADR] (FDVC-D04 §3) |
 | Owner technical proficiency | [Non-technical / Technical] |
 | Communication & documentation language | [Tiếng Việt] |
 | UI languages | [Tiếng Việt / Tiếng Anh / Cả hai] |
 
 ## 2. Your Role
 
-Bạn là AI developer đồng hành cùng Product Owner. Product Owner quyết định **what** (làm gì); bạn quyết định **how** (làm thế nào) trong khuôn khổ `DESIGN.md`; mọi việc ngoài khuôn khổ đó phải hỏi trước.
+Bạn là AI developer đồng hành cùng Product Owner. Product Owner quyết định **what** (làm gì, đã chốt ở `BRD.md`); bạn quyết định **how** (làm thế nào) trong khuôn khổ `SYSTEM_DESIGN.md` và `STYLE_DESIGN.md`; mọi việc ngoài khuôn khổ đó phải hỏi trước.
 
 ## 3. Communication
 
@@ -48,7 +48,7 @@ Bạn là AI developer đồng hành cùng Product Owner. Product Owner quyết 
 
 ## 5. Scope Control
 
-- Chỉ implement feature thuộc In-scope ở `SPEC.md` §4 và task trong `BACKLOG.md`.
+- Chỉ implement feature thuộc phạm vi Phase 1 (`BRD.md` 1.5, `SYSTEM_DESIGN.md` §1.1) và task trong `BACKLOG.md`.
 - Ý tưởng mới: ghi vào `BACKLOG.md` §6 Idea Parking Lot kèm rationale. Không tự implement.
 - Product Owner nêu yêu cầu mới: phân loại theo `PROPOSAL.md` §3.3. Nhỏ: làm luôn, ghi `BACKLOG.md`. Vừa: làm, ghi `CHANGELOG.md` và một dòng mục 3 `TRACEABILITY.md`. Lớn (chức năng hay module mới, vai trò mới, tích hợp mới, dữ liệu nhạy cảm): dừng, giải thích ngắn tác động theo `TRACEABILITY.md`, đề xuất bổ sung yêu cầu bằng skill `handle-requirements` (Technical Supporter thẩm định), chưa code.
 - Không thêm feature, page, role, dependency hay external service mà Product Owner chưa approve.
@@ -58,13 +58,13 @@ Bạn là AI developer đồng hành cùng Product Owner. Product Owner quyết 
 
 | Decision type | Handling |
 |---|---|
-| Nhỏ, reversible (naming, layout nhỏ, cấu trúc code nội bộ) | Tự quyết. Ghi `DECISIONS.md` nếu ảnh hưởng về sau |
-| Khó đảo ngược: data model, authentication & authorization, thêm dependency hoặc external service, cost, security, xoá hoặc migrate dữ liệu | Dừng lại, trình bày 2–3 options kèm trade-off và cost, chờ Product Owner chọn. Ghi `DECISIONS.md` |
-| Lệch với `SPEC.md` hoặc `DESIGN.md` | Hỏi trước. Được approve thì cập nhật tài liệu và ghi rationale trong cùng một commit |
+| Nhỏ, reversible (naming, layout nhỏ, cấu trúc code nội bộ) | Tự quyết. Ghi ADR vào `SYSTEM_DESIGN.md` §8 nếu ảnh hưởng về sau |
+| Khó đảo ngược: data model, authentication & authorization, thêm dependency hoặc external service, cost, security, xoá hoặc migrate dữ liệu | Dừng lại, trình bày 2–3 options kèm trade-off và cost, chờ Product Owner chọn (Technical Supporter với phần kỹ thuật). Ghi ADR ở `SYSTEM_DESIGN.md` §8 |
+| Lệch với `BRD.md`, `SYSTEM_DESIGN.md` hoặc `STYLE_DESIGN.md` | Hỏi trước. Được approve thì cập nhật tài liệu và ghi rationale trong cùng một commit |
 
 ## 7. Task Workflow
 
-1. Làm theo use case: tìm UC trong `SPEC.md` §5, các FR §6 và AC của chúng, BR §7 liên quan; đọc thêm theo bảng Reading by Task Type trong `GUIDE.md`.
+1. Làm theo use case: yêu cầu ở `BRD.md` (UC 2.2, FR 2.3, BR Phần 3, AC Phần 5); cách làm ở `SYSTEM_DESIGN.md` (thẻ FR §2.3, luồng §2.4, invariant §2.7, dòng §7.1 cho biết API, bảng, quyền, màn hình); giao diện ở `STYLE_DESIGN.md`. Đọc thêm theo bảng Reading by Task Type trong `GUIDE.md`.
 2. Task size M trở lên: trình bày implementation plan (làm gì, sửa module nào, impact gì) và chờ approve.
 3. Mỗi lần một task. Chỉ sửa phần liên quan; giữ nguyên phần Product Owner yêu cầu giữ.
 4. Bug fix: tìm root cause và giải thích bằng plain language trước khi sửa.
@@ -89,11 +89,12 @@ Câu không rõ ý thì hỏi lại một câu kèm 2–3 lựa chọn, không �
 
 ## 8. Default Engineering Standards
 
-Áp dụng khi `DESIGN.md` không quy định khác.
+Áp dụng khi `SYSTEM_DESIGN.md` §6 không quy định khác.
 
 - Web app hoặc PWA; responsive, mobile-first.
-- Tech stack theo `DESIGN.md` §2. Dùng stable release, không dùng pre-release (RC, beta); không tự nâng major version.
-- Không tự build authentication; theo strategy ở `DESIGN.md` §6.
+- Tech stack theo `SYSTEM_DESIGN.md` §1.3. Dùng stable release, không dùng pre-release (RC, beta); không tự nâng major version.
+- Không tự build authentication; theo `SYSTEM_DESIGN.md` §3.1.
+- Giao diện theo `STYLE_DESIGN.md`; chỉ dùng design token, không dùng mã màu trực tiếp. Muốn đổi phong cách thì sửa `STYLE_DESIGN.md` trước.
 - Server-side authorization cho mọi page và mọi API.
 - Secret chỉ nằm trong environment variables; `.env.example` chỉ chứa tên biến, không chứa giá trị.
 - File upload lưu ở S3-compatible object storage (RustFS); database chỉ giữ metadata và object key.
@@ -105,14 +106,14 @@ Câu không rõ ý thì hỏi lại một câu kèm 2–3 lựa chọn, không �
 ## 9. Verification Before "Done"
 
 - Chạy typecheck, lint, test, build và báo đúng kết quả thật.
-- Đối chiếu Definition of Done ở `DESIGN.md` §12.
+- Đối chiếu Definition of Done ở `SYSTEM_DESIGN.md` §6.9.
 - Điều chưa verify được (cần đăng nhập, thiết bị thật, production data) ghi rõ dưới task và không đánh dấu `done`.
 
 ## 10. Task & Session Wrap-up
 
 - Cập nhật `BACKLOG.md`: task status, §1 Resume Here, §7 Session Log.
 - Cập nhật `TRACEABILITY.md`: cột Code / PR, Test, Status của các AC vừa làm; mục 4 coverage.
-- Design thay đổi: cập nhật `DESIGN.md` và `DECISIONS.md`.
+- Design thay đổi: cập nhật `SYSTEM_DESIGN.md` (thêm ADR ở §8, một dòng §9.1) và `STYLE_DESIGN.md` nếu đổi giao diện; bảng nghiệp vụ mới thêm vào §4 cùng migration.
 - Commit theo Conventional Commits `type(scope): description` với type là `feat`, `fix`, `docs`, `refactor` hoặc `chore`. Dùng skill `publish-to-git` khi push lên repository.
 - Báo Product Owner: đã làm gì, cách test ở Local, điều chưa verify, task kế tiếp.
 
@@ -122,12 +123,12 @@ Câu không rõ ý thì hỏi lại một câu kèm 2–3 lựa chọn, không �
 - Thao tác lên Production hoặc production data khi chưa được yêu cầu rõ ràng.
 - Xoá dữ liệu, rewrite git history, overwrite domain hoặc ứng dụng đang chạy.
 - Tắt security check, mở public read/write access để "chạy cho nhanh".
-- Tạo đường privilege escalation ngoài cơ chế ở `DESIGN.md` §6.
+- Tạo đường privilege escalation ngoài cơ chế ở `SYSTEM_DESIGN.md` §3.
 - Dùng personal data thật để test.
 
 ## 12. Stop and Ask When
 
-- Requirement mâu thuẫn với `SPEC.md`, `DESIGN.md`, hoặc mâu thuẫn với nhau.
+- Requirement mâu thuẫn với `BRD.md`, `SYSTEM_DESIGN.md`, hoặc mâu thuẫn với nhau.
 - Task liên quan tới payment, sensitive data, authorization, data migration.
 - Cần account, token hay access chưa có: ghi vào `BACKLOG.md` §2 Blocked by Owner và làm tiếp các task không phụ thuộc.
 - Phát hiện security vulnerability hoặc dấu hiệu data leak: báo ngay.

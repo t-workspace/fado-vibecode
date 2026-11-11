@@ -23,7 +23,7 @@ Xem phiên bản đang chạy: `coolify.mjs ping`.
 | Thư mục migration | `prisma/migrations/*/migration.sql` | Có, đã commit |
 | Seed lúc khởi động | entrypoint có `db seed` / `prisma db seed` | Không có |
 | Biến môi trường | `lib/env.ts` (nguồn chính), `.env.example`, `grep -rhoE "process\.env\.[A-Z0-9_]+" --include=*.ts . \| sort -u` (bỏ `node_modules`) | `DATABASE_URL`, `OIDC_*`, `SESSION_SECRET`, `ADMIN_EMAILS` |
-| Lưu tệp | `@aws-sdk/client-s3` trong `package.json`, biến `S3_*` / `RUSTFS_*`; cột `Bytes` trong `schema.prisma` | RustFS nếu SPEC có lưu tệp |
+| Lưu tệp | `@aws-sdk/client-s3` trong `package.json`, biến `S3_*` / `RUSTFS_*`; cột `Bytes` trong `schema.prisma` | RustFS nếu thiết kế có lưu tệp (`SYSTEM_DESIGN.md` §1.3, BRD 4.2) |
 | Đóng gói Next.js | `output: "standalone"` trong `next.config.ts` | Có |
 | Xuống dòng của `*.sh` | `.gitattributes` có `*.sh text eol=lf` | Có |
 | Phiên bản Prisma | `ARG PRISMA_VERSION` trong Dockerfile trùng `prisma` trong `package.json` | Trùng |
