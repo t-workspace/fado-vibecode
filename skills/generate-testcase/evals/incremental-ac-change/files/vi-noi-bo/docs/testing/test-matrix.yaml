@@ -1,0 +1,161 @@
+version: 1
+config:
+  tier2_review: sample
+  modules: {wallet: [features/wallet]}
+source: {brd: docs/BRD.md, brd_version: "1.0", design: docs/SYSTEM_DESIGN.md}
+fixtures:
+  wallet_pair: "Ví A, B ACTIVE; số dư A theo balance, B = 0"
+acs:
+  - id: AC-001
+    fr: FR-001
+    br: [BR-001, BR-002]
+    module: wallet
+    type: functional
+    hash: "2c16bc23fdaa"
+    i: 5
+    l: 4
+    critical: [money]
+    tier: 1
+    tier_reason: "Chạm tiền: sai số dư là mất tiền"
+    tier_status: confirmed
+    approved: {by: "Thuan", date: "2026-11-12", tc_hash: "2ca7d763959a"}
+    lint: pass
+  - id: AC-002
+    fr: FR-001
+    br: [BR-001]
+    module: wallet
+    hash: "66c31f9acfd0"
+    i: 5
+    l: 3
+    critical: [money]
+    tier: 1
+    tier_reason: "Chạm tiền, biên hạn mức"
+    tier_status: confirmed
+    approved: {by: "Thuan", date: "2026-11-12", tc_hash: "97d44811dd92"}
+    lint: pass
+  - id: AC-003
+    fr: FR-001
+    module: wallet
+    hash: "b3ff4b95738c"
+    i: 5
+    l: 3
+    critical: [money]
+    tier: 1
+    tier_reason: "Chạm tiền, biên số dư"
+    tier_status: confirmed
+    approved: {by: "Thuan", date: "2026-11-12", tc_hash: "de5473071d38"}
+    lint: pass
+  - id: AC-004
+    fr: FR-001
+    module: wallet
+    hash: "296243fc9342"
+    i: 5
+    l: 5
+    critical: [money, data]
+    tier: 1
+    tier_reason: "Trừ tiền hai lần khi gửi lặp, xử lý đồng thời"
+    tier_status: confirmed
+    approved: {by: "Thuan", date: "2026-11-12", tc_hash: "f9981e13af8a"}
+    lint: pass
+  - id: AC-005
+    fr: FR-002
+    module: wallet
+    hash: "fab97c7d20da"
+    i: 2
+    l: 2
+    tier: 3
+    tier_reason: "Thông báo trễ chỉ gây phiền"
+    tier_status: confirmed
+    lint: pass
+    covered_by: E2E-01
+tcs:
+  - id: TC-001-a
+    ac: [AC-001, AC-002, AC-003]
+    tier: 1
+    level: integration
+    tech: EP+BVA
+    kind: happy
+    catches: "Sai số dư khi số tiền = 10.000 và số dư đúng bằng tiền + phí"
+    given: {fixture: wallet_pair, balance: 11000}
+    when: {amount: 10000}
+    then: {ok: true, balance_a: 0, balance_b: 10000, tx_count: 1}
+    hidden: false
+  - id: TC-001-b
+    ac: AC-001
+    tier: 1
+    level: integration
+    tech: PBT
+    kind: invariant
+    catches: "Mất hoặc sinh ra tiền với số tiền ngẫu nhiên trong khoảng"
+    given: {fixture: wallet_pair, balance: 60000000, seed: 20261112, runs: 50}
+    when: {amount: "integer 10000..50000000"}
+    then: {invariant: "balance_a + balance_b + fee_collected = 60000000"}
+    hidden: true
+  - id: TC-002-a
+    ac: AC-002
+    tier: 1
+    level: integration
+    tech: BVA
+    kind: reject
+    catches: "Chấp nhận 9.999 VND (sát dưới mức tối thiểu)"
+    given: {fixture: wallet_pair, balance: 1000000}
+    when: {amount: 9999}
+    then: {code: INVALID_AMOUNT, balance_a: 1000000, tx_count: 0}
+    hidden: false
+  - id: TC-002-b
+    ac: AC-002
+    tier: 1
+    level: integration
+    tech: BVA
+    kind: reject
+    catches: "Chấp nhận 50.000.001 VND (sát trên mức tối đa)"
+    given: {fixture: wallet_pair, balance: 60000000}
+    when: {amount: 50000001}
+    then: {code: INVALID_AMOUNT, balance_a: 60000000, tx_count: 0}
+    hidden: false
+  - id: TC-002-c
+    ac: [AC-002, AC-001]
+    tier: 1
+    level: integration
+    tech: BVA
+    kind: boundary
+    catches: "Từ chối nhầm 50.000.000 VND (biên trên hợp lệ)"
+    given: {fixture: wallet_pair, balance: 50001000}
+    when: {amount: 50000000}
+    then: {ok: true, balance_a: 0, balance_b: 50000000, tx_count: 1}
+    hidden: false
+  - id: TC-003-a
+    ac: AC-003
+    tier: 1
+    level: integration
+    tech: BVA
+    kind: reject
+    catches: "Chấp nhận khi số dư = tiền + phí − 1"
+    given: {fixture: wallet_pair, balance: 10999}
+    when: {amount: 10000}
+    then: {code: INSUFFICIENT_FUNDS, balance_a: 10999, tx_count: 0}
+    hidden: false
+  - id: TC-004-a
+    ac: AC-004
+    tier: 1
+    level: integration
+    tech: EG
+    kind: error
+    catches: "Trừ tiền hai lần khi gửi đồng thời cùng idempotency key"
+    given: {fixture: wallet_pair, balance: 1000000}
+    when: {amount: 100000, idempotency_key: same, parallel: 2}
+    then: {balance_a: 899000, tx_count: 1}
+    hidden: true
+journeys:
+  - id: E2E-01
+    acs: [AC-001, AC-005]
+    catches: "Luồng chuyển tiền không hoàn tất từ màn hình tới thông báo người nhận"
+    flow: "A chuyển 100.000 cho B → thấy thành công → B thấy 'Bạn nhận 100.000 VND' ≤ 60 giây"
+smoke: [AC-005]
+questions:
+  - id: Q-02
+    fr: FR-001
+    rule: L6
+    issue: "Chưa có AC cho ví nhận bị khoá hoặc không tồn tại"
+    proposal: "Given ví B LOCKED, When A chuyển 100.000, Then từ chối RECEIVER_INVALID, số dư không đổi"
+    status: open

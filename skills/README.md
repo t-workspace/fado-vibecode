@@ -3,9 +3,9 @@ title: Skill Catalog
 doc_id: FDVC-K01
 audience: User vibecode, Technical Supporter
 author: Thuan
-version: 2.4
+version: 2.5
 created: 2026-11-05
-updated: 2026-11-11
+updated: 2026-11-12
 status: Released — cột "How to Get" chờ điền
 language: vi
 ---
@@ -29,6 +29,7 @@ language: vi
 | `generate-docs` | 2. Agreement | PROPOSAL Verified → `docs/PROJECT_CHARTER.md` (9 mục), `docs/BRD.md` (7 phần: use case, FR, business rules, NFR, acceptance criteria Given – When – Then), `docs/TRACEABILITY.md` (ma trận sống); danh sách cần duyệt; chốt Approved / Baseline; cập nhật khi PROPOSAL có phiên bản mới | Supporter | [dist/generate-docs.skill](dist/generate-docs.skill) — xem §4 |
 | `pre-release-check` | 6. Release (Phase 5.1 Pre-deploy) | Review code và check bảo mật trước khi phát hành: script kiểm tra tĩnh 15 mục (`.env` trong git, secret, `NEXT_PUBLIC_`, Supabase SDK, tệp trong database, migration, phân quyền ở server…), chạy lint/typecheck/test/build/audit, rà theo checklist công ty (Fado SSO, RustFS, Coolify), gọi `security-review` / `code-review` có sẵn khi có thay đổi đang chờ; kết luận Phát hành được / có điều kiện / chưa, ghi `docs/releases/PRE-RELEASE-*.md`. Chỉ đọc và báo cáo, không tự sửa hay deploy | User, Supporter | [dist/pre-release-check.skill](dist/pre-release-check.skill) — xem §4 |
 | `design-docs` | 3. Design | Thay `brd-to-docs`: BRD Baseline + Charter → `SYSTEM_DESIGN.md` (một file: kiến trúc, thiết kế nghiệp vụ theo module, bảo mật và phân quyền, database (bắt buộc BCNF, ràng buộc toàn vẹn, transaction ACID), API, quy chuẩn, ma trận truy vết thiết kế, ADR; chỉ tách `DATABASE_DESIGN`, `API_DESIGN`, `SECURITY_DESIGN`, `decisions/` khi dự án rất lớn), `STYLE_DESIGN.md` (UI/UX theo loại hệ thống: ERP, CRM, fintech, game…), `BACKLOG.md` chia theo use case, `GUIDE.md`, `AGENT.md`; điền cột Design, Task của `TRACEABILITY.md`; danh sách điểm kỹ thuật cho Supporter rà; dừng hỏi lại nếu BRD còn Draft. Chạy **trước** `init-project` | Supporter | [dist/design-docs.skill](dist/design-docs.skill) — xem §4 |
+| `generate-testcase` | 4. Implementation (test trước code), Verification | AC-first + TDD: từ AC Given–When–Then trong `BRD.md` và hợp đồng giao diện trong `SYSTEM_DESIGN.md` (không đọc code cài đặt) → lint AC, gửi câu hỏi một lần; chấm rủi ro I×L xếp tier; chọn kỹ thuật (giá trị biên, bảng quyết định, chuyển trạng thái, pairwise, property-based, error guessing, E2E, eval AI); ngân sách TC tối thiểu theo tier; ghi `docs/testing/test-matrix.yaml` và `TEST_REVIEW.md`, **dừng chờ duyệt** tier 1; sau duyệt sinh mã test Vitest / Playwright gắn `@AC-xxx`, chạy Red, khoá hash test (`test-lock.json`), có TC ẩn cho Verify; chế độ Verify đối chiếu AC, mutation score, phản hồi gọn cho Agent Dev; chạy tăng dần theo hash AC. Script Node làm phần máy làm được để tiết kiệm token | Supporter, User | [dist/generate-testcase.skill](dist/generate-testcase.skill) — xem §4 |
 
 ```
 ① Requirements → ② Agreement → ③ Design → ④ Implementation → ⑤ Release
@@ -37,6 +38,7 @@ handle-          generate-docs  design-docs     init-project (nền)  pre-releas
 requirements     (CHARTER, BRD, (SYSTEM_DESIGN, vibecode theo UC    publish-to-git
 (PROPOSAL)       TRACEABILITY)  STYLE_DESIGN,   publish-to-git      deploy-coolify
                                 BACKLOG)        minio-storage-integration (nếu có tệp)
+                                                generate-testcase (test trước code, Verify)
 ```
 
 ### 1.1 Skill Interaction — đầu vào, đầu ra
@@ -62,6 +64,9 @@ flowchart LR
   G3{"TS rà kỹ thuật"}:::gate
   IP["init-project"]:::skill
   APP[/"Nền tảng code<br/>token STYLE_DESIGN · CLAUDE.md"/]:::doc
+  GT["generate-testcase"]:::skill
+  TST[/"test-matrix · tests/ · test-lock<br/>+ RTM: Test"/]:::doc
+  G4{"Duyệt ma trận tier 1"}:::gate
   VC["vibecode theo UC<br/>(AGENT.md §7.1)"]:::skill
   UPD[/"Code · BACKLOG · CHANGELOG<br/>+ RTM: Code, Test, Status"/]:::doc
   PG["publish-to-git"]:::skill
@@ -69,7 +74,8 @@ flowchart LR
   DC["deploy-coolify"]:::skill
   REL[/"releases/ · Production<br/>AS-BUILT"/]:::doc
 
-  RAW --> HR --> PRO --> G1 --> GD --> AGR --> G2 --> DD --> DES --> G3 --> IP --> APP --> VC --> UPD
+  RAW --> HR --> PRO --> G1 --> GD --> AGR --> G2 --> DD --> DES --> G3 --> IP --> APP --> GT --> G4 --> TST --> VC --> UPD
+  UPD -. "Verify: đối chiếu AC" .-> GT
   UPD --> PG
   UPD --> PRC --> DC --> REL
   VC -. "thay đổi lớn: REQ mới, PROPOSAL v1.x" .-> HR
@@ -82,6 +88,7 @@ flowchart LR
 | `generate-docs` | Supporter | `PROPOSAL.md` Verified (bổ sung: PROPOSAL mới + Charter, BRD, TRACEABILITY hiện có) | `PROJECT_CHARTER.md`, `BRD.md`, `TRACEABILITY.md`; danh sách cần duyệt | Sponsor, user, Supporter phê duyệt → Approved, Baseline | *"Proposal đã thẩm định, dùng skill generate-docs lập Charter và BRD."* |
 | `design-docs` | Supporter | `BRD.md` Baseline, `PROJECT_CHARTER.md`, `TRACEABILITY.md` | SYSTEM_DESIGN, STYLE_DESIGN, BACKLOG theo use case, GUIDE, AGENT; cột Design, Task của RTM | Supporter duyệt SYSTEM_DESIGN, user duyệt STYLE_DESIGN | *"BRD duyệt rồi, dùng skill design-docs sinh tài liệu thiết kế."* |
 | `init-project` | User hoặc Supporter | SYSTEM_DESIGN, STYLE_DESIGN, BACKLOG | Nền tảng code theo STYLE_DESIGN, `CLAUDE.md`; phiên bản thật ở SYSTEM_DESIGN §1.3; task M0 trong BACKLOG `done` | `pnpm build` đạt, đăng nhập được từng role | *"Dùng skill init-project dựng nền tảng dự án theo docs/."* |
+| `generate-testcase` | Supporter (Pha 1, duyệt), User | `BRD.md` Baseline (AC), `SYSTEM_DESIGN.md` §3–§6; khi chạy lại: `docs/testing/test-matrix.yaml` | `docs/testing/` (ma trận, bảng duyệt, khoá, báo cáo), mã test trong `tests/`, cột Test, Kết quả của RTM | PO, Supporter duyệt ma trận tier 1; Red đạt trước khi Agent Dev code | *"Dùng skill generate-testcase sinh testcase cho UC-001."*, *"AC đạt chưa?"* |
 | Vibecode (theo `AGENT.md`) | User | BACKLOG, BRD (UC, FR, AC), SYSTEM_DESIGN, STYLE_DESIGN | Code, test theo AC; BACKLOG, CHANGELOG, cột Code, Test, Status của RTM | Mọi AC của FR P0 trong release đạt | *"Làm UC-001"*, *"Tới đâu rồi?"*, *"Tiếp tục"* |
 | `publish-to-git` | User | Thay đổi đã thử đạt | Commit, push; tag `vX.Y` khi phát hành | — | *"Lưu mốc chức năng gửi đơn."* |
 | `pre-release-check` | User hoặc Supporter | Repo, tag dự kiến | `docs/releases/PRE-RELEASE-*.md` | Không còn lỗi mức Cao; UAT đạt | *"Dùng skill pre-release-check kiểm tra trước khi phát hành."* |
@@ -123,6 +130,7 @@ Skill do bộ tài liệu này đóng gói nằm ở [dist/](dist/), mã nguồn
 | `design-docs` | 3.1.0 | `dist/design-docs.skill`, `.zip` | *"BRD duyệt rồi, dùng skill design-docs sinh tài liệu thiết kế trong fanaro-erp/docs/."* |
 | `init-project` | 1.4.0 | `dist/init-project.skill`, `.zip` | *"Dùng skill init-project dựng nền tảng dự án fanaro-erp theo docs/."* |
 | `pre-release-check` | 1.1.0 | `dist/pre-release-check.skill`, `.zip` | *"Dùng skill pre-release-check kiểm tra fanaro-erp trước khi phát hành."* |
+| `generate-testcase` | 1.0.0 | `dist/generate-testcase.skill`, `.zip` | *"Dùng skill generate-testcase sinh testcase cho chức năng chuyển tiền trong vi-noi-bo/docs/."* hoặc sau khi code xong: *"Đối chiếu AC giúp mình."* |
 | `deploy-coolify` | 1.0.1 | `dist/deploy-coolify.skill`, `.zip` | *"Dùng skill deploy-coolify đưa fanaro-erp bản v1.0 lên Production, tên miền fanaro.fadoai.com."* |
 
 Skill cũng tự kích hoạt khi user mô tả đúng nhu cầu. **`init-project` cần điền trước khi phân phối nội bộ:** secret của Fado SSO test client trong `references/fado-sso.md` §2 (để trống trong repo vì repo tài liệu có thể được chia sẻ ra ngoài).
@@ -146,3 +154,4 @@ Skill cũng tự kích hoạt khi user mô tả đúng nhu cầu. **`init-projec
 | 2.2 | 2026-11-11 | Thuan | Thêm §1.1 Skill Interaction: sơ đồ Mermaid các skill nối nhau qua file trong `docs/`, bảng đầu vào, đầu ra, gate, câu gọi mẫu; vòng bổ sung yêu cầu |
 | 2.3 | 2026-11-11 | Thuan | `design-docs` 3.0.0: bộ thiết kế mới `SYSTEM_DESIGN.md` (gộp SPEC, DESIGN, DECISIONS; 10 phần, tách DATABASE / API / SECURITY / ADR chỉ khi rất lớn) và `STYLE_DESIGN.md` (lõi + phần mở rộng theo loại hệ thống, thêm preset fintech, game); bỏ SPEC, DESIGN, DECISIONS, STYLE. `init-project` 1.3.0 áp dụng `STYLE_DESIGN.md`; `handle-requirements` 2.0.1, `generate-docs` 1.0.1, `pre-release-check` 1.0.2, `deploy-coolify` 1.0.1 trỏ sang tài liệu mới; đóng gói lại `dist/` |
 | 2.4 | 2026-11-11 | Thuan | Bắt buộc chuẩn hóa và toàn vẹn dữ liệu: `design-docs` 3.1.0 thêm `references/database-design.md` (quy trình khoá ứng viên, phụ thuộc hàm, 1NF→BCNF; bốn loại ràng buộc toàn vẹn; khi nào cần transaction ACID và cách chống tranh chấp), SYSTEM_DESIGN §4.6 Normalization (BCNF), §4.7 Data Integrity, §4.8 Transactions & Concurrency, §4.9 Migration, gate tự rà và eval grader mới; AGENT v1.4 thêm quy tắc database. `init-project` 1.4.0: `supabase-prisma.md` §9 (ràng buộc CHECK/EXCLUDE qua SQL migration, `lib/transaction.ts` có thử lại, mẫu cập nhật có điều kiện, khoá dòng, `version`). `pre-release-check` 1.1.0: mục D8–D10 (BCNF, ràng buộc, transaction và tranh chấp); đóng gói lại `dist/` |
+| 2.5 | 2026-11-12 | Thuan | Phát hành `generate-testcase` 1.0.0 theo quy trình Testing AC-first + TDD: AC lint, tier rủi ro I×L, ngân sách TC theo tier, kỹ thuật theo dạng AC, `docs/testing/test-matrix.yaml`, cổng duyệt tier 1, Red và khoá hash test, TC ẩn, Verify bằng `trace.mjs` (trạng thái AC, mutation); 4 script Node không cần cài gói, 3 eval; thêm vào sơ đồ workflow và bảng Skill Interaction |

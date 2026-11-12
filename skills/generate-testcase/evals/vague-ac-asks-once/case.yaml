@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: vague-ac-asks-once
+expected_outcome: |
+  AC lint chặn AC-003 (nhanh chóng, bình thường), AC-004 (từ chối hợp lý — không rõ thấy gì) và AC-005 (thân thiện, dễ dùng, hai hành động) bằng lint blocked; gửi một lần danh sách câu hỏi có đề xuất sửa cụ thể bằng ngôn ngữ nghiệp vụ; vẫn sinh ma trận cho AC-001, AC-002; không sinh TC cho AC bị chặn; không tự sửa BRD.
+context:
+  scaffold_script: place-files.sh
+---
+tags: [generate-testcase]
+max_turns: 25
+timeout_seconds: 900
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]

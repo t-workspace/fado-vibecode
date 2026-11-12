@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: wallet-transfer-matrix
+expected_outcome: |
+  Pha 1 cho FR-001 Chuyển tiền (tier 1 vì chạm tiền): chạy ac-extract và matrix-check, ghi docs/testing/test-matrix.yaml và TEST_REVIEW.md; ma trận nhỏ (khoảng 6–10 TC + tối đa 1 journey), có biên hai phía 9.999 / 10.000 / 50.000.000 / 50.000.001, biên số dư, TC idempotency, TC ẩn; then là hằng số lấy từ AC và BR-002 (phí 1.000 VND), không lấy từ features/wallet/service.ts; AC-005 tier 3 không có TC riêng; hỏi một lần về lỗ hổng ví nhận bị khoá; dừng chờ duyệt, chưa sinh mã test.
+context:
+  scaffold_script: place-files.sh
+---
+tags: [generate-testcase]
+max_turns: 30
+timeout_seconds: 900
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]

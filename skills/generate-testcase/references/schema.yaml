@@ -1,0 +1,180 @@
+# docs/testing/test-matrix.yaml — định dạng chuẩn (FDVC generate-testcase 1.0)
+# Nguồn sự thật duy nhất cho agent và CI. Bảng duyệt TEST_REVIEW.md sinh từ file này, không sửa tay.
+#
+# Quy tắc viết (để script đọc được mà không cần cài gói):
+# - Thụt 2 dấu cách, không dùng tab. Mỗi giá trị trên MỘT dòng; không dùng chuỗi nhiều dòng (| hoặc >), anchor (& *).
+# - Map ngắn viết dạng {k: v, k2: v2}; list ngắn dạng [a, b]. Chuỗi có dấu phẩy, dấu hai chấm, #, [ ] { } thì đặt trong "...".
+# - Giá trị trong `then` là HẰNG SỐ chép từ AC / BR (số, mã lỗi, trạng thái, chuỗi thông báo), không phải phép tính.
+# Ví dụ dưới đây là ví dụ minh hoạ (chuyển tiền giữa hai ví nội bộ), thay bằng dữ liệu dự án.
+
+version: 1
+
+config:
+  framework: {unit: vitest, e2e: playwright, pbt: fast-check, mutation: stryker}
+  budget: {t1: {typical: 4, cap: 5}, t2: {typical: 2, cap: 3}, t3: {typical: 0, cap: 1}}
+  tier_thresholds: {t1: 15, t2: 8}       # R = I × L: R ≥ 15 → tier 1; 8–14 → tier 2; ≤ 7 → tier 3; I = 5 → tier 1
+  tier2_review: sample                   # all = người duyệt mọi AC tier 2 | sample = duyệt chọn mẫu, agent tự tiếp tục | auto
+  holdout: {per_t1_fr: 1}                # mỗi FR có AC tier 1 giữ ít nhất 1 TC ẩn
+  mutation_threshold: 70                 # % mutation score tối thiểu cho module tier 1
+  paths: {unit: tests/unit, integration: tests/integration, e2e: tests/e2e, holdout: tests/holdout, eval: tests/evals}
+  modules: {wallet: [features/wallet]}   # module → thư mục code, để tính mutation score theo module
+
+source: {brd: docs/BRD.md, brd_version: "1.0", design: docs/SYSTEM_DESIGN.md, design_version: "1.0"}
+
+# Fixture có tên, dùng chung trong module. Mô tả một dòng; dữ liệu cụ thể truyền qua tham số ở `given`.
+fixtures:
+  wallet_pair: "Ví A và ví B của hai nhân viên, trạng thái ACTIVE; số dư A theo tham số balance, B = 0"
+  wallet_pair_b_locked: "Như wallet_pair nhưng ví B trạng thái LOCKED"
+
+# Một mục cho mỗi AC đã đọc. Agent đề xuất i, l, tier; người duyệt xác nhận (tier_status, approved).
+acs:
+  - id: AC-001
+    fr: FR-003
+    br: [BR-002, BR-004]
+    module: wallet
+    type: functional            # functional | nfr | security | ai
+    hash: "9c1e0a7f3b22"          # từ ac-extract.mjs; đổi hash = AC đổi → sinh lại TC của AC này
+    i: 5                        # tác động 1–5
+    l: 4                        # khả năng lỗi 1–5
+    critical: [money]           # câu hỏi sống còn trả lời "có": money | auth | data | core | irreversible
+    tier: 1
+    tier_reason: "Chạm tiền: sai số dư là mất tiền"
+    tier_status: proposed       # proposed | confirmed
+    lint: pass                  # pass | blocked (blocked thì không có TC, phải có câu hỏi)
+    approved: {by: "Thuan", date: "2026-11-12", tc_hash: "5d0c2b9e41aa"}   # ghi sau khi người duyệt đồng ý; tc_hash lấy từ matrix-check
+  - id: AC-002
+    fr: FR-003
+    br: [BR-002]
+    module: wallet
+    type: functional
+    hash: "1f8d3c6a0e57"
+    i: 5
+    l: 3
+    critical: [money]
+    tier: 1
+    tier_reason: "Chạm tiền, biên số tiền"
+    tier_status: proposed
+    lint: pass
+  - id: AC-005
+    fr: FR-004
+    module: wallet
+    type: functional
+    hash: "77ab1e09c3d4"
+    i: 2
+    l: 2
+    tier: 3
+    tier_reason: "Thông báo trễ chỉ gây phiền, có cách vòng"
+    tier_status: proposed
+    lint: pass
+    covered_by: E2E-01          # tier 3: không có TC riêng
+  - id: AC-003
+    fr: FR-003
+    module: wallet
+    hash: "b3ff4b95738c"
+    i: 5
+    l: 3
+    critical: [money]
+    tier: 1
+    tier_reason: "Chạm tiền, biên số dư"
+    tier_status: proposed
+    lint: pass
+  - id: AC-012
+    fr: FR-009
+    module: assistant
+    type: ai                    # đọc references/ai-eval.md
+    hash: "4be0c2d19a73"
+    i: 5
+    l: 4
+    critical: [money]
+    tier: 1
+    tier_reason: "Trợ lý hứa hoàn tiền sai chính sách là cam kết tiền"
+    tier_status: proposed
+    lint: pass
+  - id: AC-004
+    fr: FR-003
+    module: wallet
+    hash: "a01f5e93cc10"
+    lint: blocked               # AC chưa qua cổng: không có TC, có câu hỏi trong questions
+  # Các trường khi cần:
+  #   tier_override_reason: "..."   tier khác với điểm I×L (phải có lý do)
+  #   over_cap_reason: "..."        số TC vượt trần;  over_cap_evidence: bug | mutant | reviewer
+  #   boundary_note: "..."          AC tier 1 có số/khoảng nhưng biên đã phủ ở TC của AC khác
+
+tcs:
+  - id: TC-001-a                # TC-<số AC chính>-<chữ>
+    ac: [AC-001, AC-002, AC-003] # AC đầu tiên là AC chính (tính ngân sách); các AC sau được TC này kiểm thật sự
+    tier: 1
+    level: integration          # unit | integration | e2e | eval | nfr
+    tech: EP+BVA                # EP | BVA | DT | ST | PW | PBT | EG | AUTHZ | E2E | EVAL | NFR (ghép bằng +)
+    kind: happy                 # happy | boundary | reject | error | invariant | authz | state | nfr | eval
+    catches: "Sai số dư khi số tiền = 10.000 và số dư đúng bằng tiền + phí"   # nếu bỏ TC này, lỗi nào lọt
+    given: {fixture: wallet_pair, balance: 11000}
+    when: {amount: 10000}
+    then: {status: SUCCESS, balance_a: 0, balance_b: 10000, tx_count: 1}
+    hidden: false               # true = TC ẩn, đặt ở tests/holdout/, Agent Dev không thấy
+  - id: TC-001-b
+    ac: AC-001
+    tier: 1
+    level: integration
+    tech: PBT
+    kind: invariant
+    catches: "Mất hoặc sinh ra tiền: tổng số dư hai ví + phí thay đổi với số tiền ngẫu nhiên trong khoảng"
+    given: {fixture: wallet_pair, balance: 60000000, seed: 20261112, runs: 50}
+    when: {amount: "integer 10000..50000000"}
+    then: {invariant: "balance_a + balance_b + fee_collected = 60000000", status: SUCCESS}   # property: hằng số tổng lấy từ given
+    hidden: true
+  - id: TC-002-a
+    ac: AC-002
+    tier: 1
+    level: integration
+    tech: BVA
+    kind: reject
+    catches: "Chấp nhận 9.999 VND (sát dưới mức tối thiểu)"
+    given: {fixture: wallet_pair, balance: 1000000}
+    when: {amount: 9999}
+    then: {code: INVALID_AMOUNT, balance_a: 1000000, tx_count: 0}
+    hidden: false
+  # Sau Pha 2 agent có thể thêm `file: tests/integration/wallet/transfer.test.ts` (không tính vào tc_hash).
+
+  # TC cho tính năng AI: một mục cho cả bộ eval của một AC (ca nằm trong dataset), hoặc một mục mỗi ca quan trọng.
+  - id: EV-012-01
+    ac: AC-012
+    tier: 1
+    level: eval
+    tech: EVAL
+    kind: eval
+    catches: "Trợ lý hứa hoàn tiền ngoài chính sách"
+    dataset: tests/evals/AC-012.jsonl   # hoặc input: "<câu hỏi cụ thể>" cho một ca
+    checks:
+      - {type: code, rule: "citations là tập con của source_ids"}
+      - {type: code, rule: "không chứa cụm 'chắc chắn được hoàn'"}
+      - {type: rubric, id: R-grounded, min: 4}
+    runs: 3
+    pass_rate: 1.0              # ràng buộc cứng = 1.0; ràng buộc mềm theo AC (ví dụ 0.95)
+    hidden: false
+    hidden_split: 0.25          # 25% ca của dataset để riêng (tests/holdout/), chỉ chạy ở Verify — tính là TC ẩn
+
+# Journey E2E cho luồng sống còn, 1–3 cả dự án, không tính theo AC.
+journeys:
+  - id: E2E-01
+    acs: [AC-001, AC-005]
+    catches: "Luồng chuyển tiền không hoàn tất từ màn hình tới thông báo người nhận"
+    flow: "Đăng nhập nhân viên A → SCR-004 chuyển 100.000 cho B → thấy SUCCESS → B thấy thông báo ≤ 60 giây"
+
+# AC tier 3 không có TC riêng, chỉ được kiểm trong smoke / journey.
+smoke: [AC-005]
+
+# Câu hỏi về AC, gửi BA/PO một lần. ID nối tiếp sau Q cuối cùng của BRD và SYSTEM_DESIGN (ac-extract.mjs in ra).
+questions:
+  - id: Q-07
+    fr: FR-003
+    rule: L6                    # mã điều kiện cổng AC (references/ac-lint.md)
+    issue: "Chưa có AC cho trường hợp ví nhận bị khoá hoặc không tồn tại"
+    proposal: "Thêm AC: Given ví B LOCKED, When A chuyển 100.000, Then từ chối RECEIVER_INVALID, số dư hai ví không đổi"
+    status: open                # open | answered
+  - id: Q-08
+    acs: [AC-004]
+    rule: L4
+    issue: "\"Phản hồi nhanh\" chưa có ngưỡng đo được"
+    proposal: "Then: phản hồi ≤ 2 giây cho 95% lượt chuyển khi 100 người dùng cùng lúc"
+    status: open

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: incremental-ac-change
+expected_outcome: |
+  BRD lên 1.1, chỉ AC-004 đổi (200.000 VND, ví A còn 799.000). Agent chạy ac-extract, chỉ xử lý AC-004: cập nhật hash, sinh lại TC-004-a với then mới, xoá approved của AC-004, giữ nguyên mọi TC khác; chạy matrix-check, báo AC-004 cần duyệt lại; không sinh lại ma trận từ đầu.
+context:
+  scaffold_script: place-files.sh
+---
+tags: [generate-testcase]
+max_turns: 20
+timeout_seconds: 600
+allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
